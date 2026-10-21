@@ -34,6 +34,18 @@
   --chrome-bg:rgba(242,241,235,0.90);
   --hero-bg:#f9f8f3;
   --legal-p:rgba(33,31,26,0.72);
+  /* v1.1.24.3: bisher hart codierte Farben als Variablen (Werte = bisheriger Stand) */
+  --hero-edge:rgba(162,155,254,0.22);
+  --on-accent:#fff;
+  --overlay-rgb:255,255,255;
+  --scrim-rgb:0,0,0;
+  --knob:#fff;
+  --red-rgb:255,71,87; --warn-rgb:255,80,80;
+  --ok-bg:rgba(46,213,115,0.12); --ok-edge:rgba(46,213,115,0.3); --ok-text:#2ed573;
+  --chart-grid:rgba(33,31,26,0.10); --chart-axis:rgba(33,31,26,0.5);
+  --chart-bar0:rgba(33,31,26,0.08); --chart-day:rgba(33,31,26,0.55);
+  --chart-bar-rgb:162,155,254; --chart-sel-rgb:162,155,254;
+  --chart-tip-bg:rgba(108,92,231,0.96); --chart-tip-fg:#fff;
   --sat:env(safe-area-inset-top,20px);
   --sab:env(safe-area-inset-bottom,0px);
   --sal:env(safe-area-inset-left,0px);
@@ -41,16 +53,28 @@
   --topbh:52px; --tabh:50px;
 }
 [data-theme="dark"] {
-  /* === DUNKEL = exakt die Online-Version (unverändert) === */
-  --bg:#08080e; --surface:#111118; --surface2:#18181f; --surface3:#20202a;
-  --border:rgba(255,255,255,0.07); --border2:rgba(255,255,255,0.13);
-  --text:#fff; --text2:rgba(255,255,255,0.5); --text3:rgba(255,255,255,0.25);
-  --accent:#6C5CE7; --accent-l:#a29bfe;
-  --green:#00cdb0; --green-b:#00f5d4;
-  --red:#ff4757; --yellow:#ffd32a;
-  --chrome-bg:rgba(8,8,14,0.92);
-  --hero-bg:linear-gradient(140deg,#16102e 0%,#0a1e1c 60%,#0d0a1e 100%);
-  --legal-p:rgba(255,255,255,0.72);
+  /* === DUNKEL (v1.1.24.3) = Abend-Version des Papier-Looks === */
+  color-scheme:dark;
+  --bg:#17161a; --surface:#201f24; --surface2:#1b1a1f; --surface3:#2a292f;
+  --border:#2b2a30; --border2:#3a3940;
+  --text:#ece9e2; --text2:rgba(236,233,226,0.55); --text3:rgba(236,233,226,0.45);
+  --accent:#6C5CE7; --accent-l:#a69cf0;
+  --green:#9fd6b0; --green-b:#9fd6b0;
+  --red:#e0887c; --yellow:#d9c66a;
+  --chrome-bg:rgba(23,22,26,0.92);
+  --hero-bg:#201f24;
+  --legal-p:rgba(236,233,226,0.72);
+  --hero-edge:#2b2a30;
+  --on-accent:#faf9f6;
+  --overlay-rgb:236,233,226;
+  --scrim-rgb:10,9,12;
+  --knob:#ece9e2;
+  --red-rgb:224,136,124; --warn-rgb:224,136,124;
+  --ok-bg:#2e4a3a; --ok-edge:rgba(159,214,176,0.28); --ok-text:#9fd6b0;
+  --chart-grid:rgba(236,233,226,0.07); --chart-axis:rgba(236,233,226,0.45);
+  --chart-bar0:rgba(236,233,226,0.09); --chart-day:rgba(236,233,226,0.5);
+  --chart-bar-rgb:108,92,231; --chart-sel-rgb:217,198,106;
+  --chart-tip-bg:rgba(108,92,231,0.96); --chart-tip-fg:#faf9f6;
 }
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
 html,body{height:100%;overflow:hidden;background:var(--bg);}
@@ -75,10 +99,10 @@ body{font-family:'Figtree',sans-serif;color:var(--text);overscroll-behavior:none
 .auth-field{width:100%;padding:14px 16px;background:var(--surface2);border:1px solid var(--border2);border-radius:12px;color:var(--text);font-family:'Figtree',sans-serif;font-size:15px;outline:none;transition:border-color .2s;-webkit-appearance:none;}
 .auth-field:focus{border-color:var(--accent);}
 .auth-field::placeholder{color:var(--text3);}
-.auth-btn{width:100%;padding:15px;background:var(--accent);border:none;border-radius:12px;color:#fff;font-family:'Figtree',sans-serif;font-size:16px;font-weight:800;cursor:pointer;margin-top:4px;transition:all .2s;box-shadow:0 6px 24px rgba(108,92,231,0.35);}
+.auth-btn{width:100%;padding:15px;background:var(--accent);border:none;border-radius:12px;color:var(--on-accent);font-family:'Figtree',sans-serif;font-size:16px;font-weight:800;cursor:pointer;margin-top:4px;transition:all .2s;box-shadow:0 6px 24px rgba(108,92,231,0.35);}
 .auth-btn:active{transform:scale(0.98);}
 .auth-btn:disabled{opacity:0.6;pointer-events:none;}
-.auth-error{background:rgba(255,71,87,0.1);border:1px solid rgba(255,71,87,0.25);border-radius:10px;padding:10px 14px;font-size:13px;font-weight:600;color:var(--red);display:none;}
+.auth-error{background:rgba(var(--red-rgb),0.1);border:1px solid rgba(var(--red-rgb),0.25);border-radius:10px;padding:10px 14px;font-size:13px;font-weight:600;color:var(--red);display:none;}
 .auth-error.show{display:block;}
 .pw-toggle{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text3);cursor:pointer;user-select:none;margin:-2px 2px 0;}
 .pw-toggle input{width:16px;height:16px;accent-color:var(--accent);cursor:pointer;margin:0;flex:none;}
@@ -99,7 +123,7 @@ body{font-family:'Figtree',sans-serif;color:var(--text);overscroll-behavior:none
 .topbar-title{font-size:20px;font-weight:900;letter-spacing:-0.5px;}
 .topbar-sub{font-size:11px;color:var(--text3);font-weight:600;margin-top:1px;display:flex;align-items:center;gap:5px;}
 .topbar-right{display:flex;align-items:flex-end;gap:8px;}
-.topbar-avatar{width:32px;height:32px;background:linear-gradient(135deg,var(--accent),#a29bfe);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;color:#fff;cursor:pointer;}
+.topbar-avatar{width:32px;height:32px;background:linear-gradient(135deg,var(--accent),#a29bfe);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;color:var(--on-accent);cursor:pointer;}
 .sync-dot{width:6px;height:6px;border-radius:50%;background:var(--green-b);display:inline-block;flex-shrink:0;}
 .sync-dot.syncing{background:var(--yellow);animation:blink 1s ease-in-out infinite;}
 .sync-dot.pending{background:var(--yellow);}
@@ -114,17 +138,17 @@ body{font-family:'Figtree',sans-serif;color:var(--text);overscroll-behavior:none
 .tabs{position:fixed;bottom:0;left:0;right:0;z-index:60;padding-bottom:max(var(--sab),16px);padding-left:var(--sal);padding-right:var(--sar);background:var(--chrome-bg);backdrop-filter:blur(28px);-webkit-backdrop-filter:blur(28px);border-top:1px solid var(--border);display:flex;align-items:flex-start;padding-top:10px;}
 .tab-btn{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;background:none;border:none;cursor:pointer;color:var(--text3);transition:color .2s;padding:0 2px;}
 .tab-btn.active{color:var(--accent-l);}
-.tab-icon{width:32px;height:32px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:16px;transition:background .2s,transform .15s;}
+.tab-icon{width:32px;height:32px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;transition:background .2s,transform .15s;}
 .tab-btn.active .tab-icon{background:rgba(108,92,231,0.18);transform:scale(1.08);}
 .tab-label{font-size:10px;font-weight:700;letter-spacing:0.2px;}
 
 /* FAB */
-.fab{position:fixed;right:20px;bottom:calc(max(var(--sab),16px) + var(--tabh) + 14px);width:52px;height:52px;background:var(--accent);border-radius:16px;border:none;display:flex;align-items:center;justify-content:center;font-size:26px;color:#fff;cursor:pointer;box-shadow:0 6px 24px rgba(108,92,231,0.45);transition:all .2s;z-index:40;}
+.fab{position:fixed;right:20px;bottom:calc(max(var(--sab),16px) + var(--tabh) + 14px);width:52px;height:52px;background:var(--accent);border-radius:16px;border:none;display:flex;align-items:center;justify-content:center;font-size:26px;color:var(--on-accent);cursor:pointer;box-shadow:0 6px 24px rgba(108,92,231,0.45);transition:all .2s;z-index:40;}
 .fab:active{transform:scale(0.92);}
 
 /* DASHBOARD */
 .dash-wrap{padding:10px 16px 8px;display:flex;flex-direction:column;gap:12px;}
-.tip-hero{background:var(--hero-bg);border:1px solid rgba(162,155,254,0.22);border-radius:22px;padding:20px;position:relative;overflow:hidden;}
+.tip-hero{background:var(--hero-bg);border:1px solid var(--hero-edge);border-radius:22px;padding:20px;position:relative;overflow:hidden;}
 .tip-hero::before{content:'';position:absolute;top:-50px;right:-50px;width:160px;height:160px;background:radial-gradient(circle,rgba(162,155,254,.22) 0%,transparent 70%);pointer-events:none;}
 .tip-hero::after{content:'';position:absolute;bottom:-40px;left:10px;width:130px;height:130px;background:radial-gradient(circle,rgba(0,245,212,.1) 0%,transparent 70%);pointer-events:none;}
 .tip-hero-eyebrow{font-size:10px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--accent-l);display:flex;align-items:center;gap:6px;margin-bottom:8px;}
@@ -136,19 +160,15 @@ body{font-family:'Figtree',sans-serif;color:var(--text);overscroll-behavior:none
 .tip-hero-sub{font-size:12px;color:var(--text2);margin-top:4px;}
 .stat-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
 .stat-card{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:4px;}
-.stat-card-icon{font-size:20px;margin-bottom:4px;}
 .stat-card-label{font-size:10px;color:var(--text2);font-weight:700;text-transform:uppercase;letter-spacing:0.5px;}
 .stat-card-val{font-size:24px;font-weight:900;letter-spacing:-0.5px;font-family:'DM Mono',monospace;margin:2px 0;}
 .stat-card-sub{font-size:10px;color:var(--text3);}
-.avg-card{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:16px;}
-.avg-card-title{font-size:14px;font-weight:800;margin-bottom:14px;}
-.avg-grid{display:grid;grid-template-columns:1fr 1fr 1fr;}
-.avg-item{text-align:center;padding:0 6px;}
-.avg-item+.avg-item{border-left:1px solid var(--border);}
-.avg-label{font-size:9px;color:var(--text3);text-transform:uppercase;letter-spacing:0.5px;font-weight:700;margin-bottom:6px;}
-.avg-val{font-size:19px;font-weight:900;font-family:'DM Mono',monospace;letter-spacing:-0.5px;}
-.avg-sub{font-size:10px;color:var(--text3);margin-top:3px;font-weight:600;}
-.avg-pct{font-size:10px;color:var(--accent-l);margin-top:2px;font-weight:700;opacity:0.85;}
+/* v1.1.24.4 Δ-Badge am Stat-Wert (Farben wie Monate-Tab: .cm-up/.cm-down) */
+.stat-card-val-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap;}
+.stat-delta{font-size:10px;font-weight:700;padding:2px 7px;border-radius:99px;border:1px solid currentColor;color:var(--text3);white-space:nowrap;}
+.stat-delta:empty{display:none;}
+.stat-pct{margin-top:2px;align-self:flex-start;font-size:10px;padding:3px 9px;}
+.stat-pct:empty{display:none;}
 .chart-card{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:16px;overflow:hidden;}
 .chart-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;}
 .chart-title{font-size:14px;font-weight:800;}
@@ -175,19 +195,19 @@ body{font-family:'Figtree',sans-serif;color:var(--text);overscroll-behavior:none
 .log-item-chips{display:flex;align-items:center;gap:5px;margin-top:5px;}
 .log-chip{font-size:10px;font-weight:700;padding:2px 8px;border-radius:7px;}
 .chip-tip{background:rgba(162,155,254,.12);color:var(--accent-l);}
-.log-item-menu{width:28px;height:28px;border-radius:8px;border:none;background:rgba(255,255,255,.06);color:var(--text2);font-size:18px;cursor:pointer;flex-shrink:0;display:flex;align-items:center;justify-content:center;padding-bottom:3px;}
-.log-item-menu:active{background:rgba(255,255,255,.15);}
+.log-item-menu{width:28px;height:28px;border-radius:8px;border:none;background:rgba(var(--overlay-rgb),.06);color:var(--text2);font-size:18px;cursor:pointer;flex-shrink:0;display:flex;align-items:center;justify-content:center;padding-bottom:3px;}
+.log-item-menu:active{background:rgba(var(--overlay-rgb),.15);}
 
 /* DROPDOWN */
 .entry-menu-overlay{position:fixed;inset:0;z-index:150;}
 .entry-menu-popup{position:fixed;z-index:151;background:var(--surface3);border:1px solid var(--border2);border-radius:16px;overflow:hidden;min-width:180px;box-shadow:0 10px 40px rgba(0,0,0,.6);}
 .entry-menu-item{display:flex;align-items:center;gap:11px;padding:14px 18px;font-size:14px;font-weight:700;cursor:pointer;transition:background .15s;color:var(--text);}
-.entry-menu-item:active{background:rgba(255,255,255,.08);}
+.entry-menu-item:active{background:rgba(var(--overlay-rgb),.08);}
 .entry-menu-item+.entry-menu-item{border-top:1px solid var(--border);}
 .entry-menu-item.danger{color:var(--red);}
 
 /* SHEET */
-.sheet-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.65);backdrop-filter:blur(4px);z-index:200;display:none;opacity:0;transition:opacity 0.25s;}
+.sheet-overlay{position:fixed;inset:0;background:rgba(var(--scrim-rgb),0.65);backdrop-filter:blur(4px);z-index:200;display:none;opacity:0;transition:opacity 0.25s;}
 .sheet-overlay.show{display:block;opacity:1;}
 .bottom-sheet{position:fixed;bottom:0;left:0;right:0;background:var(--surface);border-top:1px solid var(--border2);border-radius:24px 24px 0 0;z-index:201;transform:translateY(100%);transition:transform 0.3s cubic-bezier(0.4,0,0.2,1);max-height:88vh;overflow-y:auto;padding:0 20px;padding-bottom:max(var(--sab),20px);}
 .bottom-sheet.show{transform:translateY(0);}
@@ -199,14 +219,14 @@ body{font-family:'Figtree',sans-serif;color:var(--text);overscroll-behavior:none
 .form-input:focus{border-color:var(--accent);}
 .form-input::placeholder{color:var(--text3);font-weight:400;}
 .form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
-.form-submit{width:100%;padding:16px;background:var(--accent);border:none;border-radius:14px;color:#fff;font-family:'Figtree',sans-serif;font-size:16px;font-weight:800;cursor:pointer;margin-top:8px;transition:all .2s;box-shadow:0 6px 24px rgba(108,92,231,0.35);}
+.form-submit{width:100%;padding:16px;background:var(--accent);border:none;border-radius:14px;color:var(--on-accent);font-family:'Figtree',sans-serif;font-size:16px;font-weight:800;cursor:pointer;margin-top:8px;transition:all .2s;box-shadow:0 6px 24px rgba(108,92,231,0.35);}
 .form-submit:active{transform:scale(0.98);}
 .form-submit:disabled{opacity:0.5;pointer-events:none;}
 
 /* PROFILE */
 .profile-wrap{padding:0 16px 16px;}
 .profile-header{display:flex;flex-direction:column;align-items:center;padding:20px 0 24px;}
-.profile-avatar-large{width:72px;height:72px;background:linear-gradient(135deg,var(--accent),#a29bfe);border-radius:22px;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:800;color:#fff;margin-bottom:12px;box-shadow:0 8px 24px rgba(108,92,231,0.35);}
+.profile-avatar-large{width:72px;height:72px;background:linear-gradient(135deg,var(--accent),#a29bfe);border-radius:22px;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:800;color:var(--on-accent);margin-bottom:12px;box-shadow:0 8px 24px rgba(108,92,231,0.35);}
 .profile-name{font-size:20px;font-weight:800;}
 .profile-email{font-size:13px;color:var(--text2);margin-top:4px;}
 .settings-section-title{font-size:10px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:0.8px;padding:12px 2px 6px;}
@@ -220,17 +240,17 @@ body{font-family:'Figtree',sans-serif;color:var(--text);overscroll-behavior:none
 .guest-banner{background:rgba(108,92,231,0.1);border:1px solid rgba(108,92,231,0.25);border-radius:16px;padding:16px;margin-bottom:12px;}
 .guest-banner-title{font-size:13px;font-weight:800;color:var(--accent-l);margin-bottom:6px;}
 .guest-banner-sub{font-size:12px;color:var(--text2);line-height:1.5;margin-bottom:12px;}
-.guest-banner-btn{width:100%;padding:11px;background:var(--accent);border:none;border-radius:10px;color:#fff;font-family:'Figtree',sans-serif;font-size:13px;font-weight:800;cursor:pointer;}
-.logout-btn{width:100%;padding:15px;background:rgba(255,71,87,0.1);border:1px solid rgba(255,71,87,0.25);border-radius:14px;color:var(--red);font-family:'Figtree',sans-serif;font-size:15px;font-weight:800;cursor:pointer;margin-top:4px;transition:all .2s;}
-.logout-btn:active{background:rgba(255,71,87,0.2);}
+.guest-banner-btn{width:100%;padding:11px;background:var(--accent);border:none;border-radius:10px;color:var(--on-accent);font-family:'Figtree',sans-serif;font-size:13px;font-weight:800;cursor:pointer;}
+.logout-btn{width:100%;padding:15px;background:rgba(var(--red-rgb),0.1);border:1px solid rgba(var(--red-rgb),0.25);border-radius:14px;color:var(--red);font-family:'Figtree',sans-serif;font-size:15px;font-weight:800;cursor:pointer;margin-top:4px;transition:all .2s;}
+.logout-btn:active{background:rgba(var(--red-rgb),0.2);}
 
 /* MISC */
 .empty{text-align:center;padding:40px 20px;color:var(--text3);}
-.empty-icon{font-size:40px;display:block;margin-bottom:12px;opacity:0.5;}
+.empty-icon{font-size:40px;display:flex;justify-content:center;margin-bottom:12px;opacity:0.5;}
 .empty-txt{font-size:13px;font-weight:600;}
 .toast{position:fixed;top:calc(var(--sat) + var(--topbh) + 12px);left:50%;transform:translateX(-50%) translateY(-60px);opacity:0;background:var(--surface3);border:1px solid var(--border2);border-radius:14px;padding:10px 18px;font-size:13px;font-weight:700;z-index:300;transition:transform .3s cubic-bezier(.34,1.56,.64,1),opacity .25s ease;white-space:nowrap;pointer-events:none;}
 .toast.show{transform:translateX(-50%) translateY(0);opacity:1;}
-.spinner{width:18px;height:18px;border:2px solid rgba(255,255,255,0.2);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite;display:inline-block;vertical-align:middle;margin-right:8px;}
+.spinner{width:18px;height:18px;border:2px solid rgba(var(--overlay-rgb),0.2);border-top-color:var(--on-accent);border-radius:50%;animation:spin .7s linear infinite;display:inline-block;vertical-align:middle;margin-right:8px;}
 @keyframes spin{to{transform:rotate(360deg)}}
 .col-purple{color:var(--accent-l);} .col-green{color:var(--green-b);} .col-yellow{color:var(--yellow);}
 /* DETAILS CARD */
@@ -239,7 +259,7 @@ body{font-family:'Figtree',sans-serif;color:var(--text);overscroll-behavior:none
 .details-hdr-title{font-size:14px;font-weight:800;}
 .details-toggle{display:flex;gap:4px;background:var(--surface2);border-radius:10px;padding:3px;}
 .dtoggle{padding:5px 12px;border-radius:8px;border:none;background:none;color:var(--text3);font-family:'Figtree',sans-serif;font-size:11px;font-weight:700;cursor:pointer;transition:all .2s;}
-.dtoggle.active{background:var(--accent);color:#fff;}
+.dtoggle.active{background:var(--accent);color:var(--on-accent);}
 .details-grid{display:grid;grid-template-columns:1fr 1fr;}
 .detail-item{padding:14px 16px;border-bottom:1px solid var(--border);border-right:1px solid var(--border);}
 .detail-item:nth-child(even){border-right:none;}
@@ -247,7 +267,9 @@ body{font-family:'Figtree',sans-serif;color:var(--text);overscroll-behavior:none
 .detail-item-label{font-size:9px;color:var(--text3);text-transform:uppercase;letter-spacing:0.5px;font-weight:700;margin-bottom:4px;}
 .detail-item-val{font-size:17px;font-weight:900;font-family:'DM Mono',monospace;}
 
-/* v1.1.19 Hell-Feinschliff */.tip-hero-amount,.chart-total,.avg-pct,.tip-pct-badge,.chip-tip,.log-item-rev,.col-purple,.col-green,.col-yellow{color:var(--text);}[data-theme="dark"] .tip-hero-amount,[data-theme="dark"] .chart-total,[data-theme="dark"] .avg-pct,[data-theme="dark"] .tip-pct-badge,[data-theme="dark"] .chip-tip,[data-theme="dark"] .col-purple{color:var(--accent-l);}[data-theme="dark"] .log-item-rev,[data-theme="dark"] .col-green{color:var(--green-b);}[data-theme="dark"] .col-yellow{color:var(--yellow);}.topbar-title{color:var(--accent-l);}[data-theme="dark"] .topbar-title{color:var(--text);}.seg{display:flex;gap:3px;background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:3px;}.seg button{flex:1;padding:9px 6px;border:none;background:transparent;color:var(--text2);font-family:'Figtree',sans-serif;font-size:12px;font-weight:700;border-radius:8px;cursor:pointer;transition:all .15s;letter-spacing:.3px;}.seg button.on{background:var(--surface);color:var(--text);box-shadow:0 1px 3px rgba(0,0,0,.12);}
+/* v1.1.19 Hell-Feinschliff */.tip-hero-amount,.chart-total,.tip-pct-badge,.chip-tip,.log-item-rev,.col-purple,.col-green,.col-yellow{color:var(--text);}.topbar-title{color:var(--accent-l);}.seg{display:flex;gap:3px;background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:3px;}.seg button{flex:1;padding:9px 6px;border:none;background:transparent;color:var(--text2);font-family:'Figtree',sans-serif;font-size:12px;font-weight:700;border-radius:8px;cursor:pointer;transition:all .15s;letter-spacing:.3px;}.seg button.on{background:var(--surface);color:var(--text);box-shadow:0 1px 3px rgba(0,0,0,.12);}
+/* v1.1.24.3 Dark: flache Hero-Card ohne Glows */
+[data-theme="dark"] .tip-hero::before,[data-theme="dark"] .tip-hero::after{display:none;}
 /* Monatsvergleich */
 .cm-wrap{padding:0 16px;}
 .cm-page-title{font-size:20px;font-weight:900;margin:14px 2px 4px;}
@@ -279,17 +301,17 @@ body{font-family:'Figtree',sans-serif;color:var(--text);overscroll-behavior:none
 .cm-col-head{font-size:10px;color:var(--text3);font-weight:800;text-transform:uppercase;letter-spacing:.4px;text-align:right;}
 .cm-chiprow{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px;-webkit-overflow-scrolling:touch;}
 .cm-chip{flex-shrink:0;padding:7px 14px;border-radius:99px;border:1px solid var(--border2);background:var(--surface);color:var(--text2);font-family:'Figtree',sans-serif;font-size:12px;font-weight:700;cursor:pointer;}
-.cm-chip.active{background:var(--accent);border-color:var(--accent);color:#fff;}
+.cm-chip.active{background:var(--accent);border-color:var(--accent);color:var(--on-accent);}
 .cm-jobs{font-size:11px;color:var(--text3);margin:-2px 0 8px;}
-.job-row{display:flex;align-items:flex-start;gap:10px;padding:12px 0;border-bottom:1px dashed var(--border);}
+.job-row{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px dashed var(--border);}
 .job-row:last-child{border-bottom:none;}
 .job-info{flex:1;min-width:0;}
 .job-name{font-size:14px;font-weight:800;}
 .job-meta{font-size:11px;color:var(--text3);margin-top:2px;}
 .job-bal{font-size:11px;color:var(--text2);margin-top:3px;line-height:1.5;}
 .job-btn{padding:8px 12px;border-radius:10px;border:1px solid var(--border2);background:transparent;color:var(--text2);font-family:'Figtree',sans-serif;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap;}
-.job-btn.primary{background:var(--accent);border-color:var(--accent);color:#fff;}
-.job-form{display:flex;flex-direction:column;gap:8px;padding:10px 0 4px;}
+.job-btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent);}
+.job-form{display:flex;flex-direction:column;gap:8px;padding:12px 16px 14px;}
 .job-check{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--text2);line-height:1.4;}
 /* v1.1.20 Erinnerungen */
 .rem-row{display:flex;align-items:center;gap:10px;padding:6px 0;}
@@ -297,6 +319,31 @@ body{font-family:'Figtree',sans-serif;color:var(--text);overscroll-behavior:none
 .rem-day{flex:1;font-size:13px;font-weight:700;}
 .rem-time{width:112px;padding:8px 10px;font-size:14px;font-weight:700;}
 .rem-time:disabled{opacity:.4;}
+/* v1.1.24.2 Erinnerungen-Sheet */
+.tl-switch,.rem-row input[type=checkbox]{-webkit-appearance:none;appearance:none;position:relative;width:44px;height:26px;border-radius:13px;background:var(--border2);margin:0;flex:none;cursor:pointer;transition:background .2s;}
+.tl-switch::after,.rem-row input[type=checkbox]::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:var(--knob);box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .2s;}
+.tl-switch:checked,.rem-row input[type=checkbox]:checked{background:var(--accent);}
+.tl-switch:checked::after,.rem-row input[type=checkbox]:checked::after{transform:translateX(18px);}
+.rem-card{background:var(--surface2);border:1px solid var(--border);border-radius:14px;padding:12px 14px;margin-bottom:12px;}
+.rem-master{display:flex;align-items:center;justify-content:space-between;gap:12px;}
+.rem-warn{font-size:12px;font-weight:600;line-height:1.45;color:var(--red);background:rgba(var(--warn-rgb),.08);border:1px solid rgba(var(--warn-rgb),.25);border-radius:12px;padding:10px 12px;margin-bottom:12px;}
+/* v1.1.24.2 Chart-Monatswechsel */
+.chart-head{gap:6px;}
+.chart-head-l,.chart-head-r{display:flex;align-items:center;gap:6px;min-width:0;}
+.chart-head-l{flex:1;}
+.chart-head-l .chart-title{font-size:13px;letter-spacing:-.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;}
+.chart-nav{width:32px;height:32px;flex:none;border-radius:10px;border:1px solid var(--border2);background:var(--surface2);color:var(--text2);font-family:'Figtree',sans-serif;font-size:18px;font-weight:700;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0 0 2px;}
+.chart-nav:disabled{opacity:.3;cursor:default;}
+#mainChart{touch-action:none;-webkit-user-select:none;user-select:none;}
+/* v1.1.24.1 Feedback */
+.fb-chips{display:flex;gap:8px;margin-bottom:14px;}
+.fb-chip{flex:1;padding:11px 6px;border-radius:12px;border:1px solid var(--border2);background:var(--surface2);color:var(--text2);font-family:'Figtree',sans-serif;font-size:13px;font-weight:700;cursor:pointer;transition:all .15s;}
+.fb-chip.on{background:rgba(108,92,231,.15);border-color:rgba(108,92,231,.45);color:var(--accent-l);}
+.fb-text{min-height:130px;resize:vertical;font-size:15px;font-weight:500;line-height:1.5;font-family:'Figtree',sans-serif;}
+.fb-count{text-align:right;font-size:11px;font-weight:600;color:var(--text3);margin-top:5px;}
+.fb-count.warn{color:var(--red);}
+.fb-hint{font-size:12px;color:var(--text3);line-height:1.5;margin:4px 2px 14px;}
+.toast{white-space:normal;max-width:calc(100vw - 32px);text-align:center;}
 /* v1.1.21 Onboarding (Bon-Stil) + Speicher-Bestaetigung */
 #onboard{
   display:none;position:fixed;inset:0;z-index:240;
@@ -332,7 +379,11 @@ body{font-family:'Figtree',sans-serif;color:var(--text);overscroll-behavior:none
 .ob-btn:active{transform:scale(.98);}
 .ob-skip{background:none;border:none;color:#57516b;font-family:'DM Mono',monospace;font-size:10.5px;letter-spacing:.3px;padding:12px;cursor:pointer;margin-top:4px;}
 .sp-card{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:calc(100% - 48px);max-width:340px;background:var(--surface);border:1px solid var(--border2);border-radius:22px;padding:24px 20px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.45);}
-.sp-check{font-size:40px;line-height:1;animation:pop .4s ease;}
+.sp-check{font-size:40px;line-height:1;animation:pop .4s ease;color:var(--ok-text);display:flex;justify-content:center;}
+/* v1.1.24.4: Linien-Icons statt Emojis */
+.ico{width:1em;height:1em;display:block;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
+.loading-logo,.auth-logo{color:var(--on-accent);}
+.loading-logo{font-size:38px;}
 .sp-title{font-size:17px;font-weight:900;margin-top:8px;}
 .sp-date{font-size:12px;color:var(--text3);font-weight:600;margin-top:2px;}
 .sp-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px;}
@@ -346,13 +397,13 @@ body{font-family:'Figtree',sans-serif;color:var(--text);overscroll-behavior:none
 
 <!-- LOADING -->
 <div id="screen-loading">
-  <div class="loading-logo">🍽️</div>
+  <div class="loading-logo"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3v7a2 2 0 0 0 2 2v9M7 3v5M9 3v7a2 2 0 0 1-2 2"/><path d="M19 21V3c-1.7 1-3 3.3-3 6v4h3"/></svg></div>
   <div class="loading-text" data-i18n="loading">TipLog wird geladen…</div>
 </div>
 
 <!-- AUTH -->
 <div id="screen-auth">
-  <div class="auth-logo">🍽️</div>
+  <div class="auth-logo"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3v7a2 2 0 0 0 2 2v9M7 3v5M9 3v7a2 2 0 0 1-2 2"/><path d="M19 21V3c-1.7 1-3 3.3-3 6v4h3"/></svg></div>
   <div class="auth-title">TipLog</div>
   <div class="auth-sub" data-i18n="authSub">Dein Schicht- & Trinkgeld-Tracker</div>
   <div class="auth-tabs">
@@ -394,7 +445,7 @@ body{font-family:'Figtree',sans-serif;color:var(--text);overscroll-behavior:none
 </div>
 
 <div id="screen-recovery">
-  <div class="auth-logo">🍽️</div>
+  <div class="auth-logo"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3v7a2 2 0 0 0 2 2v9M7 3v5M9 3v7a2 2 0 0 1-2 2"/><path d="M19 21V3c-1.7 1-3 3.3-3 6v4h3"/></svg></div>
   <div class="auth-title" data-i18n="recTitle">Neues Passwort</div>
   <div class="auth-sub" data-i18n="recSub">Wähle ein neues Passwort für dein Konto.</div>
   <div class="auth-form">
@@ -430,7 +481,7 @@ body{font-family:'Figtree',sans-serif;color:var(--text);overscroll-behavior:none
 <!-- TOPBAR -->
 <div class="topbar" id="main-topbar" style="display:none;">
   <div class="topbar-left">
-    <div class="topbar-title">TipLog 🍽️</div>
+    <div class="topbar-title">TipLog</div>
     <div class="topbar-sub"><span id="sync-label" data-i18n="syncReady">Bereit</span><span class="sync-dot" id="sync-dot"></span></div>
   </div>
   <div class="topbar-right">
@@ -448,56 +499,38 @@ body{font-family:'Figtree',sans-serif;color:var(--text);overscroll-behavior:none
         <div class="tip-hero-unit">avg</div>
       </div>
       <div class="tip-pct-badge" id="h-tip-pct" data-i18n="heroPctZero">0.0% vom Ø Umsatz</div>
-      <div class="tip-hero-sub" id="h-shifts-lbl" data-i18n="heroShiftsInit">— Schichten diesen Monat</div>
+      <div class="tip-hero-sub" id="h-shifts-lbl" data-i18n="heroShiftsInit">— Schichten gesamt</div>
     </div>
     <div class="stat-row">
       <div class="stat-card">
-        <div class="stat-card-icon">💜</div>
-        <div class="stat-card-label" data-i18n="tipThisMonth">Tip diesen Monat</div>
-        <div class="stat-card-val col-purple" id="s-tip-month">€0</div>
-        <div class="stat-card-sub" id="s-tip-month-count" data-i18n="zeroShifts">0 Schichten</div>
+        <div class="stat-card-label" data-i18n="avgLastMonth">⌀ letzter Monat</div>
+        <div class="stat-card-val-row"><div class="stat-card-val col-purple" id="s-avg-lm">—</div><span class="stat-delta" id="s-avg-lm-delta"></span></div>
+        <div class="tip-pct-badge stat-pct" id="s-avg-lm-pct"></div>
+        <div class="stat-card-sub" id="s-avg-lm-sub" data-i18n="zeroShifts">0 Schichten</div>
       </div>
       <div class="stat-card">
-        <div class="stat-card-icon">📅</div>
-        <div class="stat-card-label" data-i18n="shiftsTotal">Schichten gesamt</div>
-        <div class="stat-card-val col-green" id="s-shifts-total">0</div>
-        <div class="stat-card-sub" data-i18n="allTime">alle Zeiten</div>
+        <div class="stat-card-label" data-i18n="avgLastWeek">⌀ letzte Woche</div>
+        <div class="stat-card-val col-purple" id="s-avg-lw">—</div>
+        <div class="tip-pct-badge stat-pct" id="s-avg-lw-pct"></div>
+        <div class="stat-card-sub" id="s-avg-lw-sub" data-i18n="zeroShifts">0 Schichten</div>
       </div>
     </div>
-    <div class="avg-card">
-      <div class="avg-card-title" data-i18n="avgCardTitle">⌀ Tip Durchschnitt</div>
-      <div class="avg-grid">
-        <div class="avg-item">
-          <div class="avg-label" data-i18n="lastDay">Letzter Tag</div>
-          <div class="avg-val col-purple" id="avg-day">—</div>
-          <div class="avg-pct" id="avg-day-pct"></div>
-          <div class="avg-sub" id="avg-day-sub" data-i18n="noEntry">kein Eintrag</div>
-        </div>
-        <div class="avg-item">
-          <div class="avg-label" data-i18n="days7">7 Tage</div>
-          <div class="avg-val col-purple" id="avg-week">—</div>
-          <div class="avg-pct" id="avg-week-pct"></div>
-          <div class="avg-sub" id="avg-week-sub" data-i18n="zeroShifts">0 Schichten</div>
-        </div>
-        <div class="avg-item">
-          <div class="avg-label" data-i18n="month">Monat</div>
-          <div class="avg-val col-purple" id="avg-month">—</div>
-          <div class="avg-pct" id="avg-month-pct"></div>
-          <div class="avg-sub" id="avg-month-sub" data-i18n="zeroShifts">0 Schichten</div>
-        </div>
-      </div>
+    <div class="stat-card">
+      <div class="stat-card-label" data-i18n="tipThisMonth">Tip diesen Monat</div>
+      <div class="stat-card-val col-purple" id="s-tip-month">€0</div>
+      <div class="stat-card-sub" id="s-tip-month-count" data-i18n="zeroShifts">0 Schichten</div>
     </div>
     <div class="chart-card">
       <div class="chart-head">
-        <div class="chart-title" data-i18n="chartTitle">Trinkgeld — dieser Monat</div>
-        <div class="chart-total" id="chart-total-val">€0</div>
+        <div class="chart-head-l"><button class="chart-nav" id="chart-prev" onclick="chartMonth(-1)">‹</button><div class="chart-title" id="chart-title">Trinkgeld</div></div>
+        <div class="chart-head-r"><div class="chart-total" id="chart-total-val">€0</div><button class="chart-nav" id="chart-next" onclick="chartMonth(1)" disabled>›</button></div>
       </div>
       <div class="chart-wrap"><canvas id="mainChart" style="cursor:pointer;"></canvas></div>
-      <div class="legend-item"><div class="legend-dot" style="background:var(--accent-l)"></div><span data-i18n="chartLegend">Trinkgeld · antippen für Details</span></div>
+      <div class="legend-item"><div class="legend-dot" style="background:var(--accent)"></div><span data-i18n="chartLegend">Trinkgeld · antippen für Details</span></div>
     </div>
     <div class="details-card">
       <div class="details-hdr">
-        <div class="details-hdr-title" data-i18n="details">📊 Details</div>
+        <div class="details-hdr-title" data-i18n="details">Details</div>
         <div class="details-toggle">
           <button class="dtoggle active" id="dtoggle-month" data-i18n="dtMonth" onclick="setDetailsPeriod('month')">Monat</button>
           <button class="dtoggle" id="dtoggle-all" data-i18n="dtAll" onclick="setDetailsPeriod('all')">Gesamt</button>
@@ -508,10 +541,10 @@ body{font-family:'Figtree',sans-serif;color:var(--text);overscroll-behavior:none
         <div class="detail-item"><div class="detail-item-label" data-i18n="dTipTotal">Tip gesamt</div><div class="detail-item-val col-purple" id="d-tip">€0</div></div>
         <div class="detail-item"><div class="detail-item-label" data-i18n="dTipPct">Ø Tip %</div><div class="detail-item-val col-purple" id="d-tip-pct">0.0%</div></div>
         <div class="detail-item"><div class="detail-item-label" data-i18n="dBestDay">Bester Tip-Tag</div><div class="detail-item-val col-yellow" id="d-best-tip">—</div></div>
-        <div class="detail-item"><div class="detail-item-label" data-i18n="dTipMax">💜 Größter Tip</div><div class="detail-item-val col-purple" id="d-tip-max">—</div></div>
-        <div class="detail-item"><div class="detail-item-label"><span style="filter:hue-rotate(270deg) saturate(2) brightness(1.1);display:inline-block;">💔</span> <span data-i18n="dTipMin">Kleinster Tip</span></div><div class="detail-item-val col-purple" id="d-tip-min">—</div></div>
-        <div class="detail-item"><div class="detail-item-label" data-i18n="dRevMax">📈 Größter Umsatz</div><div class="detail-item-val col-green" id="d-umsatz-max">—</div></div>
-        <div class="detail-item"><div class="detail-item-label" data-i18n="dRevMin">📉 Kleinster Umsatz</div><div class="detail-item-val col-green" id="d-umsatz-min">—</div></div>
+        <div class="detail-item"><div class="detail-item-label" data-i18n="dTipMax">Größter Tip</div><div class="detail-item-val col-purple" id="d-tip-max">—</div></div>
+        <div class="detail-item"><div class="detail-item-label"><span data-i18n="dTipMin">Kleinster Tip</span></div><div class="detail-item-val col-purple" id="d-tip-min">—</div></div>
+        <div class="detail-item"><div class="detail-item-label" data-i18n="dRevMax">Größter Umsatz</div><div class="detail-item-val col-green" id="d-umsatz-max">—</div></div>
+        <div class="detail-item"><div class="detail-item-label" data-i18n="dRevMin">Kleinster Umsatz</div><div class="detail-item-val col-green" id="d-umsatz-min">—</div></div>
       </div>
     </div>
   </div>
@@ -553,17 +586,17 @@ body{font-family:'Figtree',sans-serif;color:var(--text);overscroll-behavior:none
       <div class="profile-email" id="profile-email">—</div>
     </div>
     <div id="guest-banner" class="guest-banner" style="display:none;">
-      <div class="guest-banner-title" data-i18n="guestTitle">☁️ Daten nur lokal gespeichert</div>
+      <div class="guest-banner-title" data-i18n="guestTitle">Daten nur lokal gespeichert</div>
       <div class="guest-banner-sub" data-i18n="guestSub">Im Gast-Modus werden Schichten nur auf diesem Gerät gespeichert. Erstelle ein Konto für sicheren Cloud-Sync.</div>
       <button class="guest-banner-btn" data-i18n="guestBtn" onclick="showAuthScreen()">Jetzt Konto erstellen →</button>
     </div>
     <div class="settings-section-title" data-i18n="secStats">Statistik</div>
     <div class="settings-card">
       <div class="settings-row">
-        <div class="settings-row-left"><div class="settings-row-title" data-i18n="rowTotalTip">💰 Gesamt Trinkgeld</div><div class="settings-row-sub" id="profile-total-tip">—</div></div>
+        <div class="settings-row-left"><div class="settings-row-title" data-i18n="rowTotalTip">Gesamt Trinkgeld</div><div class="settings-row-sub" id="profile-total-tip">—</div></div>
       </div>
       <div class="settings-row">
-        <div class="settings-row-left"><div class="settings-row-title" data-i18n="rowTotalShifts">📅 Schichten gesamt</div><div class="settings-row-sub" id="profile-total-shifts">—</div></div>
+        <div class="settings-row-left"><div class="settings-row-title" data-i18n="rowTotalShifts">Schichten gesamt</div><div class="settings-row-sub" id="profile-total-shifts">—</div></div>
       </div>
     </div>
     <div id="jobs-section" style="display:none;">
@@ -574,11 +607,11 @@ body{font-family:'Figtree',sans-serif;color:var(--text);overscroll-behavior:none
       <div class="settings-section-title" data-i18n="secAccount">Konto</div>
       <div class="settings-card">
         <div class="settings-row">
-          <div class="settings-row-left"><div class="settings-row-title" data-i18n="rowChangePw">🔐 Passwort ändern</div><div class="settings-row-sub" data-i18n="rowChangePwSub">Reset-Link per E-Mail</div></div>
+          <div class="settings-row-left"><div class="settings-row-title" data-i18n="rowChangePw">Passwort ändern</div><div class="settings-row-sub" data-i18n="rowChangePwSub">Reset-Link per E-Mail</div></div>
           <button class="settings-btn" data-i18n="btnSend" onclick="openChangePassword(this)">Senden</button>
         </div>
         <div class="settings-row" onclick="openDeleteAccount()" style="cursor:pointer;">
-          <div class="settings-row-left"><div class="settings-row-title" data-i18n="rowDelete" style="color:var(--red);">🗑️ Konto löschen</div><div class="settings-row-sub" data-i18n="rowDeleteSub">Alle Daten unwiderruflich entfernen</div></div>
+          <div class="settings-row-left"><div class="settings-row-title" data-i18n="rowDelete" style="color:var(--red);">Konto löschen</div><div class="settings-row-sub" data-i18n="rowDeleteSub">Alle Daten unwiderruflich entfernen</div></div>
           <div style="color:var(--red);font-size:18px;">›</div>
         </div>
       </div>
@@ -600,46 +633,52 @@ body{font-family:'Figtree',sans-serif;color:var(--text);overscroll-behavior:none
     </div>
     <div id="remind-section" style="display:none;">
       <div class="settings-section-title" data-i18n="secRemind">Erinnerung</div>
-      <div class="settings-card" style="padding:14px 16px;">
-        <div class="settings-row" style="padding:0 0 10px;border-bottom:1px solid var(--border);">
-          <div class="settings-row-left"><div class="settings-row-title" id="remind-title">🔔 Tägliche Erinnerung</div><div class="settings-row-sub" id="remind-sub">Erinnert dich abends ans Eintragen</div></div>
-          <button class="settings-btn" id="remind-toggle" onclick="toggleRemind()">Aus</button>
+      <div class="settings-card">
+        <div class="settings-row" onclick="openRemind()" style="cursor:pointer;">
+          <div class="settings-row-left"><div class="settings-row-title" data-i18n="remRowTitle">Erinnerungen</div><div class="settings-row-sub" id="remind-sub">Aus</div></div>
+          <div style="color:var(--text3);font-size:18px;">›</div>
         </div>
-        <div id="remind-days" style="display:none;padding-top:10px;"></div>
+      </div>
+    </div>
+    <div class="settings-section-title" data-i18n="secFeedback">Feedback</div>
+    <div class="settings-card">
+      <div class="settings-row">
+        <div class="settings-row-left"><div class="settings-row-title" data-i18n="rowFeedback">Idee oder Fehler melden</div><div class="settings-row-sub" data-i18n="rowFeedbackSub">Wir lesen jede Nachricht</div></div>
+        <button class="settings-btn" data-i18n="btnFeedback" onclick="openFeedback()">Feedback senden</button>
       </div>
     </div>
     <div class="settings-section-title" data-i18n="secLegal">Rechtliches</div>
     <div class="settings-card">
       <div class="settings-row" onclick="showLegal('datenschutz')" style="cursor:pointer;">
-        <div class="settings-row-left"><div class="settings-row-title" data-i18n="rowPrivacy">🔒 Datenschutzerklärung</div><div class="settings-row-sub" data-i18n="rowPrivacySub">Welche Daten wir verarbeiten</div></div>
+        <div class="settings-row-left"><div class="settings-row-title" data-i18n="rowPrivacy">Datenschutzerklärung</div><div class="settings-row-sub" data-i18n="rowPrivacySub">Welche Daten wir verarbeiten</div></div>
         <div style="color:var(--text3);font-size:18px;">›</div>
       </div>
       <div class="settings-row" onclick="showLegal('agb')" style="cursor:pointer;">
-        <div class="settings-row-left"><div class="settings-row-title" data-i18n="rowTerms">📄 Nutzungsbedingungen</div><div class="settings-row-sub" data-i18n="rowTermsSub">AGB für die App</div></div>
+        <div class="settings-row-left"><div class="settings-row-title" data-i18n="rowTerms">Nutzungsbedingungen</div><div class="settings-row-sub" data-i18n="rowTermsSub">AGB für die App</div></div>
         <div style="color:var(--text3);font-size:18px;">›</div>
       </div>
     </div>
     <button class="logout-btn" data-i18n="logout" onclick="handleLogout()">Abmelden</button>
-    <div style="text-align:center;font-size:11px;font-weight:600;color:var(--text3);margin-top:18px;">TipLog v1.1.24</div>
+    <div id="app-version" style="text-align:center;font-size:11px;font-weight:600;color:var(--text3);margin-top:18px;">TipLog v1.1.24.4</div>
     <div style="height:16px;"></div>
   </div>
 </div>
 
 <!-- TABS -->
 <div class="tabs" id="main-tabs" style="display:none;">
-  <button class="tab-btn active" id="tab-home" onclick="showTab('home')"><div class="tab-icon">📊</div><div class="tab-label" data-i18n="tabDash">Dashboard</div></button>
-  <button class="tab-btn" id="tab-log" onclick="showTab('log')"><div class="tab-icon">📋</div><div class="tab-label" data-i18n="tabHist">Verlauf</div></button>
-  <button class="tab-btn" id="tab-months" onclick="showTab('months')"><div class="tab-icon">📅</div><div class="tab-label" data-i18n="tabMonths">Monate</div></button>
-  <button class="tab-btn" id="tab-profile" onclick="showTab('profile')"><div class="tab-icon">👤</div><div class="tab-label" data-i18n="tabProf">Profil</div></button>
+  <button class="tab-btn active" id="tab-home" onclick="showTab('home')"><div class="tab-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div><div class="tab-label" data-i18n="tabDash">Dashboard</div></button>
+  <button class="tab-btn" id="tab-log" onclick="showTab('log')"><div class="tab-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg></div><div class="tab-label" data-i18n="tabHist">Verlauf</div></button>
+  <button class="tab-btn" id="tab-months" onclick="showTab('months')"><div class="tab-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></div><div class="tab-label" data-i18n="tabMonths">Monate</div></button>
+  <button class="tab-btn" id="tab-profile" onclick="showTab('profile')"><div class="tab-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg></div><div class="tab-label" data-i18n="tabProf">Profil</div></button>
 </div>
 
 <!-- FAB -->
 <button class="fab" id="main-fab" style="display:none;" onclick="openSheet('add')">＋</button>
 
 <!-- SPEICHER-BESTAETIGUNG -->
-<div id="save-pop" style="display:none;position:fixed;inset:0;z-index:230;background:rgba(0,0,0,.55);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);" onclick="closeSavePop()">
+<div id="save-pop" style="display:none;position:fixed;inset:0;z-index:230;background:rgba(var(--scrim-rgb),.55);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);" onclick="closeSavePop()">
   <div class="sp-card" onclick="event.stopPropagation()">
-    <div class="sp-check">✅</div>
+    <div class="sp-check"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.8"/></svg></div>
     <div class="sp-title" data-i18n="spTitle">Schicht gespeichert</div>
     <div class="sp-date" id="sp-date"></div>
     <div class="sp-grid">
@@ -698,10 +737,47 @@ body{font-family:'Figtree',sans-serif;color:var(--text);overscroll-behavior:none
   </div>
   <div id="delete-error" class="auth-error" style="margin-bottom:12px;"></div>
   <button id="delete-confirm-btn" onclick="confirmDeleteAccount()"
-    style="width:100%;padding:16px;background:rgba(255,71,87,0.15);border:1px solid rgba(255,71,87,0.3);border-radius:14px;color:var(--red);font-family:'Figtree',sans-serif;font-size:16px;font-weight:800;cursor:pointer;transition:opacity .2s;">
+    style="width:100%;padding:16px;background:rgba(var(--red-rgb),0.15);border:1px solid rgba(var(--red-rgb),0.3);border-radius:14px;color:var(--red);font-family:'Figtree',sans-serif;font-size:16px;font-weight:800;cursor:pointer;transition:opacity .2s;">
     Ja, Konto löschen
   </button>
   <button onclick="closeSheet()" data-i18n="btnCancel" style="width:100%;padding:14px;background:none;border:none;color:var(--text2);font-family:'Figtree',sans-serif;font-size:14px;font-weight:700;cursor:pointer;margin-top:6px;">Abbrechen</button>
+  <div style="height:16px;"></div>
+</div>
+
+<!-- ERINNERUNGEN SHEET -->
+<div class="bottom-sheet" id="sheet-remind">
+  <div class="sheet-handle"></div>
+  <div class="sheet-title" data-i18n="remSheetTitle">Erinnerungen</div>
+  <div class="rem-card rem-master">
+    <div class="settings-row-left"><div class="settings-row-title" data-i18n="remMasterTitle">Erinnerungen</div><div class="settings-row-sub" data-i18n="remSub">Erinnert dich abends ans Eintragen</div></div>
+    <input type="checkbox" class="tl-switch" id="remind-master" onchange="remMaster()">
+  </div>
+  <div class="rem-warn" id="remind-denied" style="display:none;"></div>
+  <div class="rem-card" id="remind-days" style="display:none;"></div>
+  <div class="fb-hint" id="remind-hint"></div>
+  <button class="form-submit" data-i18n="remDone" onclick="closeSheet()">Fertig</button>
+  <div style="height:16px;"></div>
+</div>
+
+<!-- FEEDBACK SHEET -->
+<div class="bottom-sheet" id="sheet-feedback">
+  <div class="sheet-handle"></div>
+  <div class="sheet-title" data-i18n="fbTitle">Feedback senden</div>
+  <div class="form-group">
+    <label class="form-label" data-i18n="fbLblCat">Kategorie</label>
+    <div class="fb-chips" id="fb-chips">
+      <button type="button" class="fb-chip on" data-cat="idea" data-i18n="fbCatIdea" onclick="fbSetCat('idea')">Idee</button>
+      <button type="button" class="fb-chip" data-cat="bug" data-i18n="fbCatBug" onclick="fbSetCat('bug')">Fehler</button>
+      <button type="button" class="fb-chip" data-cat="other" data-i18n="fbCatOther" onclick="fbSetCat('other')">Sonstiges</button>
+    </div>
+  </div>
+  <div class="form-group">
+    <label class="form-label" data-i18n="fbLblMsg">Nachricht</label>
+    <textarea class="form-input fb-text" id="fb-text" maxlength="2000" data-i18n-ph="fbPh" placeholder="Was können wir besser machen?" oninput="fbCount()"></textarea>
+    <div class="fb-count" id="fb-count">0 / 2000</div>
+  </div>
+  <div class="fb-hint" id="fb-hint"></div>
+  <button class="form-submit" id="fb-submit-btn" data-i18n="fbSend" onclick="submitFeedback()">Senden ✓</button>
   <div style="height:16px;"></div>
 </div>
 
@@ -709,11 +785,12 @@ body{font-family:'Figtree',sans-serif;color:var(--text);overscroll-behavior:none
 if(self!==top){try{top.location=self.location.href;}catch(e){document.documentElement.style.display='none';}}
 const SUPABASE_URL = 'https://qqninfkcgtbxbvjanage.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_cZ8QsDMvRW4sFCUCWVOUvA_EbPvr4qC';
+const APP_VERSION = '1.1.24.4';
 
 let currentSession = JSON.parse(localStorage.getItem('st_session')||'null');
 let currentUser    = JSON.parse(localStorage.getItem('st_user')||'null');
 let shifts=[], editingShiftId=null, histFilter='all', authMode='login';
-let _chartBars=[], _chartSelected=null, activeTab='home';
+let _chartBars=[], _chartSelected=null, _chartMonthOffset=0, activeTab='home';
 
 /* ---- v1.1.19.3: Sprache / Language (DE/EN) ---- */
 let LANG=(localStorage.getItem('st_lang')==='en')?'en':'de';
@@ -727,20 +804,20 @@ or:'oder',googleBtn:'Mit Google fortfahren',appleBtn:'Mit Apple fortfahren',
 acceptPre:'Mit der Nutzung akzeptierst du unsere',terms:'Nutzungsbedingungen',privacy:'Datenschutz',
 recTitle:'Neues Passwort',recSub:'Wähle ein neues Passwort für dein Konto.',recHint:'Mindestens 6 Zeichen, mit Groß- und Kleinbuchstabe.',recSubmit:'Passwort speichern',
 legalTitle:'Rechtliches',syncReady:'Bereit',
-heroEyebrow:'⌀ Trinkgeld pro Schicht',heroPctZero:'0.0% vom Ø Umsatz',heroShiftsInit:'— Schichten diesen Monat',
-tipThisMonth:'Tip diesen Monat',zeroShifts:'0 Schichten',shiftsTotal:'Schichten gesamt',allTime:'alle Zeiten',
-avgCardTitle:'⌀ Tip Durchschnitt',lastDay:'Letzter Tag',days7:'7 Tage',month:'Monat',noEntry:'kein Eintrag',
-chartTitle:'Trinkgeld — dieser Monat',chartLegend:'Trinkgeld · antippen für Details',
-details:'📊 Details',dtMonth:'Monat',dtAll:'Gesamt',dTotalRev:'Gesamtumsatz',dTipTotal:'Tip gesamt',dTipPct:'Ø Tip %',
-dBestDay:'Bester Tip-Tag',dTipMax:'💜 Größter Tip',dTipMin:'Kleinster Tip',dRevMax:'📈 Größter Umsatz',dRevMin:'📉 Kleinster Umsatz',
+heroEyebrow:'⌀ Trinkgeld pro Schicht',heroPctZero:'0.0% vom Ø Umsatz',heroShiftsInit:'— Schichten gesamt',
+tipThisMonth:'Tip diesen Monat',zeroShifts:'0 Schichten',
+avgLastMonth:'⌀ letzter Monat',avgLastWeek:'⌀ letzte Woche',heroSinceSuffix:' seit ',heroTotalSuffix:' gesamt',
+chartTitle:'Trinkgeld',chartLegend:'Trinkgeld · Finger über die Balken ziehen',
+details:'Details',dtMonth:'Monat',dtAll:'Gesamt',dTotalRev:'Gesamtumsatz',dTipTotal:'Tip gesamt',dTipPct:'Ø Tip %',
+dBestDay:'Bester Tip-Tag',dTipMax:'Größter Tip',dTipMin:'Kleinster Tip',dRevMax:'Größter Umsatz',dRevMin:'Kleinster Umsatz',
 fAll:'Alle',fMonth:'Monat',f30:'30 Tage',f7:'7 Tage',histTip:'Trinkgeld',histAvg:'Ø / Schicht',histCount:'Schichten',
-guestTitle:'☁️ Daten nur lokal gespeichert',guestSub:'Im Gast-Modus werden Schichten nur auf diesem Gerät gespeichert. Erstelle ein Konto für sicheren Cloud-Sync.',guestBtn:'Jetzt Konto erstellen →',
-secStats:'Statistik',rowTotalTip:'💰 Gesamt Trinkgeld',rowTotalShifts:'📅 Schichten gesamt',secAccount:'Konto',
-rowChangePw:'🔐 Passwort ändern',rowChangePwSub:'Reset-Link per E-Mail',btnSend:'Senden',
-rowDelete:'🗑️ Konto löschen',rowDeleteSub:'Alle Daten unwiderruflich entfernen',
+guestTitle:'Daten nur lokal gespeichert',guestSub:'Im Gast-Modus werden Schichten nur auf diesem Gerät gespeichert. Erstelle ein Konto für sicheren Cloud-Sync.',guestBtn:'Jetzt Konto erstellen →',
+secStats:'Statistik',rowTotalTip:'Gesamt Trinkgeld',rowTotalShifts:'Schichten gesamt',secAccount:'Konto',
+rowChangePw:'Passwort ändern',rowChangePwSub:'Reset-Link per E-Mail',btnSend:'Senden',
+rowDelete:'Konto löschen',rowDeleteSub:'Alle Daten unwiderruflich entfernen',
 secAppearance:'Darstellung',appearance:'Erscheinungsbild',light:'Hell',dark:'Dunkel',secLanguage:'Sprache',
-secLegal:'Rechtliches',rowPrivacy:'🔒 Datenschutzerklärung',rowPrivacySub:'Welche Daten wir verarbeiten',
-rowTerms:'📄 Nutzungsbedingungen',rowTermsSub:'AGB für die App',logout:'Abmelden',
+secLegal:'Rechtliches',rowPrivacy:'Datenschutzerklärung',rowPrivacySub:'Welche Daten wir verarbeiten',
+rowTerms:'Nutzungsbedingungen',rowTermsSub:'AGB für die App',logout:'Abmelden',
 tabDash:'Dashboard',tabHist:'Verlauf',tabProf:'Profil',
 sheetAddTitle:'Schicht hinzufügen',sheetEditTitle:'Schicht bearbeiten',lblDate:'Datum',lblRevenue:'Umsatz (€) *',lblTip:'Trinkgeld (€) *',
 lblNote:'Notiz (optional)',phNote:'z.B. Frühschicht, Sonderveranstaltung…',btnSave:'Speichern ✓',btnUpdate:'Aktualisieren ✓',
@@ -757,45 +834,47 @@ feNet:'Keine Internetverbindung. Bitte prüfe deine Verbindung und versuch es er
 feRate:'Zu viele Anfragen in kurzer Zeit. Bitte warte einen Moment und versuch es dann erneut.',
 feExists:'Diese E-Mail ist bereits registriert. Bitte melde dich an.',feWeak:'Das Passwort ist zu schwach (mind. 6 Zeichen, Groß- und Kleinbuchstabe).',
 fe400:'Das hat nicht geklappt. Bitte prüfe deine Eingaben und versuch es erneut.',feGeneric:'Etwas ist schiefgelaufen. Bitte versuch es erneut.',errCode:'Fehlercode: ',
-toastResent:'✉️ Bestätigungs-E-Mail erneut gesendet',errEnterEmailFirst:'Bitte zuerst deine E-Mail-Adresse oben eingeben.',errEmailValid:'Bitte gib eine gültige E-Mail-Adresse ein.',
-waitPre:'Bitte warte noch ',waitPost:' Sekunden, bevor du eine neue E-Mail anforderst.',btnResetSent:'E-Mail gesendet ✅',
+toastResent:'Bestätigungs-E-Mail erneut gesendet',errEnterEmailFirst:'Bitte zuerst deine E-Mail-Adresse oben eingeben.',errEmailValid:'Bitte gib eine gültige E-Mail-Adresse ein.',
+waitPre:'Bitte warte noch ',waitPost:' Sekunden, bevor du eine neue E-Mail anforderst.',btnResetSent:'E-Mail gesendet',
 resetSentMsg:'E-Mail gesendet! Schau in dein Postfach – auch im Spam-Ordner. Es kann ein paar Minuten dauern.',
 lg1:' Eintrag ist',lgN:' Einträge sind',lgTail:' noch nicht synchronisiert und gehen beim Abmelden verloren. Trotzdem abmelden?',
 toastWaitAgain:'Bitte warte kurz, bevor du erneut anforderst.',btnSending:'Senden…',
-toastResetLink:'✉️ Reset-Link gesendet – schau in dein Postfach (auch im Spam-Ordner)',btnSent:'Gesendet ✅',
-toastPwChanged:'✅ Passwort geändert – bitte neu anmelden',guestNoAccount:'Im Gast-Modus gibt es kein Konto zum Löschen',
+toastResetLink:'Reset-Link gesendet – schau in dein Postfach (auch im Spam-Ordner)',btnSent:'Gesendet',
+toastPwChanged:'Passwort geändert – bitte neu anmelden',guestNoAccount:'Im Gast-Modus gibt es kein Konto zum Löschen',
 toastAccountDeleted:'Dein Konto wurde gelöscht',guestModeLocal:'Gast-Modus · nur lokal',suffixTotal:' gesamt',suffixShiftsLogged:' Schichten erfasst',
 syncSynced:'Synchronisiert',syncError:'Sync-Fehler',syncPend1:'1 Eintrag wartet auf Sync',syncPendN:' Einträge warten auf Sync',
-toastOffline:'📴 Offline – lokale Daten werden angezeigt',toastShiftSaved:'✅ Schicht gespeichert!',toastShiftUpdated:'✅ Schicht aktualisiert!',
-confirmDeleteShift:'Diese Schicht wirklich löschen?',toastShiftDeleted:'🗑️ Schicht gelöscht',
-toastLocalSaved:'💾 Lokal gespeichert – wird automatisch synchronisiert',synced1:'✅ 1 Eintrag synchronisiert',syncedN:' Einträge synchronisiert',
+toastOffline:'Offline – lokale Daten werden angezeigt',toastShiftSaved:'Schicht gespeichert!',toastShiftUpdated:'Schicht aktualisiert!',
+confirmDeleteShift:'Diese Schicht wirklich löschen?',toastShiftDeleted:'Schicht gelöscht',
+toastLocalSaved:'Lokal gespeichert – wird automatisch synchronisiert',synced1:'1 Eintrag synchronisiert',syncedN:' Einträge synchronisiert',
 dbError:'Datenbankfehler.',sessionExpired:'Sitzung abgelaufen – bitte neu anmelden.',noConnection:'Keine Verbindung.',
-toastPickDate:'⚠️ Bitte Datum wählen',toastValidRevenue:'⚠️ Bitte gültigen Umsatz eingeben',toastValidTip:'⚠️ Bitte gültiges Trinkgeld eingeben',
-pctOfAvg:'% vom Ø Umsatz',shift1:' Schicht',shiftN:' Schichten',thisMonthSuffix:' diesen Monat',pctOfMonth:'% des Monats',
-emptyLog:'Keine Einträge gefunden',menuEdit:'✏️ Bearbeiten',menuDelete:'🗑️ Löschen',
-authFailed:'Anmeldung fehlgeschlagen. Bitte erneut versuchen.',emailConfirmed:'✅ E-Mail bestätigt – du kannst dich jetzt anmelden',
+toastPickDate:'Bitte Datum wählen',toastValidRevenue:'Bitte gültigen Umsatz eingeben',toastValidTip:'Bitte gültiges Trinkgeld eingeben',
+pctOfAvg:'% vom Ø Umsatz',shift1:' Schicht',shiftN:' Schichten',
+emptyLog:'Keine Einträge gefunden',menuEdit:'Bearbeiten',menuDelete:'Löschen',
+authFailed:'Anmeldung fehlgeschlagen. Bitte erneut versuchen.',emailConfirmed:'E-Mail bestätigt – du kannst dich jetzt anmelden',
 tabMonths:'Monate',secJobs:'Arbeitgeber',lblJob:'Arbeitgeber',
 cmTitle:'Monatsvergleich',cmHint:'Jede Karte zeigt den Unterschied zum Vormonat. Tippe zwei Monate an, um sie direkt miteinander zu vergleichen.',
 cmRevenue:'Umsatz',cmAvgPerShift:'Ø Tip/Schicht',cmAvgShort:'Ø/Schicht',cmTipQuote:'Tip-Quote',perShift:' / Schicht',pctOfRev:' % vom Umsatz',
 cmEmptyFilter:'Keine Schichten für diese Auswahl.',cmEmptyAll:'Noch keine Schichten eingetragen – ab der ersten Schicht erscheint hier dein Monatsüberblick.',
-cmOneSel:'1 Monat gewählt – tippe einen zweiten für den Direktvergleich.',badgeLive:'läuft',badgeBest:'🏆 Bester Monat',chipNone:'Ohne',cmUnassigned:'ohne Zuordnung',ariaCloseCmp:'Vergleich schließen',
+cmOneSel:'1 Monat gewählt – tippe einen zweiten für den Direktvergleich.',badgeLive:'läuft',badgeBest:'Bester Monat',chipNone:'Ohne',cmUnassigned:'ohne Zuordnung',ariaCloseCmp:'Vergleich schließen',
 jobEnded:' (beendet)',jobNone:'Ohne Zuordnung',jobSince:'seit ',btnEndJob:'Job abschließen',lblLastDay:'Letzter Arbeitstag',btnEndConfirm:'Abschließen ✓',
 jobNoneActive:'Kein aktiver Arbeitgeber – neue Schichten bleiben ohne Zuordnung, bis du einen anlegst.',phCompany:'Firmenname, z.B. Plachutta',
 backfillPre:'Bisherige ',backfillPost:' Schichten diesem Arbeitgeber zuordnen',btnCreateJob:'Arbeitgeber anlegen',
-toastJobName:'⚠️ Bitte Firmennamen eingeben',toastBackfillFail:'⚠️ Zuordnung alter Schichten fehlgeschlagen – bitte später erneut',toastJobCreated:'✅ Arbeitgeber angelegt',toastJobNeedsNet:'⚠️ Anlegen nur mit Internetverbindung möglich',
-toastJobEnded:'🏁 Job abgeschlossen – Bilanz im Profil',toastJobEndNeedsNet:'⚠️ Abschließen nur mit Internetverbindung möglich',
-secRemind:'Erinnerung',remTitle:'🔔 Tägliche Erinnerung',remSub:'Erinnert dich abends ans Eintragen',remOn:'An',remOff:'Aus',remDaysTitle:'Uhrzeit pro Tag',
-remDenied:'⚠️ Mitteilungen sind für TipLog deaktiviert – bitte in den iOS-Einstellungen erlauben',remOnToast:'🔔 Erinnerung aktiv',remOffToast:'Erinnerung ausgeschaltet',
+toastJobName:'Bitte Firmennamen eingeben',toastBackfillFail:'Zuordnung alter Schichten fehlgeschlagen – bitte später erneut',toastJobCreated:'Arbeitgeber angelegt',toastJobNeedsNet:'Anlegen nur mit Internetverbindung möglich',
+toastJobEnded:'Job abgeschlossen – Bilanz im Profil',toastJobEndNeedsNet:'Abschließen nur mit Internetverbindung möglich',
+secRemind:'Erinnerung',remTitle:'Tägliche Erinnerung',remSub:'Erinnert dich abends ans Eintragen',remOn:'An',remOff:'Aus',remDaysTitle:'Uhrzeit pro Tag',
+remDenied:'Mitteilungen sind für TipLog deaktiviert – bitte in den iOS-Einstellungen erlauben',remOnToast:'Erinnerung aktiv',remOffToast:'Erinnerung ausgeschaltet',
+remRowTitle:'Erinnerungen',remSheetTitle:'Erinnerungen',remMasterTitle:'Erinnerungen',remDone:'Fertig',remHintNative:'Lokale Mitteilung auf diesem Gerät',remHintMailPre:'Per E-Mail an ',
+remDaily:'täglich',remNDays:' Tage',remNoDays:'keine Tage',remVarTimes:'versch. Uhrzeiten',chartNoEntry:'kein Eintrag',chartPrev:'Vorheriger Monat',chartNext:'Nächster Monat',
 remV1:'Trinkgeld schon eingetragen? Falls nicht – dauert nur 30 Sekunden.',
-remV2:'Feierabend? Trag schnell deinen Tip ein. 💜',
+remV2:'Feierabend? Trag schnell deinen Tip ein.',
 remV3:'Wie lief die Schicht heute? Einmal eintragen, fertig.',
-remV4:'Heute gearbeitet? Dein Verlauf hätte gern den Eintrag. ✅',
+remV4:'Heute gearbeitet? Dein Verlauf hätte gern den Eintrag.',
 remV5:'Cash gezählt? Ab damit in TipLog.',
-remV6:'Erst eintragen, dann Feierabend. 🍻',
-remV7:'Dein Trinkgeld zählt sich nicht von selbst. 😉',
+remV6:'Erst eintragen, dann Feierabend.',
+remV7:'Dein Trinkgeld zählt sich nicht von selbst.',
 remV8:'Keine Lücke im Verlauf – Schicht von heute noch eintragen?',
 remV9:'Kleine Zahl, große Statistik: Tip von heute sichern.',
-remV10:'Der Monatsvergleich will gefüttert werden. 📅',
+remV10:'Der Monatsvergleich will gefüttert werden.',
 remV11:'Dein zukünftiges Ich sagt danke – trag den Tip noch ein.',
 obT1:'Trinkgeld eintragen',obX1:'Tippe unten rechts auf ＋, gib Umsatz und Trinkgeld ein – fertig in 30 Sekunden. Notiz optional.',
 obT2:'Deine Statistiken',obX2:'Das Dashboard zeigt Schnitt und Verlauf – der Tab „Monate“ vergleicht ganze Monate miteinander.',
@@ -804,10 +883,15 @@ obT4:'Hell oder Dunkel',obX4:'Papier-Look oder Dark Mode – umschalten jederzei
 obT5:'Nichts mehr vergessen',obX5:'TipLog erinnert dich abends ans Eintragen. Uhrzeit und Tage passt du im Profil an – oder du schaltest es dort ganz aus.',
 obNext:'Weiter',obSkip:'Überspringen',obRemOn:'Erinnerungen aktivieren',obRemOff:'Ohne Erinnerungen starten',
 spTitle:'Schicht gespeichert',spOk:'Passt ✓',spPctPre:'Du nimmst ',spPctPost:' % vom Umsatz mit nach Hause',
-spBest:'🏆 Dein bester Tip diesen Monat!',spSumPre:'Damit im ',spSumMid:' aus ',
+spBest:'Dein bester Tip diesen Monat!',spSumPre:'Damit im ',spSumMid:' aus ',
 obX5w:'TipLog erinnert dich abends per E-Mail ans Eintragen – an deine Konto-Adresse. Zeiten änderst du im Profil.',
 obRemOnW:'E-Mail-Erinnerungen aktivieren',
-erTitle:'🔔 E-Mail-Erinnerung',erSubPre:'Abends per E-Mail an ',erOnToast:'📧 E-Mail-Erinnerung aktiv',erOffToast:'E-Mail-Erinnerung ausgeschaltet',erSaveFail:'⚠️ Speichern nur mit Internetverbindung möglich'
+erTitle:'E-Mail-Erinnerung',erSubPre:'Abends per E-Mail an ',erOnToast:'E-Mail-Erinnerung aktiv',erOffToast:'E-Mail-Erinnerung ausgeschaltet',erSaveFail:'Speichern nur mit Internetverbindung möglich',
+secFeedback:'Feedback',rowFeedback:'Idee oder Fehler melden',rowFeedbackSub:'Wir lesen jede Nachricht',btnFeedback:'Feedback senden',
+fbTitle:'Feedback senden',fbLblCat:'Kategorie',fbCatIdea:'Idee',fbCatBug:'Fehler',fbCatOther:'Sonstiges',
+fbLblMsg:'Nachricht',fbPh:'Was können wir besser machen?',fbHintPre:'Wir antworten per E-Mail an ',fbSend:'Senden ✓',fbSending:'Wird gesendet…',
+fbTooShort:'Bitte mindestens 5 Zeichen schreiben.',fbThanks:'Danke! Dein Feedback ist angekommen.',fbErrPre:'Senden fehlgeschlagen: ',
+fbRate:'Maximal 5 Nachrichten pro Tag – bitte morgen wieder.',fbGuest:'Feedback ist nur mit einem Konto möglich.'
 },
 en:{
 loading:'Loading TipLog…',authSub:'Your shift & tip tracker',tabLogin:'Sign in',tabRegister:'Sign up',
@@ -818,20 +902,20 @@ or:'or',googleBtn:'Continue with Google',appleBtn:'Continue with Apple',
 acceptPre:'By using the app you accept our',terms:'Terms of Use',privacy:'Privacy Policy',
 recTitle:'New password',recSub:'Choose a new password for your account.',recHint:'At least 6 characters, with uppercase and lowercase letters.',recSubmit:'Save password',
 legalTitle:'Legal',syncReady:'Ready',
-heroEyebrow:'⌀ Tips per shift',heroPctZero:'0.0% of Ø revenue',heroShiftsInit:'— shifts this month',
-tipThisMonth:'Tips this month',zeroShifts:'0 shifts',shiftsTotal:'Total shifts',allTime:'all time',
-avgCardTitle:'⌀ Tip average',lastDay:'Last day',days7:'7 days',month:'Month',noEntry:'no entry',
-chartTitle:'Tips — this month',chartLegend:'Tips · tap for details',
-details:'📊 Details',dtMonth:'Month',dtAll:'All time',dTotalRev:'Total revenue',dTipTotal:'Total tips',dTipPct:'Ø tip %',
-dBestDay:'Best tip day',dTipMax:'💜 Biggest tip',dTipMin:'Smallest tip',dRevMax:'📈 Biggest revenue',dRevMin:'📉 Smallest revenue',
+heroEyebrow:'⌀ Tips per shift',heroPctZero:'0.0% of Ø revenue',heroShiftsInit:'— shifts total',
+tipThisMonth:'Tips this month',zeroShifts:'0 shifts',
+avgLastMonth:'⌀ last month',avgLastWeek:'⌀ last week',heroSinceSuffix:' since ',heroTotalSuffix:' total',
+chartTitle:'Tips',chartLegend:'Tips · drag across the bars',
+details:'Details',dtMonth:'Month',dtAll:'All time',dTotalRev:'Total revenue',dTipTotal:'Total tips',dTipPct:'Ø tip %',
+dBestDay:'Best tip day',dTipMax:'Biggest tip',dTipMin:'Smallest tip',dRevMax:'Biggest revenue',dRevMin:'Smallest revenue',
 fAll:'All',fMonth:'Month',f30:'30 days',f7:'7 days',histTip:'Tips',histAvg:'Ø / shift',histCount:'Shifts',
-guestTitle:'☁️ Data stored locally only',guestSub:'In guest mode, shifts are only stored on this device. Create an account for secure cloud sync.',guestBtn:'Create an account →',
-secStats:'Statistics',rowTotalTip:'💰 Total tips',rowTotalShifts:'📅 Total shifts',secAccount:'Account',
-rowChangePw:'🔐 Change password',rowChangePwSub:'Reset link via email',btnSend:'Send',
-rowDelete:'🗑️ Delete account',rowDeleteSub:'Permanently remove all data',
+guestTitle:'Data stored locally only',guestSub:'In guest mode, shifts are only stored on this device. Create an account for secure cloud sync.',guestBtn:'Create an account →',
+secStats:'Statistics',rowTotalTip:'Total tips',rowTotalShifts:'Total shifts',secAccount:'Account',
+rowChangePw:'Change password',rowChangePwSub:'Reset link via email',btnSend:'Send',
+rowDelete:'Delete account',rowDeleteSub:'Permanently remove all data',
 secAppearance:'Appearance',appearance:'Appearance',light:'Light',dark:'Dark',secLanguage:'Language',
-secLegal:'Legal',rowPrivacy:'🔒 Privacy Policy',rowPrivacySub:'What data we process',
-rowTerms:'📄 Terms of Use',rowTermsSub:'Terms for the app',logout:'Sign out',
+secLegal:'Legal',rowPrivacy:'Privacy Policy',rowPrivacySub:'What data we process',
+rowTerms:'Terms of Use',rowTermsSub:'Terms for the app',logout:'Sign out',
 tabDash:'Dashboard',tabHist:'History',tabProf:'Profile',
 sheetAddTitle:'Add shift',sheetEditTitle:'Edit shift',lblDate:'Date',lblRevenue:'Revenue (€) *',lblTip:'Tip (€) *',
 lblNote:'Note (optional)',phNote:'e.g. morning shift, special event…',btnSave:'Save ✓',btnUpdate:'Update ✓',
@@ -848,45 +932,47 @@ feNet:'No internet connection. Please check your connection and try again.',feCo
 feRate:'Too many requests. Please wait a moment and try again.',
 feExists:'This email is already registered. Please sign in.',feWeak:'The password is too weak (min. 6 characters, uppercase and lowercase).',
 fe400:"That didn't work. Please check your input and try again.",feGeneric:'Something went wrong. Please try again.',errCode:'Error code: ',
-toastResent:'✉️ Confirmation email sent again',errEnterEmailFirst:'Please enter your email address above first.',errEmailValid:'Please enter a valid email address.',
-waitPre:'Please wait another ',waitPost:' seconds before requesting a new email.',btnResetSent:'Email sent ✅',
+toastResent:'Confirmation email sent again',errEnterEmailFirst:'Please enter your email address above first.',errEmailValid:'Please enter a valid email address.',
+waitPre:'Please wait another ',waitPost:' seconds before requesting a new email.',btnResetSent:'Email sent',
 resetSentMsg:'Email sent! Check your inbox – including the spam folder. It may take a few minutes.',
 lg1:' entry has',lgN:' entries have',lgTail:' not been synced yet and will be lost if you sign out. Sign out anyway?',
 toastWaitAgain:'Please wait a moment before requesting again.',btnSending:'Sending…',
-toastResetLink:'✉️ Reset link sent – check your inbox (and spam folder)',btnSent:'Sent ✅',
-toastPwChanged:'✅ Password changed – please sign in again',guestNoAccount:'There is no account to delete in guest mode',
+toastResetLink:'Reset link sent – check your inbox (and spam folder)',btnSent:'Sent',
+toastPwChanged:'Password changed – please sign in again',guestNoAccount:'There is no account to delete in guest mode',
 toastAccountDeleted:'Your account has been deleted',guestModeLocal:'Guest mode · local only',suffixTotal:' total',suffixShiftsLogged:' shifts logged',
 syncSynced:'Synced',syncError:'Sync error',syncPend1:'1 entry waiting to sync',syncPendN:' entries waiting to sync',
-toastOffline:'📴 Offline – showing local data',toastShiftSaved:'✅ Shift saved!',toastShiftUpdated:'✅ Shift updated!',
-confirmDeleteShift:'Really delete this shift?',toastShiftDeleted:'🗑️ Shift deleted',
-toastLocalSaved:'💾 Saved locally – will sync automatically',synced1:'✅ 1 entry synced',syncedN:' entries synced',
+toastOffline:'Offline – showing local data',toastShiftSaved:'Shift saved!',toastShiftUpdated:'Shift updated!',
+confirmDeleteShift:'Really delete this shift?',toastShiftDeleted:'Shift deleted',
+toastLocalSaved:'Saved locally – will sync automatically',synced1:'1 entry synced',syncedN:' entries synced',
 dbError:'Database error.',sessionExpired:'Session expired – please sign in again.',noConnection:'No connection.',
-toastPickDate:'⚠️ Please pick a date',toastValidRevenue:'⚠️ Please enter a valid revenue',toastValidTip:'⚠️ Please enter a valid tip',
-pctOfAvg:'% of Ø revenue',shift1:' shift',shiftN:' shifts',thisMonthSuffix:' this month',pctOfMonth:'% of month',
-emptyLog:'No entries found',menuEdit:'✏️ Edit',menuDelete:'🗑️ Delete',
-authFailed:'Sign-in failed. Please try again.',emailConfirmed:'✅ Email confirmed – you can sign in now',
+toastPickDate:'Please pick a date',toastValidRevenue:'Please enter a valid revenue',toastValidTip:'Please enter a valid tip',
+pctOfAvg:'% of Ø revenue',shift1:' shift',shiftN:' shifts',
+emptyLog:'No entries found',menuEdit:'Edit',menuDelete:'Delete',
+authFailed:'Sign-in failed. Please try again.',emailConfirmed:'Email confirmed – you can sign in now',
 tabMonths:'Months',secJobs:'Employer',lblJob:'Employer',
 cmTitle:'Month comparison',cmHint:'Each card shows the change vs. the previous month. Tap two months to compare them directly.',
 cmRevenue:'Revenue',cmAvgPerShift:'Ø tip/shift',cmAvgShort:'Ø/shift',cmTipQuote:'Tip rate',perShift:' / shift',pctOfRev:' % of revenue',
 cmEmptyFilter:'No shifts for this selection.',cmEmptyAll:'No shifts logged yet – your monthly overview will appear here after your first shift.',
-cmOneSel:'1 month selected – tap a second one to compare.',badgeLive:'current',badgeBest:'🏆 Best month',chipNone:'None',cmUnassigned:'unassigned',ariaCloseCmp:'Close comparison',
+cmOneSel:'1 month selected – tap a second one to compare.',badgeLive:'current',badgeBest:'Best month',chipNone:'None',cmUnassigned:'unassigned',ariaCloseCmp:'Close comparison',
 jobEnded:' (ended)',jobNone:'No employer',jobSince:'since ',btnEndJob:'Close job',lblLastDay:'Last working day',btnEndConfirm:'Close ✓',
 jobNoneActive:'No active employer – new shifts stay unassigned until you create one.',phCompany:'Company name, e.g. Plachutta',
 backfillPre:'Assign your existing ',backfillPost:' shifts to this employer',btnCreateJob:'Create employer',
-toastJobName:'⚠️ Please enter a company name',toastBackfillFail:'⚠️ Assigning old shifts failed – please try again later',toastJobCreated:'✅ Employer created',toastJobNeedsNet:'⚠️ Creating an employer requires an internet connection',
-toastJobEnded:'🏁 Job closed – summary in your profile',toastJobEndNeedsNet:'⚠️ Closing requires an internet connection',
-secRemind:'Reminder',remTitle:'🔔 Daily reminder',remSub:'Reminds you to log your shift in the evening',remOn:'On',remOff:'Off',remDaysTitle:'Time per day',
-remDenied:'⚠️ Notifications are disabled for TipLog – please allow them in iOS Settings',remOnToast:'🔔 Reminder active',remOffToast:'Reminder turned off',
+toastJobName:'Please enter a company name',toastBackfillFail:'Assigning old shifts failed – please try again later',toastJobCreated:'Employer created',toastJobNeedsNet:'Creating an employer requires an internet connection',
+toastJobEnded:'Job closed – summary in your profile',toastJobEndNeedsNet:'Closing requires an internet connection',
+secRemind:'Reminder',remTitle:'Daily reminder',remSub:'Reminds you to log your shift in the evening',remOn:'On',remOff:'Off',remDaysTitle:'Time per day',
+remDenied:'Notifications are disabled for TipLog – please allow them in iOS Settings',remOnToast:'Reminder active',remOffToast:'Reminder turned off',
+remRowTitle:'Reminders',remSheetTitle:'Reminders',remMasterTitle:'Reminders',remDone:'Done',remHintNative:'Local notification on this device',remHintMailPre:'By email to ',
+remDaily:'daily',remNDays:' days',remNoDays:'no days',remVarTimes:'various times',chartNoEntry:'no entry',chartPrev:'Previous month',chartNext:'Next month',
 remV1:'Logged your tips yet? If not – it only takes 30 seconds.',
-remV2:'Done for the day? Quickly log your tips. 💜',
+remV2:'Done for the day? Quickly log your tips.',
 remV3:'How was your shift today? Log it once, done.',
-remV4:'Worked today? Your history wants that entry. ✅',
+remV4:'Worked today? Your history wants that entry.',
 remV5:'Counted your cash? Put it in TipLog.',
-remV6:'Log it first, then call it a night. 🍻',
-remV7:'Your tips won\'t count themselves. 😉',
+remV6:'Log it first, then call it a night.',
+remV7:'Your tips won\'t count themselves.',
 remV8:'No gaps in your history – log today\'s shift?',
 remV9:'Small number, big stats: save today\'s tips.',
-remV10:'Your month comparison wants feeding. 📅',
+remV10:'Your month comparison wants feeding.',
 remV11:'Future you says thanks – log those tips now.',
 obT1:'Log your tips',obX1:'Tap ＋ at the bottom right, enter revenue and tips – done in 30 seconds. Note optional.',
 obT2:'Your stats',obX2:'The dashboard shows your average and history – the “Months” tab compares whole months.',
@@ -895,10 +981,15 @@ obT4:'Light or dark',obX4:'Paper look or dark mode – switch anytime in your pr
 obT5:'Never forget again',obX5:'TipLog reminds you in the evening to log your shift. Adjust time and days in your profile – or turn it off there.',
 obNext:'Next',obSkip:'Skip',obRemOn:'Enable reminders',obRemOff:'Start without reminders',
 spTitle:'Shift saved',spOk:'Got it ✓',spPctPre:'You take home ',spPctPost:' % of your revenue',
-spBest:'🏆 Your best tip this month!',spSumPre:'So far in ',spSumMid:' from ',
+spBest:'Your best tip this month!',spSumPre:'So far in ',spSumMid:' from ',
 obX5w:'TipLog reminds you by email in the evening – sent to your account address. Adjust times in your profile.',
 obRemOnW:'Enable email reminders',
-erTitle:'🔔 Email reminder',erSubPre:'Evening email to ',erOnToast:'📧 Email reminder active',erOffToast:'Email reminder turned off',erSaveFail:'⚠️ Saving requires an internet connection'
+erTitle:'Email reminder',erSubPre:'Evening email to ',erOnToast:'Email reminder active',erOffToast:'Email reminder turned off',erSaveFail:'Saving requires an internet connection',
+secFeedback:'Feedback',rowFeedback:'Report an idea or bug',rowFeedbackSub:'We read every message',btnFeedback:'Send feedback',
+fbTitle:'Send feedback',fbLblCat:'Category',fbCatIdea:'Idea',fbCatBug:'Bug',fbCatOther:'Other',
+fbLblMsg:'Message',fbPh:'What could we do better?',fbHintPre:'We reply by email to ',fbSend:'Send ✓',fbSending:'Sending…',
+fbTooShort:'Please write at least 5 characters.',fbThanks:'Thanks! Your feedback has arrived.',fbErrPre:'Sending failed: ',
+fbRate:'Maximum 5 messages per day – please try again tomorrow.',fbGuest:'Feedback requires an account.'
 }};
 function t(k){const d=I18N[LANG]||I18N.de;return d[k]!==undefined?d[k]:(I18N.de[k]!==undefined?I18N.de[k]:k);}
 function DLOC(){return LANG==='de'?'de-AT':'en-GB';}
@@ -915,6 +1006,7 @@ function setLang(l){
   if(currentUser){updateSyncUI();renderHome();renderLog();updateProfileUI();if(activeTab==='months')renderMonths();planRemindersSoon();if(emailRem&&emailRem.enabled)_erSave();}
 }
 applyLang();
+document.getElementById('app-version').textContent='TipLog v'+APP_VERSION;
 
 /* ---- v1.1.14: Offline-Queue & Session-Persistenz ---- */
 const REFRESH_MARGIN_S=120; // Token so viele Sekunden vor Ablauf proaktiv erneuern
@@ -1291,7 +1383,7 @@ async function resendConfirmation(){
 let _resetCooldownUntil=0;
 function showResetSent(){
   const s=document.getElementById('auth-reset-status');s.style.display='block';
-  s.innerHTML='<div style="display:flex;align-items:center;gap:8px;background:rgba(46,213,115,0.12);border:1px solid rgba(46,213,115,0.3);border-radius:10px;padding:10px 14px;"><span style="font-size:18px;display:inline-block;animation:pop .4s ease;">✅</span><span style="font-size:13px;font-weight:600;color:var(--text);">'+esc(t('resetSentMsg'))+'</span></div>';
+  s.innerHTML='<div style="display:flex;align-items:center;gap:8px;background:var(--ok-bg);border:1px solid var(--ok-edge);border-radius:10px;padding:10px 14px;"><span style="font-size:18px;display:inline-flex;color:var(--ok-text);animation:pop .4s ease;"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.8"/></svg></span><span style="font-size:13px;font-weight:600;color:var(--text);">'+esc(t('resetSentMsg'))+'</span></div>';
 }
 async function handlePasswordReset(){
   const email=document.getElementById('auth-email').value.trim();
@@ -1303,7 +1395,7 @@ async function handlePasswordReset(){
   try{
     await sbFetch('/auth/v1/recover',{method:'POST',body:JSON.stringify({email})});
     _resetCooldownUntil=Date.now()+60000;
-    btn.textContent=t('btnResetSent');btn.style.color='#2ed573';
+    btn.textContent=t('btnResetSent');btn.style.color='var(--ok-text)';
     clearFails(email);document.getElementById('auth-error').classList.remove('show');showResetSent();
   }catch(e){const f=friendlyAuthError(e);showAuthError(f.text,f.code);btn.disabled=false;}
 }
@@ -1329,7 +1421,7 @@ async function openChangePassword(btn){
     showToast(t('toastResetLink'));
     if(btn){btn.textContent=t('btnSent');btn.style.opacity='0.6';}
   }catch(e){
-    showToast('⚠️ '+mapDbError(e.message||''));
+    showToast(''+mapDbError(e.message||''));
     if(btn){btn.disabled=false;btn.textContent=t('btnSend');}
   }
 }
@@ -1370,7 +1462,7 @@ async function createJob(){
       }catch(e2){showToast(t('toastBackfillFail'));}
     }
     showToast(t('toastJobCreated'));
-    renderJobsUI();renderLog();if(activeTab==='months')renderMonths();planRemindersSoon();
+    renderJobsUI();renderHome();renderLog();if(activeTab==='months')renderMonths();planRemindersSoon();
   }catch(e){showToast(t('toastJobNeedsNet'));}
 }
 async function endJob(id){
@@ -1381,7 +1473,7 @@ async function endJob(id){
     const j=jobs.find(x=>x.id===id);if(j)j.end_date=end;
     localStorage.setItem('st_jobs',JSON.stringify(jobs));
     _jobEndMode=false;showToast(t('toastJobEnded'));
-    renderJobsUI();if(activeTab==='months')renderMonths();planRemindersSoon();
+    renderJobsUI();renderHome();if(activeTab==='months')renderMonths();planRemindersSoon();
   }catch(e){showToast(t('toastJobEndNeedsNet'));}
 }
 function _jobDateFmt(d){return d?new Date(d+'T12:00:00').toLocaleDateString(DLOC(),{day:'2-digit',month:'short',year:'numeric'}):'\u2014';}
@@ -1482,7 +1574,7 @@ function renderMonths(){
       if(parts.length)deltaRow='<div class="cm-delta"><span>vs. '+_ymShort(_ymPrev(k))+':</span>'+parts.join('<span style="opacity:.4;">\u00b7</span>')+'</div>';
     }
     let jobsLine='';
-    if(jobs.length&&_cmpJob==='all'){const ns=[...new Set(byM[k].map(s=>s.job_id&&_jobName(s.job_id)).filter(Boolean))];const un=byM[k].some(s=>!s.job_id);if(ns.length)jobsLine='<div class="cm-jobs">🏢 '+ns.map(esc).join(' \u00b7 ')+(un?' \u00b7 '+t('cmUnassigned'):'')+'</div>';}
+    if(jobs.length&&_cmpJob==='all'){const ns=[...new Set(byM[k].map(s=>s.job_id&&_jobName(s.job_id)).filter(Boolean))];const un=byM[k].some(s=>!s.job_id);if(ns.length)jobsLine='<div class="cm-jobs">'+ns.map(esc).join(' \u00b7 ')+(un?' \u00b7 '+t('cmUnassigned'):'')+'</div>';}
     out+='<div class="cm-card'+(sel?' sel':'')+'" onclick="toggleCmpSel(\''+k+'\')">'
       +'<div class="cm-head"><div class="cm-title">'+_ymLabel(k)+'</div>'+badges+'<div class="cm-check"></div></div>'
       +'<div class="cm-grid">'
@@ -1513,25 +1605,57 @@ function _remRowsHTML(days,fn){
   }
   return h;
 }
+/* v1.1.24.2: Status-Text fuer die Profil-Zeile, z.B. "An · Mo–Fr · 21:45" */
+function _remStatus(on,days){
+  if(!on)return t('remOff');
+  const act=[];for(let i=1;i<=7;i++)if(days[i]&&days[i].on)act.push(i);
+  if(!act.length)return t('remOn')+' · '+t('remNoDays');
+  const nm=i=>_remDayName(i).replace(/\.$/,'');
+  let lbl;
+  if(act.length===7)lbl=t('remDaily');
+  else if(act.length===1)lbl=nm(act[0]);
+  else if(act[act.length-1]-act[0]===act.length-1)lbl=nm(act[0])+'–'+nm(act[act.length-1]);
+  else lbl=act.length+t('remNDays');
+  const times=act.map(i=>days[i].t||'21:45');
+  const tm=times.every(x=>x===times[0])?times[0]:t('remVarTimes');
+  return t('remOn')+' · '+lbl+' · '+tm;
+}
+let _remPermDenied=false;
 function renderRemindUI(){
   const sec=document.getElementById('remind-section');if(!sec)return;
-  const ttl=document.getElementById('remind-title'),sub=document.getElementById('remind-sub'),btn=document.getElementById('remind-toggle'),days=document.getElementById('remind-days');
+  const sub=document.getElementById('remind-sub'),days=document.getElementById('remind-days');
+  const mst=document.getElementById('remind-master'),hint=document.getElementById('remind-hint'),warn=document.getElementById('remind-denied');
+  let on,dd,fn;
   if(_LN()){
-    sec.style.display='block';
-    ttl.textContent=t('remTitle');sub.textContent=t('remSub');btn.onclick=toggleRemind;
-    const cfg=_remLoad();
-    btn.textContent=cfg.on?t('remOn'):t('remOff');btn.style.opacity=cfg.on?'1':'0.6';
-    days.style.display=cfg.on?'block':'none';
-    days.innerHTML=cfg.on?_remRowsHTML(cfg.days,'rem'):'';
-    return;
+    const cfg=_remLoad();on=!!cfg.on;dd=cfg.days;fn='rem';
+    hint.textContent=t('remHintNative');
+    warn.style.display=_remPermDenied?'block':'none';warn.textContent=t('remDenied');
+  }else{
+    if(isGuest()||!_erReady){sec.style.display='none';return;}
+    const c=_erCfg();on=!!c.enabled;dd=c.days;fn='er';
+    hint.textContent=t('remHintMailPre')+((currentUser&&currentUser.email)||'');
+    warn.style.display='none';
   }
-  if(isGuest()||!_erReady){sec.style.display='none';return;}
   sec.style.display='block';
-  const c=_erCfg();
-  ttl.textContent=t('erTitle');sub.textContent=t('erSubPre')+((currentUser&&currentUser.email)||'');btn.onclick=toggleEmailRem;
-  btn.textContent=c.enabled?t('remOn'):t('remOff');btn.style.opacity=c.enabled?'1':'0.6';
-  days.style.display=c.enabled?'block':'none';
-  days.innerHTML=c.enabled?_remRowsHTML(c.days,'er'):'';
+  sub.textContent=_remStatus(on,dd);
+  mst.checked=on;
+  days.style.display=on?'block':'none';
+  days.innerHTML=on?_remRowsHTML(dd,fn):'';
+}
+async function _remCheckPerm(){
+  const LN=_LN();if(!LN)return;
+  try{const p=await LN.checkPermissions();_remPermDenied=_remLoad().on&&p.display!=='granted';}catch(e){}
+  renderRemindUI();
+}
+function openRemind(){
+  renderRemindUI();
+  document.getElementById('sheet-overlay').classList.add('show');
+  document.getElementById('sheet-remind').classList.add('show');
+  _remCheckPerm();
+}
+async function remMaster(){
+  if(_LN())await toggleRemind();else toggleEmailRem();
+  renderRemindUI();
 }
 function remDay(i,on){const c=_remLoad();(c.days[i]=c.days[i]||{t:'21:45'}).on=!!on;_remSave(c);}
 function remTime(i,v){const c=_remLoad();(c.days[i]=c.days[i]||{on:true}).t=(v||'21:45');_remSave(c);}
@@ -1542,10 +1666,10 @@ async function toggleRemind(){
     try{
       let p=await LN.checkPermissions();
       if(p.display!=='granted')p=await LN.requestPermissions();
-      if(p.display!=='granted'){showToast(t('remDenied'),3400);return;}
+      if(p.display!=='granted'){_remPermDenied=true;showToast(t('remDenied'),3400);return;}
     }catch(e){return;}
-    cfg.on=true;showToast(t('remOnToast'));
-  }else{cfg.on=false;showToast(t('remOffToast'));}
+    _remPermDenied=false;cfg.on=true;showToast(t('remOnToast'));
+  }else{_remPermDenied=false;cfg.on=false;showToast(t('remOffToast'));}
   _remSave(cfg);
 }
 async function planReminders(){
@@ -1582,12 +1706,12 @@ function initRemind(){
 const OB_KEY='st_onboard_done';
 const OB_BASE=[
  {i:'＋',t:'obT1',x:'obX1'},
- {i:'📊',t:'obT2',x:'obX2'},
- {i:'🏢',t:'obT3',x:'obX3'},
- {i:'🌗',t:'obT4',x:'obX4'}
+ {i:'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>',t:'obT2',x:'obX2'},
+ {i:'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="1"/><path d="M9 7h.01M15 7h.01M9 11h.01M15 11h.01M9 15h.01M15 15h.01M10 21v-3h4v3"/></svg>',t:'obT3',x:'obX3'},
+ {i:'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v18" /><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>',t:'obT4',x:'obX4'}
 ];
-const OB_REM_NATIVE={i:'🔔',t:'obT5',x:'obX5',rem:'native'};
-const OB_REM_MAIL={i:'📧',t:'obT5',x:'obX5w',rem:'mail'};
+const OB_REM_NATIVE={i:'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg>',t:'obT5',x:'obX5',rem:'native'};
+const OB_REM_MAIL={i:'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>',t:'obT5',x:'obX5w',rem:'mail'};
 function _obList(){const s=OB_BASE.slice();s.push(_LN()?OB_REM_NATIVE:OB_REM_MAIL);return s;}
 let _obIdx=0;
 function maybeShowOnboarding(){
@@ -1730,7 +1854,7 @@ async function loadShifts(){
   catch(e){
     shifts=loadCachedShifts();renderHome();renderLog();if(activeTab==='months')renderMonths();planRemindersSoon();updateSyncUI();
     if(e.status===0){showToast(t('toastOffline'));}
-    else{setSyncStatus('error');showToast('⚠️ '+mapDbError(e.message));}
+    else{setSyncStatus('error');showToast(''+mapDbError(e.message));}
   }
 }
 
@@ -1782,7 +1906,7 @@ async function queueWrite(op,okMsg){
       enqueue(op);showToast(t('toastLocalSaved'));
       if(!currentSession)showAuthScreen(); // 401 trotz Refresh-Versuch = Session endgültig ungültig
       setTimeout(flushQueue,1500);
-    }else{setSyncStatus('error');showToast('⚠️ '+mapDbError(e.message));await loadShifts();} // 4xx: optimistische Änderung per Server-Reload zurückrollen
+    }else{setSyncStatus('error');showToast(''+mapDbError(e.message));await loadShifts();} // 4xx: optimistische Änderung per Server-Reload zurückrollen
   }
 }
 
@@ -1809,7 +1933,7 @@ async function flushQueue(){
       }
     }
   }finally{_flushing=false;updateSyncUI();}
-  if(synced&&!loadQueue().length){showToast(synced===1?t('synced1'):'✅ '+synced+t('syncedN'));await loadShifts();}
+  if(synced&&!loadQueue().length){showToast(synced===1?t('synced1'):''+synced+t('syncedN'));await loadShifts();}
 }
 
 function mapDbError(msg){
@@ -1838,6 +1962,50 @@ function closeSheet(){
   document.getElementById('sheet-overlay').classList.remove('show');
   document.querySelectorAll('.bottom-sheet').forEach(s=>s.classList.remove('show'));
   document.getElementById('entry-menu-overlay')?.remove();
+}
+
+/* ---- v1.1.24.1: In-App-Feedback ---- */
+let fbCategory='idea',_fbSending=false;
+function fbPlatform(){try{if(window.Capacitor&&typeof window.Capacitor.isNativePlatform==='function')return window.Capacitor.isNativePlatform()?'ios':'web';}catch{}return IS_NATIVE?'ios':'web';}
+function fbSetCat(c){
+  fbCategory=c;
+  document.querySelectorAll('#fb-chips .fb-chip').forEach(b=>b.classList.toggle('on',b.getAttribute('data-cat')===c));
+}
+function fbCount(){
+  const ta=document.getElementById('fb-text'),c=document.getElementById('fb-count');
+  const n=ta.value.length;c.textContent=n+' / 2000';c.classList.toggle('warn',n>=2000);
+}
+function openFeedback(){
+  if(isGuest()){showToast(t('fbGuest'));return;}
+  fbSetCat(fbCategory);fbCount();
+  document.getElementById('fb-hint').textContent=t('fbHintPre')+(currentUser?.email||'—');
+  const btn=document.getElementById('fb-submit-btn');btn.disabled=false;btn.textContent=t('fbSend');
+  document.getElementById('sheet-overlay').classList.add('show');
+  document.getElementById('sheet-feedback').classList.add('show');
+  setTimeout(()=>document.getElementById('fb-text').focus(),350);
+}
+async function submitFeedback(){
+  if(_fbSending)return;
+  const ta=document.getElementById('fb-text'),btn=document.getElementById('fb-submit-btn');
+  const msg=ta.value.trim();
+  if(msg.length<5){showToast(t('fbTooShort'));ta.focus();return;}
+  _fbSending=true;btn.disabled=true;btn.innerHTML='<span class="spinner"></span>'+t('fbSending');
+  try{
+    await sbFetch('/functions/v1/send-feedback',{method:'POST',body:JSON.stringify({
+      category:fbCategory,message:msg,app_version:APP_VERSION,
+      platform:fbPlatform(),
+      lang:LANG
+    })});
+    ta.value='';fbCount();closeSheet();showToast(t('fbThanks'),3000);
+  }catch(e){
+    let m=e.message;
+    if(e.status===429)m=t('fbRate');
+    else if(e.status===0||m==='network')m=t('noConnection');
+    else if(e.status===401)m=t('sessionExpired');
+    showToast(t('fbErrPre')+m,3500);
+  }finally{
+    _fbSending=false;btn.disabled=false;btn.textContent=t('fbSend');
+  }
 }
 
 function openEditSheet(id){
@@ -1885,34 +2053,31 @@ function todayStr(){const n=new Date();return `${n.getFullYear()}-${String(n.get
 function sumK(arr,k){return arr.reduce((a,e)=>a+(+e[k]||0),0);}
 function getThisMonth(){const n=new Date(),start=`${n.getFullYear()}-${String(n.getMonth()+1).padStart(2,'0')}-01`;return shifts.filter(s=>dateInt(s.date)>=dateInt(start));}
 
+/* v1.1.24.4: Hero = Ø Tip/Schicht beim aktiven Job (ohne Job: alle Schichten), darunter Vormonat / letzte 7 Tage */
 function renderHome(){
-  const month=getThisMonth(),all=shifts,cnt=month.length,n=cnt||1;
-  const tipMonth=sumK(month,'tip'),uMonth=sumK(month,'revenue'),avgTip=tipMonth/n;
-  document.getElementById('h-avg-tip').textContent=fmtS(avgTip);
-  document.getElementById('h-tip-pct').textContent=uMonth>0?(avgTip/(uMonth/n)*100).toFixed(1)+t('pctOfAvg'):'0.0'+t('pctOfAvg');
-  document.getElementById('h-shifts-lbl').textContent=cnt+(cnt===1?t('shift1'):t('shiftN'))+t('thisMonthSuffix');
-  document.getElementById('s-tip-month').textContent=fmtS(tipMonth);
-  document.getElementById('s-tip-month-count').textContent=cnt+(cnt===1?t('shift1'):t('shiftN'));
-  document.getElementById('s-shifts-total').textContent=all.length;
-  document.getElementById('chart-total-val').textContent=fmtS(tipMonth);
-  renderAvgCard();
+  const job=activeJob(),base=job?shifts.filter(s=>s.job_id===job.id):shifts,nS=c=>c+(c===1?t('shift1'):t('shiftN'));
+  const all=_mStats(base),uAvg=all.n?all.rev/all.n:0;
+  document.getElementById('h-avg-tip').textContent=fmtS(all.avg);
+  document.querySelector('#screen-home .tip-hero-eyebrow').textContent=t('heroEyebrow')+(job?' · '+job.name:'');
+  document.getElementById('h-tip-pct').textContent=(uAvg>0?(all.avg/uAvg*100).toFixed(1):'0.0')+t('pctOfAvg');
+  document.getElementById('h-shifts-lbl').textContent=nS(all.n)+(job&&job.start_date?t('heroSinceSuffix')+new Date(job.start_date+'T12:00:00').toLocaleDateString(DLOC(),{month:'long',year:'numeric'}):t('heroTotalSuffix'));
+  const _n=new Date(),lm=new Date(_n.getFullYear(),_n.getMonth()-1,1),lmKey=`${lm.getFullYear()}-${String(lm.getMonth()+1).padStart(2,'0')}`;
+  const lmS=_mStats(base.filter(s=>(s.date||'').slice(0,7)===lmKey));
+  const pctTxt=st=>st.n&&st.rev>0?(st.tip/st.rev*100).toFixed(1)+t('pctOfAvg'):'';
+  document.getElementById('s-avg-lm').textContent=lmS.n?fmtS(lmS.avg):'—';
+  document.getElementById('s-avg-lm-pct').textContent=pctTxt(lmS);
+  document.getElementById('s-avg-lm-sub').textContent=lmS.n?lm.toLocaleDateString(DLOC(),{month:'long'})+' · '+nS(lmS.n):nS(0);
+  const dEl=document.getElementById('s-avg-lm-delta'),d=lmS.n?_pctD(lmS.avg,all.avg):null;
+  dEl.textContent=_fmtD(d)||'';dEl.className='stat-delta '+_dCls(d);
+  const w7=daysAgoInt(6),tI=dateInt(todayStr()),lwS=_mStats(base.filter(s=>{const x=dateInt(s.date);return x>=w7&&x<=tI;}));
+  document.getElementById('s-avg-lw').textContent=lwS.n?fmtS(lwS.avg):'—';
+  document.getElementById('s-avg-lw-pct').textContent=pctTxt(lwS);
+  document.getElementById('s-avg-lw-sub').textContent=nS(lwS.n);
+  const tm=_mStats(base.filter(s=>(s.date||'').slice(0,7)===todayStr().slice(0,7)));
+  document.getElementById('s-tip-month').textContent=fmtS(tm.tip);
+  document.getElementById('s-tip-month-count').textContent=nS(tm.n)+' · '+_n.toLocaleDateString(DLOC(),{month:'long'});
   renderDetails();
   if(activeTab==='home'){_chartSelected=null;requestAnimationFrame(()=>{drawChart(null);initChartInteraction();});}
-}
-
-function renderAvgCard(){
-  const sorted=[...shifts].sort((a,b)=>dateInt(b.date)-dateInt(a.date));
-  const last=sorted[0]||null;
-  const tStr=todayStr(),n7=new Date();n7.setDate(n7.getDate()-6);
-  const w7=`${n7.getFullYear()}-${String(n7.getMonth()+1).padStart(2,'0')}-${String(n7.getDate()).padStart(2,'0')}`;
-  const weekD=shifts.filter(s=>{const d=dateInt(s.date);return d>=dateInt(w7)&&d<=dateInt(tStr);});
-  const monthD=getThisMonth();
-  if(last){document.getElementById('avg-day').textContent=fmtS(last.tip);document.getElementById('avg-day-pct').textContent=+last.revenue>0?(+last.tip/+last.revenue*100).toFixed(1)+'%':'';document.getElementById('avg-day-sub').textContent=new Date(last.date+'T12:00:00').toLocaleDateString(DLOC(),{day:'2-digit',month:'short'});}
-  else{document.getElementById('avg-day').textContent='—';document.getElementById('avg-day-pct').textContent='';document.getElementById('avg-day-sub').textContent=t('noEntry');}
-  if(weekD.length){const wt=sumK(weekD,'tip'),wu=sumK(weekD,'revenue');document.getElementById('avg-week').textContent=fmtS(wt/weekD.length);document.getElementById('avg-week-pct').textContent=wu>0?(wt/wu*100).toFixed(1)+'%':'';document.getElementById('avg-week-sub').textContent=weekD.length+(weekD.length===1?t('shift1'):t('shiftN'));}
-  else{document.getElementById('avg-week').textContent='—';document.getElementById('avg-week-pct').textContent='';document.getElementById('avg-week-sub').textContent='0'+t('shiftN');}
-  if(monthD.length){const mt=sumK(monthD,'tip'),mu=sumK(monthD,'revenue');document.getElementById('avg-month').textContent=fmtS(mt/monthD.length);document.getElementById('avg-month-pct').textContent=mu>0?(mt/mu*100).toFixed(1)+'%':'';document.getElementById('avg-month-sub').textContent=monthD.length+(monthD.length===1?t('shift1'):t('shiftN'));}
-  else{document.getElementById('avg-month').textContent='—';document.getElementById('avg-month-pct').textContent='';document.getElementById('avg-month-sub').textContent='0'+t('shiftN');}
 }
 
 function drawChart(selectedIdx){
@@ -1920,10 +2085,14 @@ function drawChart(selectedIdx){
   const canvas=document.getElementById('mainChart');if(!canvas)return;
   const dpr=window.devicePixelRatio||1,rect=canvas.parentElement.getBoundingClientRect(),H=rect.height||110;
   canvas.width=rect.width*dpr;canvas.height=H*dpr;canvas.style.width=rect.width+'px';canvas.style.height=H+'px';
-  const ctx=canvas.getContext('2d');ctx.scale(dpr,dpr);const W=rect.width;ctx.clearRect(0,0,W,H);const _dk=document.documentElement.getAttribute('data-theme')==='dark';const cGrid=_dk?'rgba(255,255,255,0.05)':'rgba(33,31,26,0.10)';const cAxis=_dk?'rgba(255,255,255,0.2)':'rgba(33,31,26,0.5)';const cBar0=_dk?'rgba(255,255,255,0.05)':'rgba(33,31,26,0.08)';const cDay=_dk?'rgba(255,255,255,0.28)':'rgba(33,31,26,0.55)';
-  const now=new Date(),dim=new Date(now.getFullYear(),now.getMonth()+1,0).getDate(),days=[];
-  for(let d=1;d<=dim;d++){const ds=`${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;const de=shifts.filter(e=>e.date===ds);days.push({d,ds,tip:sumK(de,'tip')});}
+  const ctx=canvas.getContext('2d');ctx.scale(dpr,dpr);const W=rect.width;ctx.clearRect(0,0,W,H);const _cs=getComputedStyle(document.documentElement),_cv=k=>_cs.getPropertyValue(k).trim();const cGrid=_cv('--chart-grid'),cAxis=_cv('--chart-axis'),cBar0=_cv('--chart-bar0'),cDay=_cv('--chart-day'),cBar=_cv('--chart-bar-rgb'),cSel=_cv('--chart-sel-rgb'),cTipBg=_cv('--chart-tip-bg'),cTipFg=_cv('--chart-tip-fg');
+  const _n=new Date(),now=new Date(_n.getFullYear(),_n.getMonth()+_chartMonthOffset,1),dim=new Date(now.getFullYear(),now.getMonth()+1,0).getDate(),days=[];
+  for(let d=1;d<=dim;d++){const ds=`${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;const de=shifts.filter(e=>e.date===ds);days.push({d,ds,tip:sumK(de,'tip'),n:de.length});}
   const maxVal=Math.max(...days.map(d=>d.tip),1),totalMonth=days.reduce((a,d)=>a+d.tip,0);
+  document.getElementById('chart-title').textContent=t('chartTitle')+' — '+now.toLocaleDateString(DLOC(),{month:'long',year:'numeric'});
+  document.getElementById('chart-total-val').textContent=fmtS(totalMonth);
+  const _pv=document.getElementById('chart-prev'),_nx=document.getElementById('chart-next');
+  _pv.setAttribute('aria-label',t('chartPrev'));_nx.setAttribute('aria-label',t('chartNext'));_nx.disabled=_chartMonthOffset>=0;
   const pad={l:28,r:8,t:16,b:22},cW=W-pad.l-pad.r,cH=H-pad.t-pad.b,gap=cW/days.length,bw=Math.max(3,Math.min(14,gap*0.55));
   ctx.strokeStyle=cGrid;ctx.lineWidth=1;
   for(let i=0;i<=3;i++){const y=pad.t+cH-(i/3)*cH;ctx.beginPath();ctx.moveTo(pad.l,y);ctx.lineTo(W-pad.r,y);ctx.stroke();if(i>0){ctx.fillStyle=cAxis;ctx.font='9px Figtree';ctx.textAlign='right';ctx.fillText(fmtS(maxVal*i/3),pad.l-3,y+3);}}
@@ -1932,30 +2101,43 @@ function drawChart(selectedIdx){
     const cx=pad.l+i*gap+gap/2,bh=Math.max(2,(day.tip/maxVal)*cH),by=pad.t+cH-bh;
     const isSel=selectedIdx===i,dimmed=selectedIdx!==null&&selectedIdx!==undefined&&!isSel;
     _chartBars.push({cx,by,bw,bh,...day});
-    if(day.tip===0){ctx.fillStyle=cBar0;ctx.beginPath();ctx.roundRect(cx-bw/2,pad.t+cH-2,bw,2,[1,1,0,0]);ctx.fill();}
-    else{const alpha=dimmed?0.15:1;const g=ctx.createLinearGradient(0,by,0,by+bh);g.addColorStop(0,`rgba(162,155,254,${isSel?1:alpha*0.88})`);g.addColorStop(1,`rgba(162,155,254,${isSel?0.4:alpha*0.15})`);ctx.fillStyle=g;if(isSel){ctx.shadowColor='rgba(162,155,254,0.5)';ctx.shadowBlur=10;}ctx.beginPath();ctx.roundRect(cx-bw/2,by,bw,bh,[3,3,0,0]);ctx.fill();ctx.shadowBlur=0;ctx.shadowColor='transparent';}
+    if(day.tip===0){ctx.fillStyle=isSel?`rgba(${cSel},1)`:cBar0;ctx.beginPath();ctx.roundRect(cx-bw/2,pad.t+cH-2,bw,2,[1,1,0,0]);ctx.fill();}
+    else{const alpha=dimmed?0.15:1;const g=ctx.createLinearGradient(0,by,0,by+bh);const rgb=isSel?cSel:cBar;g.addColorStop(0,`rgba(${rgb},${isSel?1:alpha*0.88})`);g.addColorStop(1,`rgba(${rgb},${isSel?0.4:alpha*0.15})`);ctx.fillStyle=g;if(isSel){ctx.shadowColor=`rgba(${cSel},0.5)`;ctx.shadowBlur=10;}ctx.beginPath();ctx.roundRect(cx-bw/2,by,bw,bh,[3,3,0,0]);ctx.fill();ctx.shadowBlur=0;ctx.shadowColor='transparent';}
     if(day.d%7===1){ctx.fillStyle=cDay;ctx.font='9px Figtree';ctx.textAlign='center';ctx.fillText(day.d,cx,H-5);}
   });
   if(selectedIdx!==null&&selectedIdx!==undefined){
     const bar=_chartBars[selectedIdx];
-    if(bar&&bar.tip>0){
-      const pct=totalMonth>0?(bar.tip/totalMonth*100).toFixed(1):'0.0';
-      const dateStr=new Date(bar.ds+'T12:00:00').toLocaleDateString(DLOC(),{weekday:'short',day:'2-digit',month:'short'});
-      const line1=`${fmtS(bar.tip)}  ·  ${pct}${t('pctOfMonth')}`;
-      ctx.font='bold 11.5px Figtree';const lw=ctx.measureText(line1).width;ctx.font='10px Figtree';const sw=ctx.measureText(dateStr).width;
-      const boxW=Math.max(lw,sw)+22,boxH=40;let bx=bar.cx-boxW/2;bx=Math.max(pad.l,Math.min(W-pad.r-boxW,bx));const boxY=Math.max(2,bar.by-boxH-10);
-      ctx.fillStyle='rgba(108,92,231,0.96)';ctx.beginPath();ctx.roundRect(bx,boxY,boxW,boxH,9);ctx.fill();
+    if(bar){
+      const dateStr=new Date(bar.ds+'T12:00:00').toLocaleDateString(DLOC(),{weekday:'short',day:'2-digit',month:'2-digit'}).replace(/,/g,'').replace(/^(\p{L}+)\./u,'$1');
+      const line1=bar.n?`${dateStr}  ·  ${fmtS(bar.tip)}`:`${dateStr}  ·  ${fmtS(0)}  ·  ${t('chartNoEntry')}`;
+      ctx.font='bold 11.5px Figtree';const lw=ctx.measureText(line1).width;
+      const boxW=lw+22,boxH=26;let bx=bar.cx-boxW/2;bx=Math.max(pad.l,Math.min(W-pad.r-boxW,bx));const boxY=Math.max(2,bar.by-boxH-10);
+      ctx.fillStyle=cTipBg;ctx.beginPath();ctx.roundRect(bx,boxY,boxW,boxH,9);ctx.fill();
       const tx=Math.min(Math.max(bar.cx,bx+10),bx+boxW-10);ctx.beginPath();ctx.moveTo(tx-5,boxY+boxH);ctx.lineTo(tx+5,boxY+boxH);ctx.lineTo(tx,boxY+boxH+6);ctx.closePath();ctx.fill();
-      ctx.fillStyle='#fff';ctx.textAlign='center';ctx.font='bold 11.5px Figtree';ctx.fillText(line1,bx+boxW/2,boxY+15);ctx.font='10px Figtree';ctx.globalAlpha=0.72;ctx.fillText(dateStr,bx+boxW/2,boxY+30);ctx.globalAlpha=1;
+      ctx.fillStyle=cTipFg;ctx.textAlign='center';ctx.font='bold 11.5px Figtree';ctx.fillText(line1,bx+boxW/2,boxY+17);
     }
   }
 }
 
+/* v1.1.24.2: Monatswechsel (0 = aktueller Monat, -1 = Vormonat ...) */
+function chartMonth(d){_chartMonthOffset=Math.min(0,_chartMonthOffset+d);_chartSelected=null;drawChart(null);}
+let _chartRaf=0;
+function _chartRedraw(){if(_chartRaf)return;_chartRaf=requestAnimationFrame(()=>{_chartRaf=0;drawChart(_chartSelected);});}
+/* v1.1.24.2: Drag-Auswahl – markiert waehrend des Ziehens den naechstgelegenen Balken */
 function initChartInteraction(){
   const canvas=document.getElementById('mainChart');if(!canvas||canvas._hasListener)return;canvas._hasListener=true;
-  function handleTap(cx,cy){const rect=canvas.getBoundingClientRect(),relX=cx-rect.left;let hit=null;_chartBars.forEach((bar,i)=>{if(relX>=bar.cx-Math.max(bar.bw*2.5,20)&&relX<=bar.cx+Math.max(bar.bw*2.5,20)&&bar.tip>0)hit=i;});_chartSelected=(hit===_chartSelected)?null:hit;drawChart(_chartSelected);}
-  canvas.addEventListener('click',e=>handleTap(e.clientX,e.clientY));
-  canvas.addEventListener('touchstart',e=>{e.preventDefault();handleTap(e.touches[0].clientX,e.touches[0].clientY);},{passive:false});
+  let drag=false,startIdx=null,wasSel=false,moved=false;
+  function nearest(cx){if(!_chartBars.length)return null;const relX=cx-canvas.getBoundingClientRect().left;let best=0,bd=Infinity;_chartBars.forEach((b,i)=>{const dd=Math.abs(b.cx-relX);if(dd<bd){bd=dd;best=i;}});return best;}
+  function start(cx){const i=nearest(cx);if(i===null)return;drag=true;moved=false;startIdx=i;wasSel=(i===_chartSelected);_chartSelected=i;_chartRedraw();}
+  function move(cx){if(!drag)return;const i=nearest(cx);if(i===null)return;if(i!==startIdx)moved=true;if(i!==_chartSelected){_chartSelected=i;_chartRedraw();}}
+  function end(){if(!drag)return;drag=false;if(!moved&&wasSel){_chartSelected=null;_chartRedraw();}}
+  canvas.addEventListener('touchstart',e=>{e.preventDefault();start(e.touches[0].clientX);},{passive:false});
+  canvas.addEventListener('touchmove',e=>{if(!drag)return;e.preventDefault();move(e.touches[0].clientX);},{passive:false});
+  canvas.addEventListener('touchend',end);
+  canvas.addEventListener('touchcancel',end);
+  canvas.addEventListener('mousedown',e=>{if(e.button!==0)return;e.preventDefault();start(e.clientX);});
+  window.addEventListener('mousemove',e=>{if(drag)move(e.clientX);});
+  window.addEventListener('mouseup',end);
 }
 
 function setHistFilter(filter,el){histFilter=filter;document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));el.classList.add('active');renderLog();}
@@ -1977,14 +2159,14 @@ function renderLog(){
   document.getElementById('hist-avg-tip').textContent=fmtS(avg);
   document.getElementById('hist-count').textContent=filtered.length;
   const list=document.getElementById('log-list');
-  if(!filtered.length){list.innerHTML='<div class="empty"><span class="empty-icon">📋</span><span class="empty-txt">'+esc(t('emptyLog'))+'</span></div>';return;}
+  if(!filtered.length){list.innerHTML='<div class="empty"><span class="empty-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg></span><span class="empty-txt">'+esc(t('emptyLog'))+'</span></div>';return;}
   list.innerHTML=filtered.map(s=>{
     const pct=+s.revenue>0?` · ${(+s.tip/+s.revenue*100).toFixed(1)}%`:'';
     return `<div class="log-item">
       <div class="log-item-dot"></div>
       <div class="log-item-body">
         <div class="log-item-top"><span class="log-item-date">${fmtDateShort(s.date)}</span><span class="log-item-rev">${fmtS(s.revenue||0)}</span></div>
-        <div class="log-item-chips"><span class="log-chip chip-tip">Tip ${fmtF(s.tip||0)}${pct}</span>${(jobs.length&&s.job_id&&_jobName(s.job_id))?`<span class="log-chip" style="background:rgba(255,255,255,.07);color:var(--text2);">🏢 ${esc(_jobName(s.job_id))}</span>`:''}${s.note?`<span class="log-chip" style="background:rgba(255,255,255,.07);color:var(--text2);">📝 ${esc(s.note.substring(0,20))}</span>`:''}</div>
+        <div class="log-item-chips"><span class="log-chip chip-tip">Tip ${fmtF(s.tip||0)}${pct}</span>${(jobs.length&&s.job_id&&_jobName(s.job_id))?`<span class="log-chip" style="background:rgba(var(--overlay-rgb),.07);color:var(--text2);">${esc(_jobName(s.job_id))}</span>`:''}${s.note?`<span class="log-chip" style="background:rgba(var(--overlay-rgb),.07);color:var(--text2);">${esc(s.note.substring(0,20))}</span>`:''}</div>
       </div>
       <button class="log-item-menu" onclick="showEntryMenu(event,'${s.id}')">⋮</button>
     </div>`;
@@ -2040,7 +2222,7 @@ window.addEventListener('online',()=>{maybeRefresh();flushQueue();});
 window.addEventListener('pageshow',()=>{flushQueue();});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){maybeRefresh();flushQueue();planRemindersSoon();}}); // PWA kommt in den Vordergrund (wichtig auf iOS)
 setInterval(()=>{if(!document.hidden){maybeRefresh();flushQueue();}},30000);
-function _applyTheme(m){var sd=matchMedia("(prefers-color-scheme:dark)").matches;var d=m==="dark"||(m==="system"&&sd);document.documentElement.setAttribute("data-theme",d?"dark":"light");var mt=document.querySelector('meta[name="theme-color"]');if(mt)mt.setAttribute("content",d?"#08080e":"#f2f1eb");var sg=document.getElementById("theme-seg");if(sg){var bs=sg.querySelectorAll("button");for(var i=0;i<bs.length;i++){bs[i].classList.toggle("on",bs[i].getAttribute("data-tm")===m);}}try{if(typeof drawChart==="function"&&document.getElementById("mainChart"))drawChart();}catch(e){}}function setTheme(m){localStorage.setItem("st_theme",m);_applyTheme(m);}(function(){_applyTheme(localStorage.getItem("st_theme")==="dark"?"dark":"light");})();
+function _applyTheme(m){var sd=matchMedia("(prefers-color-scheme:dark)").matches;var d=m==="dark"||(m==="system"&&sd);document.documentElement.setAttribute("data-theme",d?"dark":"light");var mt=document.querySelector('meta[name="theme-color"]');if(mt)mt.setAttribute("content",d?"#17161a":"#f2f1eb");var sg=document.getElementById("theme-seg");if(sg){var bs=sg.querySelectorAll("button");for(var i=0;i<bs.length;i++){bs[i].classList.toggle("on",bs[i].getAttribute("data-tm")===m);}}try{if(typeof drawChart==="function"&&document.getElementById("mainChart"))drawChart();}catch(e){}}function setTheme(m){localStorage.setItem("st_theme",m);_applyTheme(m);}(function(){_applyTheme(localStorage.getItem("st_theme")==="dark"?"dark":"light");})();
 if('serviceWorker'in navigator&&location.protocol!=='capacitor:'){window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{});});}
 </script>
 
