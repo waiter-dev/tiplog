@@ -439,6 +439,53 @@ body{font-family:'Figtree',sans-serif;color:var(--text);overscroll-behavior:none
 /* v1.1.24.5 Swipe-to-dismiss */
 .bottom-sheet.dragging{transition:none;}
 .sheet-overlay.dragging{transition:none;}
+/* v1.1.24.7: Free/Premium */
+.pm-lock{display:inline-flex;align-items:center;justify-content:center;color:var(--text3);}
+.pm-lock .ico{width:15px;height:15px;}
+.chart-nav.locked{padding:0;}
+.pm-locked-view{margin:18px 0 8px;padding:28px 20px;background:var(--surface);border:1px dashed var(--border2);border-radius:18px;text-align:center;cursor:pointer;}
+.pm-locked-view .pm-lock-ring{width:48px;height:48px;margin:0 auto 12px;border-radius:50%;background:var(--surface2);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;color:var(--accent-l);}
+.pm-locked-view .pm-lock-ring .ico{width:22px;height:22px;}
+.pm-locked-title{font-size:15px;font-weight:800;margin-bottom:6px;}
+.pm-locked-txt{font-size:13px;color:var(--text2);line-height:1.5;}
+.log-more{display:flex;align-items:center;justify-content:center;gap:8px;padding:14px 12px;border:1px dashed var(--border2);border-radius:14px;color:var(--text2);font-size:13px;font-weight:700;cursor:pointer;background:transparent;font-family:inherit;width:100%;}
+.log-more .ico{width:15px;height:15px;}
+.pm-sub{font-size:13px;color:var(--text2);line-height:1.5;margin:-12px 0 16px;}
+.pm-feats{background:var(--surface);border:1px solid var(--border);border-radius:16px;overflow:hidden;margin-bottom:14px;}
+.pm-feat{display:flex;align-items:flex-start;gap:12px;padding:12px 14px;border-bottom:1px solid var(--border);}
+.pm-feat:last-child{border-bottom:none;}
+.pm-feat-ico{flex:none;width:30px;height:30px;border-radius:9px;background:var(--surface2);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;color:var(--accent-l);}
+.pm-feat-ico .ico{width:16px;height:16px;}
+.pm-feat-t{font-size:14px;font-weight:700;}
+.pm-feat-s{font-size:12px;color:var(--text2);margin-top:2px;line-height:1.4;}
+.pm-close{width:100%;padding:14px;background:var(--surface2);border:1px solid var(--border);border-radius:14px;color:var(--text);font-family:'Figtree',sans-serif;font-size:15px;font-weight:700;cursor:pointer;}
+.tarif-row{cursor:pointer;}
+/* v1.1.24.8: Upgrade-Buttons (öffnen nur #sheet-premium – kein Kauf, kein Link) */
+.pm-pill{align-self:center;display:inline-flex;align-items:center;gap:5px;height:28px;padding:0 11px;border-radius:999px;border:1px solid rgba(108,92,231,.35);background:rgba(108,92,231,.12);color:var(--accent-l);font-family:'Figtree',sans-serif;font-size:12px;font-weight:800;letter-spacing:.2px;cursor:pointer;position:relative;}
+.pm-pill .ico{width:13px;height:13px;}
+.pm-pill::before{content:'';position:absolute;top:50%;left:50%;width:max(100%,44px);height:max(100%,44px);transform:translate(-50%,-50%);}
+.pm-upg{flex:none;display:inline-flex;align-items:center;gap:5px;padding:7px 11px;border-radius:10px;border:1px solid var(--border2);background:var(--surface2);color:var(--accent-l);font-family:'Figtree',sans-serif;font-size:12px;font-weight:800;cursor:pointer;white-space:nowrap;position:relative;}
+.pm-upg .ico{width:13px;height:13px;}
+.pm-upg::before{content:'';position:absolute;top:50%;left:50%;width:max(100%,44px);height:max(100%,44px);transform:translate(-50%,-50%);}
+.pm-locked-view .pm-upg{margin-top:14px;}
+.log-more{justify-content:space-between;text-align:left;}
+.log-more-l{display:inline-flex;align-items:center;gap:8px;}
+.pm-blur{position:relative;}
+.pm-blur .chart-wrap,.pm-blur .legend-item,.pm-blur .chart-nav,.pm-blur .chart-total,.pm-blur .details-toggle,.pm-blur .details-grid{filter:blur(6px);pointer-events:none;-webkit-user-select:none;user-select:none;}
+.pm-blur-ov{position:absolute;inset:0;z-index:3;display:flex;align-items:center;justify-content:center;cursor:pointer;background:rgba(var(--scrim-rgb),.04);-webkit-tap-highlight-color:transparent;}
+.pm-blur-in{display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:28px;}
+.pm-blur-box{position:relative;}
+.pm-blur-content{filter:blur(6px);pointer-events:none;-webkit-user-select:none;user-select:none;}
+.pm-blur-box>.pm-blur-ov{align-items:flex-start;}
+.pm-blur-box .pm-blur-in{position:sticky;top:calc(var(--sat) + var(--topbh) + 90px);margin-top:70px;max-width:260px;text-align:center;}
+.pm-blur-txt{font-size:13px;font-weight:700;color:var(--text);line-height:1.45;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:8px 12px;}
+.pm-blur-lock{width:42px;height:42px;border-radius:50%;background:var(--surface);border:1px solid var(--border2);display:flex;align-items:center;justify-content:center;color:var(--accent-l);box-shadow:0 2px 10px rgba(0,0,0,.10);}
+.pm-blur-lock .ico{width:19px;height:19px;}
+.pm-feat.hl{background:rgba(108,92,231,.10);box-shadow:inset 3px 0 0 var(--accent-l);}
+.pm-feat.hl .pm-feat-ico{background:var(--accent);border-color:var(--accent);color:var(--on-accent);}
+.pm-buy{width:100%;padding:15px;border:none;border-radius:14px;background:var(--accent);color:var(--on-accent);font-family:'Figtree',sans-serif;font-size:15px;font-weight:800;margin-bottom:8px;}
+.pm-buy:disabled{opacity:.45;cursor:default;}
+.tarif-badge{display:inline-flex;align-items:center;gap:6px;}
 </style>
 </head>
 <body>
@@ -533,6 +580,7 @@ body{font-family:'Figtree',sans-serif;color:var(--text);overscroll-behavior:none
     <div class="topbar-sub"><span id="sync-label" data-i18n="syncReady">Bereit</span><span class="sync-dot" id="sync-dot"></span></div>
   </div>
   <div class="topbar-right">
+    <button type="button" class="pm-pill" id="pm-pill" style="display:none;" onclick="openPremiumSheet('header')"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span data-i18n="pmPill">Premium</span></button>
     <div class="topbar-avatar" id="topbar-avatar" onclick="showTab('profile')">?</div>
   </div>
 </div>
@@ -633,6 +681,13 @@ body{font-family:'Figtree',sans-serif;color:var(--text);overscroll-behavior:none
       <div class="profile-name" id="profile-name">—</div>
       <div class="profile-email" id="profile-email">—</div>
     </div>
+    <div class="settings-section-title" data-i18n="secPlan">Tarif</div>
+    <div class="settings-card">
+      <div class="settings-row tarif-row" onclick="openPremiumSheet('plan')">
+        <div class="settings-row-left"><div class="settings-row-title" data-i18n="rowPlan">Tarif</div><div class="settings-row-sub" id="plan-sub">—</div></div>
+        <div id="plan-chev" style="color:var(--text3);font-size:18px;">›</div><span id="plan-upg" class="pm-upg-slot" style="display:none;"></span>
+      </div>
+    </div>
     <div id="guest-banner" class="guest-banner" style="display:none;">
       <div class="guest-banner-title" data-i18n="guestTitle">Daten nur lokal gespeichert</div>
       <div class="guest-banner-sub" data-i18n="guestSub">Im Gast-Modus werden Schichten nur auf diesem Gerät gespeichert. Erstelle ein Konto für sicheren Cloud-Sync.</div>
@@ -684,7 +739,7 @@ body{font-family:'Figtree',sans-serif;color:var(--text);overscroll-behavior:none
       <div class="settings-card">
         <div class="settings-row" onclick="openRemind()" style="cursor:pointer;">
           <div class="settings-row-left"><div class="settings-row-title" data-i18n="remRowTitle">Erinnerungen</div><div class="settings-row-sub" id="remind-sub">Aus</div></div>
-          <div style="color:var(--text3);font-size:18px;">›</div>
+          <div id="remind-chev" style="color:var(--text3);font-size:18px;">›</div><span id="remind-upg" class="pm-upg-slot" style="display:none;"></span>
         </div>
       </div>
     </div>
@@ -707,7 +762,7 @@ body{font-family:'Figtree',sans-serif;color:var(--text);overscroll-behavior:none
       </div>
     </div>
     <button class="logout-btn" data-i18n="logout" onclick="handleLogout()">Abmelden</button>
-    <div id="app-version" style="text-align:center;font-size:11px;font-weight:600;color:var(--text3);margin-top:18px;">TipLog v1.1.24.6</div>
+    <div id="app-version" style="text-align:center;font-size:11px;font-weight:600;color:var(--text3);margin-top:18px;">TipLog v1.1.24.8</div>
     <div style="height:16px;"></div>
   </div>
 </div>
@@ -824,6 +879,17 @@ body{font-family:'Figtree',sans-serif;color:var(--text);overscroll-behavior:none
   <div style="height:16px;"></div>
 </div>
 
+<!-- PREMIUM SHEET (v1.1.24.7) – bewusst ohne Kauf-Button/Link -->
+<div class="bottom-sheet" id="sheet-premium">
+  <div class="sheet-handle"></div>
+  <div class="sheet-title" data-i18n="pmTitle">TipLog Premium</div>
+  <div class="pm-sub" id="pm-sub"></div>
+  <div class="pm-feats" id="pm-feats"></div>
+  <button type="button" class="pm-buy" id="pm-buy" disabled data-i18n="premiumSoon">Bald verfügbar</button>
+  <button class="pm-close" onclick="closeSheet()" data-i18n="pmClose">Schließen</button>
+  <div style="height:16px;"></div>
+</div>
+
 <!-- FEEDBACK SHEET -->
 <div class="bottom-sheet" id="sheet-feedback">
   <div class="sheet-handle"></div>
@@ -850,7 +916,7 @@ body{font-family:'Figtree',sans-serif;color:var(--text);overscroll-behavior:none
 if(self!==top){try{top.location=self.location.href;}catch(e){document.documentElement.style.display='none';}}
 const SUPABASE_URL = 'https://qqninfkcgtbxbvjanage.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_cZ8QsDMvRW4sFCUCWVOUvA_EbPvr4qC';
-const APP_VERSION = '1.1.24.6';
+const APP_VERSION = '1.1.24.8';
 
 let currentSession = JSON.parse(localStorage.getItem('st_session')||'null');
 let currentUser    = JSON.parse(localStorage.getItem('st_user')||'null');
@@ -958,7 +1024,17 @@ secFeedback:'Feedback',rowFeedback:'Idee oder Fehler melden',rowFeedbackSub:'Wir
 fbTitle:'Feedback senden',fbLblCat:'Kategorie',fbCatIdea:'Idee',fbCatBug:'Fehler',fbCatOther:'Sonstiges',
 fbLblMsg:'Nachricht',fbPh:'Was können wir besser machen?',fbHintPre:'Wir antworten per E-Mail an ',fbSend:'Senden ✓',fbSending:'Wird gesendet…',
 fbTooShort:'Bitte mindestens 5 Zeichen schreiben.',fbThanks:'Danke! Dein Feedback ist angekommen.',fbErrPre:'Senden fehlgeschlagen: ',
-fbRate:'Maximal 5 Nachrichten pro Tag – bitte morgen wieder.',fbGuest:'Feedback ist nur mit einem Konto möglich.'
+fbRate:'Maximal 5 Nachrichten pro Tag – bitte morgen wieder.',fbGuest:'Feedback ist nur mit einem Konto möglich.',
+secPlan:'Tarif',rowPlan:'Tarif',pmTitle:'TipLog Premium',pmPill:'Premium',upgrade:'Upgrade',premiumSoon:'Bald verfügbar',pmClose:'Schließen',
+pmSubFree:'Diese Funktionen gehören zu Premium:',pmSubOn:'In deinem Tarif enthalten:',
+pmF1t:'Monate-Tab',pmF1s:'Monatsvergleich und Details zu jedem Monat',
+pmF2t:'Unbegrenzter Verlauf & Chart',pmF2s:'Alle Einträge, auch älter als 30 Tage – und jeder Monat im Chart',
+pmF3t:'Mehrere Arbeitgeber',pmF3s:'Jobs getrennt erfassen, filtern und auswerten',
+pmF4t:'Erinnerungen',pmF4s:'Abends ans Eintragen erinnert werden',
+pmF5t:'Export',pmF5s:'Deine Schichten als Datei sichern',
+planFree:'Free',planTrial1:'Premium · Testphase, noch 1 Tag',planTrialN:'Premium · Testphase, noch {n} Tage',planUntil:'Premium · bis {d}',planLifetime:'Premium · lebenslang',
+pmLockedMonthsT:'Monatsvergleich',pmLockedMonthsX:'Monatsvergleich und Monats-Details sind Teil von Premium.',
+logOlder:'Ältere Einträge mit Premium',jobMorePremium:'Weiterer Arbeitgeber mit Premium',remPremium:'Premium',chartLocked:'Weitere Monate mit Premium'
 },
 en:{
 loading:'Loading TipLog…',authSub:'Your shift & tip tracker',tabLogin:'Sign in',tabRegister:'Sign up',
@@ -1056,7 +1132,17 @@ secFeedback:'Feedback',rowFeedback:'Report an idea or bug',rowFeedbackSub:'We re
 fbTitle:'Send feedback',fbLblCat:'Category',fbCatIdea:'Idea',fbCatBug:'Bug',fbCatOther:'Other',
 fbLblMsg:'Message',fbPh:'What could we do better?',fbHintPre:'We reply by email to ',fbSend:'Send ✓',fbSending:'Sending…',
 fbTooShort:'Please write at least 5 characters.',fbThanks:'Thanks! Your feedback has arrived.',fbErrPre:'Sending failed: ',
-fbRate:'Maximum 5 messages per day – please try again tomorrow.',fbGuest:'Feedback requires an account.'
+fbRate:'Maximum 5 messages per day – please try again tomorrow.',fbGuest:'Feedback requires an account.',
+secPlan:'Plan',rowPlan:'Plan',pmTitle:'TipLog Premium',pmPill:'Premium',upgrade:'Upgrade',premiumSoon:'Coming soon',pmClose:'Close',
+pmSubFree:'These features are part of Premium:',pmSubOn:'Included in your plan:',
+pmF1t:'Months tab',pmF1s:'Month comparison and details for every month',
+pmF2t:'Unlimited history & chart',pmF2s:'All entries, including those older than 30 days – and every month in the chart',
+pmF3t:'Multiple employers',pmF3s:'Track, filter and analyse jobs separately',
+pmF4t:'Reminders',pmF4s:'Get reminded to log your shift in the evening',
+pmF5t:'Export',pmF5s:'Save your shifts as a file',
+planFree:'Free',planTrial1:'Premium · trial, 1 day left',planTrialN:'Premium · trial, {n} days left',planUntil:'Premium · until {d}',planLifetime:'Premium · lifetime',
+pmLockedMonthsT:'Month comparison',pmLockedMonthsX:'Month comparison and month details are part of Premium.',
+logOlder:'Older entries with Premium',jobMorePremium:'Another employer with Premium',remPremium:'Premium',chartLocked:'More months with Premium'
 }};
 function t(k){const d=I18N[LANG]||I18N.de;return d[k]!==undefined?d[k]:(I18N.de[k]!==undefined?I18N.de[k]:k);}
 function DLOC(){return LANG==='de'?'de-AT':'en-GB';}
@@ -1199,9 +1285,10 @@ async function initApp(){
   document.getElementById('main-topbar').style.display='flex';
   document.getElementById('main-tabs').style.display='flex';
   document.getElementById('main-fab').style.display='flex';
+  loadCachedPremium();renderUpgradeUI(); // v1.1.24.7: Premium-Status aus Cache, bevor irgendwas gerendert wird
   updateUserUI(); showTab('home'); trackOpen();
   _shiftsShown=false;try{const cj=localStorage.getItem('st_jobs');if(cj&&!isGuest()){jobs=JSON.parse(cj)||[];_jobsReady=true;}}catch{} // Jobs aus Cache, damit der Cache-Render schon korrekt filtert
-  showCachedShifts(); await loadJobs(); await loadShifts();
+  showCachedShifts(); const _pmP=loadPremium(); await loadJobs(); await loadShifts(); await _pmP;
   updateSyncUI(); flushQueue(); await loadEmailRem(); initRemind(); maybeShowOnboarding();
 }
 
@@ -1477,7 +1564,7 @@ async function handleLogout(){
   if(n&&!confirm(n+(n===1?t('lg1'):t('lgN'))+t('lgTail')))return;
   try{await sbFetch('/auth/v1/logout',{method:'POST'});}catch{}
   clearSession();shifts=[];
-  localStorage.removeItem('st_queue');localStorage.removeItem('st_shifts_cache');
+  localStorage.removeItem('st_queue');localStorage.removeItem('st_shifts_cache');localStorage.removeItem(PREMIUM_KEY);_setPremiumState(null);document.getElementById('pm-pill').style.display='none';
   showAuthScreen();
 }
 
@@ -1499,6 +1586,138 @@ async function openChangePassword(btn){
 
 function isGuest(){return currentUser?.isGuest===true;}
 
+/* ---- v1.1.24.7: Free/Premium. Quelle der Wahrheit ist public.profiles (nur lesbar, Schreiben nur serverseitig).
+   Stale-while-revalidate: Cache in st_premium (pro User), Server lädt parallel zu den Schichten nach.
+   Kein Kauf-Button, kein Kauf-Link (Apple-Regeln). ---- */
+const PREMIUM_KEY='st_premium',PREMIUM_REFRESH_MS=15*60*1000;
+const app={premium:false,plan:'free',source:null,trialEndsAt:null,premiumUntil:null,_loadedAt:0};
+const LOCK_SVG='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
+function _calcPremium(p){
+  if(!p||p.plan!=='premium')return false;
+  return !p.premium_until||new Date(p.premium_until).getTime()>Date.now();
+}
+/* Setzt den State aus einer profiles-Zeile (oder null = Free). Gibt true zurück, wenn sich premium geändert hat. */
+function _setPremiumState(p){
+  const was=app.premium;
+  app.plan=(p&&p.plan)||'free';app.source=(p&&p.source)||null;
+  app.trialEndsAt=(p&&p.trial_ends_at)||null;app.premiumUntil=(p&&p.premium_until)||null;
+  app.premium=_calcPremium(p);
+  return was!==app.premium;
+}
+function _premiumRow(){return{plan:app.plan,source:app.source,trial_ends_at:app.trialEndsAt,premium_until:app.premiumUntil};}
+function loadCachedPremium(){
+  let p=null;
+  try{const c=JSON.parse(localStorage.getItem(PREMIUM_KEY)||'null');if(c&&currentUser&&c.uid===currentUser.id)p=c.row;}catch{}
+  _setPremiumState(p);
+}
+async function loadPremium(){
+  if(!currentUser||isGuest()){_setPremiumState(null);applyPremium();return;}
+  try{
+    const d=await sbFetch('/rest/v1/profiles?select=plan,source,premium_until,trial_ends_at&user_id=eq.'+encodeURIComponent(currentUser.id));
+    const row=(d&&d[0])||null;
+    _setPremiumState(row);app._loadedAt=Date.now();
+    try{localStorage.setItem(PREMIUM_KEY,JSON.stringify({uid:currentUser.id,row:row}));}catch{}
+  }catch(e){
+    // Offline/Fehler: vorhandenen Cache weiterverwenden (mit Ablauf-Check), sonst Free
+    loadCachedPremium();
+  }
+  applyPremium();
+}
+/* Datum-Check beim App-Start/Resume: abgelaufene Testphase sofort sperren, Status vom Server nachladen */
+function checkPremiumExpiry(){
+  if(!currentUser)return;
+  const expired=app.premium&&!_calcPremium(_premiumRow());
+  if(expired){_setPremiumState(_premiumRow());applyPremium();}
+  if(expired||Date.now()-app._loadedAt>PREMIUM_REFRESH_MS)loadPremium();
+}
+/* Alle Gates neu anwenden – ohne Reload */
+function applyPremium(){
+  if(!app.premium){
+    _chartMonthOffset=0;_cmpJob='all';_cmpSel=[];
+    const ms=document.getElementById('sheet-month');
+    if(ms&&ms.classList.contains('show'))closeSheet();
+    const rs=document.getElementById('sheet-remind');
+    if(rs&&rs.classList.contains('show'))closeSheet();
+    cancelAllLocalNotifications();
+  }
+  if(!currentUser)return;
+  renderHome();renderLog();
+  if(activeTab==='months')renderMonths();
+  renderPlanRow();renderJobsUI();renderRemindUI();
+  renderUpgradeUI();
+  if(document.getElementById('sheet-premium').classList.contains('show'))_renderPremiumSheet();
+  planRemindersSoon();
+}
+async function cancelAllLocalNotifications(){
+  const LN=_LN();if(!LN)return;
+  try{
+    const p=await LN.getPending();
+    const ids=((p&&p.notifications)||[]).map(n=>({id:n.id}));
+    if(ids.length)await LN.cancel({notifications:ids});
+  }catch(e){
+    try{const ids=[];for(let d=0;d<REMIND_AHEAD;d++)ids.push({id:REMIND_ID0+d});await LN.cancel({notifications:ids});}catch(e2){}
+  }
+}
+function requirePremium(featureKey){
+  if(app.premium)return true;
+  openPremiumSheet(featureKey);
+  return false;
+}
+/* v1.1.24.8: gemeinsamer Upgrade-Button – öffnet nur das Sheet, from = Herkunft (Highlight, später Analytics) */
+function upgradeBtn(from){return '<button type="button" class="pm-upg" onclick="event.stopPropagation();openPremiumSheet(\''+from+'\')">'+LOCK_SVG+'<span>'+esc(t('upgrade'))+'</span></button>';}
+const PM_FROM_FEAT={months:'months',details:'months',chart:'history',history:'history',reminders:'reminders',jobs:'jobs'};
+function renderUpgradeUI(){
+  const free=!app.premium&&!!currentUser;
+  const pill=document.getElementById('pm-pill');if(pill)pill.style.display=free?'inline-flex':'none';
+  // v1.1.24.8: Chart- und Details-Card bei Free mit echten Daten rendern, aber verschwommen + Overlay
+  [['.chart-card','chart'],['.details-card','details']].forEach(([sel,from])=>{
+    const card=document.querySelector('#screen-home '+sel);if(!card)return;
+    card.classList.toggle('pm-blur',free);
+    let ov=card.querySelector('.pm-blur-ov');
+    if(free){
+      if(!ov){ov=document.createElement('div');ov.className='pm-blur-ov';ov.setAttribute('role','button');card.appendChild(ov);}
+      ov.onclick=()=>openPremiumSheet(from);
+      ov.innerHTML='<div class="pm-blur-in"><div class="pm-blur-lock">'+LOCK_SVG+'</div>'+upgradeBtn(from)+'</div>';
+    }else if(ov)ov.remove();
+    card.querySelectorAll(sel==='.chart-card'?'.chart-wrap,.legend-item,.chart-nav,.chart-total':'.details-toggle,.details-grid').forEach(el=>{if(free)el.setAttribute('aria-hidden','true');else el.removeAttribute('aria-hidden');});
+  });
+  if(free&&_chartSelected!==null){_chartSelected=null;if(activeTab==='home')drawChart(null);}
+  const pc=document.getElementById('plan-chev'),pu=document.getElementById('plan-upg');
+  if(pc&&pu){pc.style.display=free?'none':'';pu.style.display=free?'':'none';pu.innerHTML=free?upgradeBtn('plan'):'';}
+}
+const PM_FEATS=[
+  {k:'months',t:'pmF1t',s:'pmF1s',i:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>'},
+  {k:'history',t:'pmF2t',s:'pmF2s',i:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'},
+  {k:'jobs',t:'pmF3t',s:'pmF3s',i:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/>'},
+  {k:'reminders',t:'pmF4t',s:'pmF4s',i:'<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.9 1.9 0 0 0 3.4 0"/>'},
+  {k:'export',t:'pmF5t',s:'pmF5s',i:'<path d="M12 3v12M7 10l5 5 5-5M4 21h16"/>'}
+];
+let _pmFrom=null;
+function _renderPremiumSheet(){
+  const hl=app.premium?null:PM_FROM_FEAT[_pmFrom];
+  document.getElementById('pm-sub').textContent=app.premium?planLabel():t('pmSubFree');
+  document.getElementById('pm-feats').innerHTML=PM_FEATS.map(f=>'<div class="pm-feat'+(f.k===hl?' hl':'')+'"><div class="pm-feat-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true">'+f.i+'</svg></div><div><div class="pm-feat-t">'+esc(t(f.t))+'</div><div class="pm-feat-s">'+esc(t(f.s))+'</div></div></div>').join('');
+  document.getElementById('pm-buy').style.display=app.premium?'none':'block'; // Platzhalter für den späteren Kauf-Button
+}
+function openPremiumSheet(from){
+  _pmFrom=from||null;app.lastPremiumFrom=_pmFrom; // später für Analytics
+  document.querySelectorAll('.bottom-sheet.show').forEach(s=>s.classList.remove('show'));
+  document.getElementById('entry-menu-overlay')?.remove();
+  _renderPremiumSheet();
+  document.getElementById('sheet-overlay').classList.add('show');
+  const sh=document.getElementById('sheet-premium');sh.scrollTop=0;sh.classList.add('show');
+}
+function planLabel(){
+  if(!app.premium)return t('planFree');
+  if(!app.premiumUntil||app.source==='lifetime')return t('planLifetime');
+  if(app.source==='trial'){
+    const n=Math.max(1,Math.ceil((new Date(app.trialEndsAt||app.premiumUntil).getTime()-Date.now())/86400000));
+    return n===1?t('planTrial1'):t('planTrialN').replace('{n}',n);
+  }
+  return t('planUntil').replace('{d}',new Date(app.premiumUntil).toLocaleDateString('de-AT',{day:'2-digit',month:'2-digit',year:'numeric'}));
+}
+function renderPlanRow(){const el=document.getElementById('plan-sub');if(el)el.textContent=planLabel();}
+
 /* ---- v1.1.19.5: Arbeitgeber / Jobs (aus v1.1.19.4 gemergt, i18n-Fassung) ---- */
 let jobs=[],_jobsReady=false,_jobEndMode=false,_cmpJob='all';
 function activeJob(){return jobs.find(j=>!j.end_date)||null;}
@@ -1511,13 +1730,14 @@ async function loadJobs(){
 function _fillJobSelect(val){
   const wrap=document.getElementById('form-job-wrap'),sel=document.getElementById('form-job');
   if(!wrap||!sel)return;
-  if(!_jobsReady||!jobs.length){wrap.style.display='none';return;}
+  if(!_jobsReady||!jobs.length||!app.premium){wrap.style.display='none';return;}
   const sorted=[...jobs].sort((a,b)=>((a.end_date?1:0)-(b.end_date?1:0))||(b.created_at||'').localeCompare(a.created_at||''));
   sel.innerHTML=sorted.map(j=>'<option value="'+j.id+'">'+esc(j.name)+(j.end_date?t('jobEnded'):'')+'</option>').join('')+'<option value="">'+t('jobNone')+'</option>';
   sel.value=val||'';
   wrap.style.display='block';
 }
 async function createJob(){
+  if(jobs.length&&!requirePremium('jobs'))return; // v1.1.24.7: Free = genau ein Arbeitgeber (auch nach Jobwechsel)
   const nameEl=document.getElementById('job-new-name'),dateEl=document.getElementById('job-new-start'),chk=document.getElementById('job-backfill');
   const name=(nameEl&&nameEl.value||'').trim();
   if(!name){showToast(t('toastJobName'));return;}
@@ -1562,6 +1782,8 @@ function renderJobsUI(){
     if(_jobEndMode){
       html+='<div class="job-form"><div style="font-size:11px;color:var(--text3);font-weight:700;">'+t('lblLastDay')+'</div><input type="date" class="form-input" id="job-end-date" value="'+todayStr()+'"><div style="display:flex;gap:8px;"><button class="job-btn primary" onclick="endJob(\''+act.id+'\')">'+t('btnEndConfirm')+'</button><button class="job-btn" onclick="_jobEndMode=false;renderJobsUI()">'+t('btnCancel')+'</button></div></div>';
     }
+  }else if(jobs.length&&!app.premium){ // v1.1.24.7: Free hat schon einen (beendeten) Job → weiterer nur mit Premium
+    html+='<div class="settings-row tarif-row" onclick="openPremiumSheet(\'jobs\')"><div class="settings-row-left"><div class="settings-row-title">'+esc(t('btnCreateJob'))+'</div><div class="settings-row-sub">'+esc(t('jobMorePremium'))+'</div></div>'+upgradeBtn('jobs')+'</div>';
   }else{
     const showBackfill=jobs.length===0&&shifts.some(s=>!s.job_id);
     html+='<div class="job-form"><div style="font-size:11px;color:var(--text3);font-weight:700;">'+t('jobNoneActive')+'</div><input type="text" class="form-input" id="job-new-name" placeholder="'+t('phCompany')+'" maxlength="60"><input type="date" class="form-input" id="job-new-start" value="'+todayStr()+'">'
@@ -1578,7 +1800,7 @@ function renderJobsUI(){
 function _renderJobChips(){
   const el=document.getElementById('cm-jobchips');
   if(!el)return;
-  if(!_jobsReady||!jobs.length){el.innerHTML='';_cmpJob='all';return;}
+  if(!_jobsReady||!jobs.length||!app.premium){el.innerHTML='';_cmpJob='all';return;}
   if(_cmpJob!=='all'&&_cmpJob!=='none'&&!jobs.find(j=>j.id===_cmpJob))_cmpJob='all';
   const hasNone=shifts.some(s=>!s.job_id);
   if(_cmpJob==='none'&&!hasNone)_cmpJob='all';
@@ -1588,7 +1810,7 @@ function _renderJobChips(){
   h+='</div>';
   el.innerHTML=h;
 }
-function setCmpJob(v){_cmpJob=v;_cmpSel=[];renderMonths();}
+function setCmpJob(v){if(!requirePremium('jobs'))return;_cmpJob=v;_cmpSel=[];renderMonths();}
 
 /* ---- v1.1.19.5: Monatsvergleich (aus v1.1.19.4 gemergt, i18n-Fassung) ---- */
 let _cmpSel=[];
@@ -1613,6 +1835,10 @@ function clearCmpSel(){_cmpSel=[];renderMonths();}
 function renderMonths(){
   const list=document.getElementById('cm-list'),panel=document.getElementById('cm-panel');
   if(!list)return;
+  const hint=document.querySelector('#screen-months .cm-hint');
+  const locked=!app.premium; // v1.1.24.8: Free sieht echte Monatskarten, aber verschwommen + Overlay (wie Dashboard)
+  if(locked){_cmpSel=[];_cmOpen=null;_cmpJob='all';}
+  if(hint)hint.style.display=locked?'none':'';
   _renderJobChips();
   const base=_cmpBase();
   const byM={};
@@ -1621,7 +1847,13 @@ function renderMonths(){
   _cmpSel=_cmpSel.filter(k=>byM[k]);
   if(_cmOpen&&!byM[_cmOpen])_cmOpen=null;
   if(_mdYM&&document.getElementById('sheet-month').classList.contains('show'))renderMonthDetail(); // offenes Detail-Sheet aktuell halten
-  if(!keys.length){panel.innerHTML='';list.innerHTML='<div class="cm-hint" style="margin-top:24px;text-align:center;">'+(shifts.length?t('cmEmptyFilter'):t('cmEmptyAll'))+'</div>';return;}
+  if(!keys.length){
+    panel.innerHTML='';
+    list.innerHTML=locked
+      ?'<div class="pm-locked-view" role="button" tabindex="0" onclick="openPremiumSheet(\'months\')"><div class="pm-lock-ring">'+LOCK_SVG+'</div><div class="pm-locked-title">'+esc(t('pmLockedMonthsT'))+'</div><div class="pm-locked-txt">'+esc(t('pmLockedMonthsX'))+'</div>'+upgradeBtn('months')+'</div>'
+      :'<div class="cm-hint" style="margin-top:24px;text-align:center;">'+(shifts.length?t('cmEmptyFilter'):t('cmEmptyAll'))+'</div>';
+    return;
+  }
   const nowYM=_ymNow();
   let bestYM=null,bestTip=-1;
   keys.forEach(k=>{const tp=sumK(byM[k],'tip');if(tp>bestTip){bestTip=tp;bestYM=k;}});
@@ -1671,12 +1903,19 @@ function renderMonths(){
       +'</div></div>'
       +'</div>';
   });
+  if(locked){
+    // nur die ersten Karten rendern (unlesbar ist unlesbar), damit das Overlay im Blick bleibt
+    const few=out.split('<div class="cm-card').slice(1,5).map(x=>'<div class="cm-card'+x).join('');
+    list.innerHTML='<div class="pm-blur-box"><div class="pm-blur-content" aria-hidden="true">'+few+'</div><div class="pm-blur-ov" role="button" onclick="openPremiumSheet(\'months\')"><div class="pm-blur-in"><div class="pm-blur-lock">'+LOCK_SVG+'</div><div class="pm-blur-txt">'+esc(t('pmLockedMonthsX'))+'</div>'+upgradeBtn('months')+'</div></div></div>';
+    return;
+  }
   list.innerHTML=out;
 }
 
 /* ---- v1.1.24.6: Monats-Detail-Sheet (nur aus dem shifts-Array, Job-Filter = _cmpJob) ---- */
 let _mdYM=null,_mdSel=null,_mdBars=[],_mdRaf=0;
 function openMonthDetail(ym){
+  if(!requirePremium('months'))return;
   _mdYM=ym;_mdSel=null;
   renderMonthDetail();
   document.getElementById('sheet-overlay').classList.add('show');
@@ -1768,6 +2007,9 @@ function renderRemindUI(){
     warn.style.display='none';
   }
   sec.style.display='block';
+  const rc=document.getElementById('remind-chev'),ru=document.getElementById('remind-upg');
+  if(!app.premium){sub.textContent=t('remSub');rc.style.display='none';ru.style.display='';ru.innerHTML=upgradeBtn('reminders');return;}
+  rc.style.display='';ru.style.display='none';ru.innerHTML='';
   sub.textContent=_remStatus(on,dd);
   mst.checked=on;
   days.style.display=on?'block':'none';
@@ -1779,6 +2021,7 @@ async function _remCheckPerm(){
   renderRemindUI();
 }
 function openRemind(){
+  if(!requirePremium('reminders'))return;
   renderRemindUI();
   document.getElementById('sheet-overlay').classList.add('show');
   document.getElementById('sheet-remind').classList.add('show');
@@ -1805,6 +2048,7 @@ async function toggleRemind(){
 }
 async function planReminders(){
   const LN=_LN();if(!LN)return;
+  if(!app.premium){await cancelAllLocalNotifications();return;} // v1.1.24.7: Free – nichts planen, Einstellungen bleiben
   const cfg=_remLoad();
   const ids=[];for(let d=0;d<REMIND_AHEAD;d++)ids.push({id:REMIND_ID0+d});
   try{await LN.cancel({notifications:ids});}catch(e){}
@@ -1956,6 +2200,7 @@ function updateProfileUI(){
   document.getElementById('profile-total-shifts').textContent=shifts.length+t('suffixShiftsLogged');
   document.getElementById('guest-banner').style.display=isGuest()?'block':'none';
   document.getElementById('pw-section').style.display=isGuest()?'none':'block';
+  renderPlanRow();renderUpgradeUI();
   renderJobsUI();
   renderRemindUI();
 }
@@ -2247,7 +2492,9 @@ async function submitShift(){
   const payload={date,revenue,tip,hours:0,note};
   if(_jobsReady){
     const w=document.getElementById('form-job-wrap'),sel=document.getElementById('form-job');
-    payload.job_id=(w&&w.style.display!=='none'&&sel)?(sel.value||null):((activeJob()&&activeJob().id)||null);
+    if(w&&w.style.display!=='none'&&sel)payload.job_id=sel.value||null;
+    else if(editingShiftId&&!app.premium){const old=shifts.find(x=>x.id===editingShiftId);payload.job_id=old?(old.job_id||null):((activeJob()&&activeJob().id)||null);} // Free-Bearbeiten: Zuordnung bleibt unangetastet
+    else payload.job_id=(activeJob()&&activeJob().id)||null;
   }
   const wasNew=!editingShiftId;
   closeSheet();await saveShift(payload);
@@ -2330,12 +2577,19 @@ function _paintDayChart(canvas,ym,src,selectedIdx){
 function drawChart(selectedIdx){
   if(selectedIdx===undefined)selectedIdx=_chartSelected;
   const canvas=document.getElementById('mainChart');if(!canvas)return;
+  if(!app.premium)_chartMonthOffset=0;
   const _n=new Date(),now=new Date(_n.getFullYear(),_n.getMonth()+_chartMonthOffset,1),ym=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0');
   const r=_paintDayChart(canvas,ym,shifts,selectedIdx);_chartBars=r.bars;
   document.getElementById('chart-title').textContent=t('chartTitle')+' — '+now.toLocaleDateString(DLOC(),{month:'long',year:'numeric'});
   document.getElementById('chart-total-val').textContent=fmtS(r.total);
   const _pv=document.getElementById('chart-prev'),_nx=document.getElementById('chart-next');
-  _pv.setAttribute('aria-label',t('chartPrev'));_nx.setAttribute('aria-label',t('chartNext'));_nx.disabled=_chartMonthOffset>=0;
+  if(app.premium){
+    if(_pv.classList.contains('locked')){_pv.classList.remove('locked');_nx.classList.remove('locked');_pv.textContent='‹';_nx.textContent='›';}
+    _pv.setAttribute('aria-label',t('chartPrev'));_nx.setAttribute('aria-label',t('chartNext'));_nx.disabled=_chartMonthOffset>=0;
+  }else{ // v1.1.24.7: Free – Pfeile bleiben sichtbar, zeigen ein Schloss und öffnen #sheet-premium
+    if(!_pv.classList.contains('locked')){_pv.classList.add('locked');_nx.classList.add('locked');_pv.innerHTML='<span class="pm-lock">'+LOCK_SVG+'</span>';_nx.innerHTML='<span class="pm-lock">'+LOCK_SVG+'</span>';}
+    _pv.setAttribute('aria-label',t('chartLocked'));_nx.setAttribute('aria-label',t('chartLocked'));_nx.disabled=false;
+  }
 }
 
 /* v1.1.24.5: tabellarische Ziffern im Canvas – jede Ziffer bekommt die Breite der breitesten Ziffer */
@@ -2349,7 +2603,7 @@ function _tabText(ctx,str,x,y){
   }
 }
 /* v1.1.24.2: Monatswechsel (0 = aktueller Monat, -1 = Vormonat ...) */
-function chartMonth(d){_chartMonthOffset=Math.min(0,_chartMonthOffset+d);_chartSelected=null;drawChart(null);}
+function chartMonth(d){if(!requirePremium('chart')){_chartMonthOffset=0;return;}_chartMonthOffset=Math.min(0,_chartMonthOffset+d);_chartSelected=null;drawChart(null);}
 let _chartRaf=0;
 function _chartRedraw(){if(_chartRaf)return;_chartRaf=requestAnimationFrame(()=>{_chartRaf=0;drawChart(_chartSelected);});}
 /* v1.1.24.2: Drag-Auswahl – markiert waehrend des Ziehens den naechstgelegenen Balken */
@@ -2376,13 +2630,15 @@ function _bindBarDrag(canvas,bars,getSel,setSel){
 
 function setHistFilter(filter,el){histFilter=filter;document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));el.classList.add('active');renderLog();}
 
+/* v1.1.24.7: Free sieht im Verlauf nur die letzten 30 Tage (Einträge bleiben erhalten, werden nur nicht gerendert) */
+function _histBase(){return app.premium?shifts:shifts.filter(s=>dateInt(s.date)>=daysAgoInt(29));}
 function getFiltered(){
-  const now=new Date();
-  if(histFilter==='all')return shifts;
-  if(histFilter==='month'){const cm=now.getFullYear()*100+(now.getMonth()+1);return shifts.filter(s=>Math.floor(dateInt(s.date)/100)===cm);}
-  if(histFilter==='last30')return shifts.filter(s=>dateInt(s.date)>=daysAgoInt(29));
-  if(histFilter==='last7')return shifts.filter(s=>dateInt(s.date)>=daysAgoInt(6));
-  return shifts;
+  const now=new Date(),base=_histBase();
+  if(histFilter==='all')return base;
+  if(histFilter==='month'){const cm=now.getFullYear()*100+(now.getMonth()+1);return base.filter(s=>Math.floor(dateInt(s.date)/100)===cm);}
+  if(histFilter==='last30')return base.filter(s=>dateInt(s.date)>=daysAgoInt(29));
+  if(histFilter==='last7')return base.filter(s=>dateInt(s.date)>=daysAgoInt(6));
+  return base;
 }
 
 function esc(t){return String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
@@ -2394,18 +2650,22 @@ function renderLog(){
   document.getElementById('hist-count').textContent=filtered.length;
   const list=document.getElementById('log-list');
   if(_skel){list.innerHTML=Array(4).fill('<div class="log-item skel-item" aria-hidden="true"><div class="log-item-dot"></div><div class="log-item-body"><div class="skel skel-line" style="width:58%"></div><div class="skel skel-line" style="width:34%"></div></div></div>').join('');return;}
-  if(!filtered.length){list.innerHTML='<div class="empty"><span class="empty-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg></span><span class="empty-txt">'+esc(t('emptyLog'))+'</span></div>';return;}
+  // Hinweiszeile nur, wenn der aktive Filter tatsächlich Einträge verbirgt (30/7 Tage verbergen nie etwas)
+  const cutoff=daysAgoInt(29),curM=todayStr().slice(0,7);
+  const olderHidden=!app.premium&&(histFilter==='all'?shifts.some(s=>dateInt(s.date)<cutoff):histFilter==='month'?shifts.some(s=>dateInt(s.date)<cutoff&&(s.date||'').slice(0,7)===curM):false);
+  const moreRow=olderHidden?'<div class="log-more" role="button" onclick="openPremiumSheet(\'history\')"><span class="log-more-l"><span class="pm-lock">'+LOCK_SVG+'</span>'+esc(t('logOlder'))+'</span>'+upgradeBtn('history')+'</div>':'';
+  if(!filtered.length){list.innerHTML='<div class="empty"><span class="empty-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg></span><span class="empty-txt">'+esc(t('emptyLog'))+'</span></div>'+moreRow;return;}
   list.innerHTML=filtered.map(s=>{
     const pct=+s.revenue>0?` · ${(+s.tip/+s.revenue*100).toFixed(1)}%`:'';
     return `<div class="log-item">
       <div class="log-item-dot"></div>
       <div class="log-item-body">
         <div class="log-item-top"><span class="log-item-date">${fmtDateShort(s.date)}</span><span class="log-item-rev">${fmtS(s.revenue||0)}</span></div>
-        <div class="log-item-chips"><span class="log-chip chip-tip">Tip ${fmtF(s.tip||0)}${pct}</span>${(jobs.length&&s.job_id&&_jobName(s.job_id))?`<span class="log-chip" style="background:rgba(var(--overlay-rgb),.07);color:var(--text2);">${esc(_jobName(s.job_id))}</span>`:''}${s.note?`<span class="log-chip" style="background:rgba(var(--overlay-rgb),.07);color:var(--text2);">${esc(s.note.substring(0,20))}</span>`:''}</div>
+        <div class="log-item-chips"><span class="log-chip chip-tip">Tip ${fmtF(s.tip||0)}${pct}</span>${(app.premium&&jobs.length&&s.job_id&&_jobName(s.job_id))?`<span class="log-chip" style="background:rgba(var(--overlay-rgb),.07);color:var(--text2);">${esc(_jobName(s.job_id))}</span>`:''}${s.note?`<span class="log-chip" style="background:rgba(var(--overlay-rgb),.07);color:var(--text2);">${esc(s.note.substring(0,20))}</span>`:''}</div>
       </div>
       <button class="log-item-menu" onclick="showEntryMenu(event,'${s.id}')">⋮</button>
     </div>`;
-  }).join('');
+  }).join('')+moreRow;
 }
 
 function showEntryMenu(event,id){
@@ -2455,8 +2715,9 @@ window.addEventListener('resize',()=>{if(activeTab==='home')drawChart(_chartSele
 function maybeRefresh(){if(currentSession?.refresh_token&&currentSession.expires_at&&(currentSession.expires_at-Date.now()/1000)<REFRESH_MARGIN_S)refreshSession();}
 window.addEventListener('online',()=>{maybeRefresh();flushQueue();});
 window.addEventListener('pageshow',()=>{flushQueue();});
-document.addEventListener('visibilitychange',()=>{if(!document.hidden){maybeRefresh();flushQueue();planRemindersSoon();}}); // PWA kommt in den Vordergrund (wichtig auf iOS)
-setInterval(()=>{if(!document.hidden){maybeRefresh();flushQueue();}},30000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){maybeRefresh();flushQueue();checkPremiumExpiry();planRemindersSoon();}}); // PWA kommt in den Vordergrund (wichtig auf iOS)
+setInterval(()=>{if(!document.hidden){maybeRefresh();flushQueue();checkPremiumExpiry();}},30000);
+if(IS_NATIVE&&window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.App){try{window.Capacitor.Plugins.App.addListener('resume',()=>{checkPremiumExpiry();});}catch(e){}}
 function _applyTheme(m){var sd=matchMedia("(prefers-color-scheme:dark)").matches;var d=m==="dark"||(m==="system"&&sd);document.documentElement.setAttribute("data-theme",d?"dark":"light");var mt=document.querySelector('meta[name="theme-color"]');if(mt)mt.setAttribute("content",d?"#17161a":"#f2f1eb");var sg=document.getElementById("theme-seg");if(sg){var bs=sg.querySelectorAll("button");for(var i=0;i<bs.length;i++){bs[i].classList.toggle("on",bs[i].getAttribute("data-tm")===m);}}try{if(typeof drawChart==="function"&&document.getElementById("mainChart"))drawChart();}catch(e){}}function setTheme(m){localStorage.setItem("st_theme",m);_applyTheme(m);}(function(){_applyTheme(localStorage.getItem("st_theme")==="dark"?"dark":"light");})();
 if('serviceWorker'in navigator&&location.protocol!=='capacitor:'){window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{});});}
 </script>
