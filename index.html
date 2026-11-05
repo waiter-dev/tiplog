@@ -46,6 +46,7 @@
   --chart-bar0:rgba(33,31,26,0.08); --chart-day:rgba(33,31,26,0.55);
   --chart-bar-rgb:162,155,254; --chart-sel-rgb:162,155,254;
   --chart-tip-bg:rgba(108,92,231,0.96); --chart-tip-fg:#fff;
+  --skel-bg:#e4e1d4; --skel-shine:rgba(255,255,255,0.55);
   --sat:env(safe-area-inset-top,20px);
   --sab:env(safe-area-inset-bottom,0px);
   --sal:env(safe-area-inset-left,0px);
@@ -75,6 +76,7 @@
   --chart-bar0:rgba(236,233,226,0.09); --chart-day:rgba(236,233,226,0.5);
   --chart-bar-rgb:108,92,231; --chart-sel-rgb:217,198,106;
   --chart-tip-bg:rgba(108,92,231,0.96); --chart-tip-fg:#faf9f6;
+  --skel-bg:#2a292f; --skel-shine:rgba(236,233,226,0.07);
 }
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
 html,body{height:100%;overflow:hidden;background:var(--bg);}
@@ -391,6 +393,52 @@ body{font-family:'Figtree',sans-serif;color:var(--text);overscroll-behavior:none
 .sp-val{font-size:26px;font-weight:900;font-family:'DM Mono',monospace;letter-spacing:-.5px;}
 .sp-pct{margin-top:12px;font-size:13px;font-weight:800;color:var(--accent-l);}
 .sp-info{margin-top:8px;font-size:12px;color:var(--text2);line-height:1.5;}
+/* v1.1.24.5 Tabular numbers: Beträge/Zahlen springen nicht mehr */
+.num,.tip-hero-amount,.tip-pct-badge,.tip-hero-sub,.stat-card-val,.stat-card-sub,.stat-delta,.chart-total,.chart-title,
+.hist-stat-val,.log-item-date,.log-item-rev,.log-chip,.detail-item-val,.cm-cell-val,.cm-sub,.cm-delta,.cm-row,.cm-panel-title,.cm-title,
+.form-input,.sp-val,.sp-pct,.sp-date,.job-bal,.rem-time,.settings-row-sub,.undo-toast-msg{font-variant-numeric:tabular-nums;}
+/* v1.1.24.5 Hit slop: min. 44x44 Touch-Fläche ohne sichtbare Änderung */
+.hit,.chart-nav,.log-item-menu,.cm-panel-close,.seg button,.topbar-avatar{position:relative;}
+.hit::before,.chart-nav::before,.log-item-menu::before,.cm-panel-close::before,.seg button::before,.topbar-avatar::before{content:'';position:absolute;top:50%;left:50%;width:max(100%,44px);height:max(100%,44px);transform:translate(-50%,-50%);}
+/* v1.1.24.5 Skeleton (nur Erstlogin ohne Cache) */
+.skel{position:relative;overflow:hidden;color:transparent!important;background:var(--skel-bg);border-radius:10px;}
+.skel::after{content:'';position:absolute;inset:0;transform:translateX(-100%);background:linear-gradient(90deg,transparent,var(--skel-shine),transparent);animation:skel-shimmer 1.4s ease-in-out infinite;}
+@keyframes skel-shimmer{100%{transform:translateX(100%);}}
+#h-avg-tip.skel{min-width:132px;}
+.skel-item{pointer-events:none;}
+.skel-item .log-item-dot{background:var(--skel-bg);}
+.skel-line{height:12px;}
+.skel-line+.skel-line{margin-top:8px;height:10px;}
+@media (prefers-reduced-motion:reduce){.skel::after{animation:none;}}
+/* v1.1.24.5 Undo-Toast (Schicht löschen) */
+.undo-toast{position:fixed;left:calc(16px + var(--sal));right:calc(16px + var(--sar));bottom:calc(max(var(--sab),16px) + var(--tabh) + 78px);z-index:250;display:flex;align-items:center;gap:12px;background:var(--surface3);border:1px solid var(--border2);border-radius:14px;padding:6px 6px 6px 16px;box-shadow:0 8px 30px rgba(0,0,0,.25);transform:translateY(16px);opacity:0;pointer-events:none;transition:transform .25s cubic-bezier(.34,1.56,.64,1),opacity .2s ease;}
+.undo-toast.show{transform:translateY(0);opacity:1;pointer-events:auto;}
+.undo-toast-msg{flex:1;min-width:0;font-size:13px;font-weight:700;color:var(--text);}
+.undo-toast-btn{flex:none;min-height:44px;padding:0 14px;border:none;border-radius:10px;background:transparent;color:var(--accent-l);font-family:'Figtree',sans-serif;font-size:14px;font-weight:800;cursor:pointer;}
+.undo-toast-btn:active{background:rgba(var(--overlay-rgb),.12);}
+/* v1.1.24.6 Monats-Cards: Aufklappzeile + Detail-Sheet */
+.cm-actions{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .25s ease,opacity .2s ease,margin-top .25s ease;margin-top:0;}
+.cm-actions>.cm-actions-in{overflow:hidden;min-height:0;display:flex;gap:8px;}
+.cm-card.open .cm-actions{grid-template-rows:1fr;opacity:1;margin-top:12px;}
+.cm-card.open{border-color:var(--border2);}
+.cm-act{flex:1;min-height:44px;padding:0 10px;border-radius:12px;border:1px solid var(--border2);background:var(--surface2);color:var(--text);font-family:'Figtree',sans-serif;font-size:13px;font-weight:800;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.cm-act.on{background:rgba(108,92,231,.15);border-color:rgba(108,92,231,.45);color:var(--accent-l);}
+.cm-act:active{transform:scale(.98);}
+.md-head{display:flex;align-items:flex-start;gap:10px;margin-bottom:4px;}
+.md-head .sheet-title{flex:1;margin-bottom:0;}
+.md-close{flex:none;width:32px;height:32px;border-radius:10px;border:1px solid var(--border2);background:var(--surface2);color:var(--text2);font-size:14px;font-weight:700;font-family:inherit;cursor:pointer;display:flex;align-items:center;justify-content:center;}
+.md-sub{font-size:12px;color:var(--text3);font-weight:600;min-height:4px;margin-bottom:12px;font-variant-numeric:tabular-nums;}
+.md-chart-wrap{height:140px;margin:0 -4px 14px;}
+#mdChart{touch-action:none;-webkit-user-select:none;user-select:none;}
+.md-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px;}
+.md-cell{background:var(--surface2);border:1px solid var(--border);border-radius:14px;padding:12px 14px;min-width:0;}
+.md-label{font-size:9px;color:var(--text3);text-transform:uppercase;letter-spacing:.5px;font-weight:700;margin-bottom:4px;}
+.md-val{font-size:18px;font-weight:900;font-family:'DM Mono',monospace;letter-spacing:-.3px;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.md-note{font-size:11px;color:var(--text2);font-weight:600;margin-top:2px;font-variant-numeric:tabular-nums;}
+@media (prefers-reduced-motion:reduce){.cm-actions{transition:none;}}
+/* v1.1.24.5 Swipe-to-dismiss */
+.bottom-sheet.dragging{transition:none;}
+.sheet-overlay.dragging{transition:none;}
 </style>
 </head>
 <body>
@@ -460,7 +508,7 @@ body{font-family:'Figtree',sans-serif;color:var(--text);overscroll-behavior:none
 
 <div id="screen-legal" style="display:none;position:fixed;inset:0;background:var(--bg);z-index:200;flex-direction:column;">
   <div style="display:flex;align-items:center;gap:12px;padding:calc(var(--sat) + 10px) 16px 12px 16px;border-bottom:1px solid var(--border);flex-shrink:0;">
-    <button onclick="closeLegal()" style="background:var(--surface2);border:none;color:var(--text);width:36px;height:36px;border-radius:10px;font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center;">‹</button>
+    <button class="hit" onclick="closeLegal()" style="background:var(--surface2);border:none;color:var(--text);width:36px;height:36px;border-radius:10px;font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center;">‹</button>
     <div id="legal-title" style="font-size:17px;font-weight:700;color:var(--text);">Rechtliches</div>
   </div>
   <div id="legal-content" style="flex:1;overflow-y:auto;padding:20px;-webkit-overflow-scrolling:touch;"></div>
@@ -659,7 +707,7 @@ body{font-family:'Figtree',sans-serif;color:var(--text);overscroll-behavior:none
       </div>
     </div>
     <button class="logout-btn" data-i18n="logout" onclick="handleLogout()">Abmelden</button>
-    <div id="app-version" style="text-align:center;font-size:11px;font-weight:600;color:var(--text3);margin-top:18px;">TipLog v1.1.24.4</div>
+    <div id="app-version" style="text-align:center;font-size:11px;font-weight:600;color:var(--text3);margin-top:18px;">TipLog v1.1.24.6</div>
     <div style="height:16px;"></div>
   </div>
 </div>
@@ -693,6 +741,10 @@ body{font-family:'Figtree',sans-serif;color:var(--text);overscroll-behavior:none
 
 <!-- TOAST -->
 <div class="toast" id="toast"></div>
+<div class="undo-toast" id="undo-toast" role="status" aria-live="polite">
+  <div class="undo-toast-msg" id="undo-toast-msg" onclick="_commitDelete()"></div>
+  <button class="undo-toast-btn" id="undo-toast-btn" onclick="undoDelete()"></button>
+</div>
 
 <!-- SHEET OVERLAY -->
 <div class="sheet-overlay" id="sheet-overlay" onclick="closeSheet()"></div>
@@ -759,6 +811,19 @@ body{font-family:'Figtree',sans-serif;color:var(--text);overscroll-behavior:none
   <div style="height:16px;"></div>
 </div>
 
+<!-- MONATS-DETAIL SHEET (v1.1.24.6) -->
+<div class="bottom-sheet" id="sheet-month">
+  <div class="sheet-handle"></div>
+  <div class="md-head">
+    <div class="sheet-title" id="md-title"></div>
+    <button class="md-close hit" onclick="closeSheet()" data-i18n-aria="ariaCloseMd" aria-label="Schließen">✕</button>
+  </div>
+  <div class="md-sub" id="md-sub"></div>
+  <div class="md-chart-wrap"><canvas id="mdChart"></canvas></div>
+  <div class="md-grid" id="md-grid"></div>
+  <div style="height:16px;"></div>
+</div>
+
 <!-- FEEDBACK SHEET -->
 <div class="bottom-sheet" id="sheet-feedback">
   <div class="sheet-handle"></div>
@@ -785,11 +850,13 @@ body{font-family:'Figtree',sans-serif;color:var(--text);overscroll-behavior:none
 if(self!==top){try{top.location=self.location.href;}catch(e){document.documentElement.style.display='none';}}
 const SUPABASE_URL = 'https://qqninfkcgtbxbvjanage.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_cZ8QsDMvRW4sFCUCWVOUvA_EbPvr4qC';
-const APP_VERSION = '1.1.24.4';
+const APP_VERSION = '1.1.24.6';
 
 let currentSession = JSON.parse(localStorage.getItem('st_session')||'null');
 let currentUser    = JSON.parse(localStorage.getItem('st_user')||'null');
 let shifts=[], editingShiftId=null, histFilter='all', authMode='login';
+let _shiftsShown=false,_skel=false,_pendDel=null; // v1.1.24.5: SWR-/Skeleton-Status, offener Undo-Delete {shift,timer}
+const UNDO_MS=5000;
 let _chartBars=[], _chartSelected=null, _chartMonthOffset=0, activeTab='home';
 
 /* ---- v1.1.19.3: Sprache / Language (DE/EN) ---- */
@@ -844,7 +911,7 @@ toastPwChanged:'Passwort geändert – bitte neu anmelden',guestNoAccount:'Im Ga
 toastAccountDeleted:'Dein Konto wurde gelöscht',guestModeLocal:'Gast-Modus · nur lokal',suffixTotal:' gesamt',suffixShiftsLogged:' Schichten erfasst',
 syncSynced:'Synchronisiert',syncError:'Sync-Fehler',syncPend1:'1 Eintrag wartet auf Sync',syncPendN:' Einträge warten auf Sync',
 toastOffline:'Offline – lokale Daten werden angezeigt',toastShiftSaved:'Schicht gespeichert!',toastShiftUpdated:'Schicht aktualisiert!',
-confirmDeleteShift:'Diese Schicht wirklich löschen?',toastShiftDeleted:'Schicht gelöscht',
+confirmDeleteShift:'Diese Schicht wirklich löschen?',toastShiftDeleted:'Schicht gelöscht',undoDeleted:'Schicht gelöscht',undoBtn:'Rückgängig',
 toastLocalSaved:'Lokal gespeichert – wird automatisch synchronisiert',synced1:'1 Eintrag synchronisiert',syncedN:' Einträge synchronisiert',
 dbError:'Datenbankfehler.',sessionExpired:'Sitzung abgelaufen – bitte neu anmelden.',noConnection:'Keine Verbindung.',
 toastPickDate:'Bitte Datum wählen',toastValidRevenue:'Bitte gültigen Umsatz eingeben',toastValidTip:'Bitte gültiges Trinkgeld eingeben',
@@ -852,10 +919,10 @@ pctOfAvg:'% vom Ø Umsatz',shift1:' Schicht',shiftN:' Schichten',
 emptyLog:'Keine Einträge gefunden',menuEdit:'Bearbeiten',menuDelete:'Löschen',
 authFailed:'Anmeldung fehlgeschlagen. Bitte erneut versuchen.',emailConfirmed:'E-Mail bestätigt – du kannst dich jetzt anmelden',
 tabMonths:'Monate',secJobs:'Arbeitgeber',lblJob:'Arbeitgeber',
-cmTitle:'Monatsvergleich',cmHint:'Jede Karte zeigt den Unterschied zum Vormonat. Tippe zwei Monate an, um sie direkt miteinander zu vergleichen.',
+cmTitle:'Monatsvergleich',cmHint:'Jede Karte zeigt den Unterschied zum Vormonat. Tippe einen Monat an für Details oder um ihn mit einem zweiten zu vergleichen.',cmBtnCmp:'Vergleichen',cmBtnCmpOff:'✓ Aus Vergleich entfernen',cmBtnDetails:'Details',mdWorked:'Gearbeitete Tage',mdOf:' von ',mdShifts:'Schichten gesamt',mdTipTotal:'Trinkgeld gesamt',mdAvg:'Ø Trinkgeld / Schicht',mdBest:'Bester Tag',mdWorst:'Schwächster Tag',mdSoFar:'bisher {x} von {y} Tagen vergangen',ariaCloseMd:'Schließen',
 cmRevenue:'Umsatz',cmAvgPerShift:'Ø Tip/Schicht',cmAvgShort:'Ø/Schicht',cmTipQuote:'Tip-Quote',perShift:' / Schicht',pctOfRev:' % vom Umsatz',
 cmEmptyFilter:'Keine Schichten für diese Auswahl.',cmEmptyAll:'Noch keine Schichten eingetragen – ab der ersten Schicht erscheint hier dein Monatsüberblick.',
-cmOneSel:'1 Monat gewählt – tippe einen zweiten für den Direktvergleich.',badgeLive:'läuft',badgeBest:'Bester Monat',chipNone:'Ohne',cmUnassigned:'ohne Zuordnung',ariaCloseCmp:'Vergleich schließen',
+cmOneSel:'1 Monat gewählt – wähle bei einem zweiten „Vergleichen“.',badgeLive:'läuft',badgeBest:'Bester Monat',chipNone:'Ohne',cmUnassigned:'ohne Zuordnung',ariaCloseCmp:'Vergleich schließen',
 jobEnded:' (beendet)',jobNone:'Ohne Zuordnung',jobSince:'seit ',btnEndJob:'Job abschließen',lblLastDay:'Letzter Arbeitstag',btnEndConfirm:'Abschließen ✓',
 jobNoneActive:'Kein aktiver Arbeitgeber – neue Schichten bleiben ohne Zuordnung, bis du einen anlegst.',phCompany:'Firmenname, z.B. Plachutta',
 backfillPre:'Bisherige ',backfillPost:' Schichten diesem Arbeitgeber zuordnen',btnCreateJob:'Arbeitgeber anlegen',
@@ -942,7 +1009,7 @@ toastPwChanged:'Password changed – please sign in again',guestNoAccount:'There
 toastAccountDeleted:'Your account has been deleted',guestModeLocal:'Guest mode · local only',suffixTotal:' total',suffixShiftsLogged:' shifts logged',
 syncSynced:'Synced',syncError:'Sync error',syncPend1:'1 entry waiting to sync',syncPendN:' entries waiting to sync',
 toastOffline:'Offline – showing local data',toastShiftSaved:'Shift saved!',toastShiftUpdated:'Shift updated!',
-confirmDeleteShift:'Really delete this shift?',toastShiftDeleted:'Shift deleted',
+confirmDeleteShift:'Really delete this shift?',toastShiftDeleted:'Shift deleted',undoDeleted:'Shift deleted',undoBtn:'Undo',
 toastLocalSaved:'Saved locally – will sync automatically',synced1:'1 entry synced',syncedN:' entries synced',
 dbError:'Database error.',sessionExpired:'Session expired – please sign in again.',noConnection:'No connection.',
 toastPickDate:'Please pick a date',toastValidRevenue:'Please enter a valid revenue',toastValidTip:'Please enter a valid tip',
@@ -950,10 +1017,10 @@ pctOfAvg:'% of Ø revenue',shift1:' shift',shiftN:' shifts',
 emptyLog:'No entries found',menuEdit:'Edit',menuDelete:'Delete',
 authFailed:'Sign-in failed. Please try again.',emailConfirmed:'Email confirmed – you can sign in now',
 tabMonths:'Months',secJobs:'Employer',lblJob:'Employer',
-cmTitle:'Month comparison',cmHint:'Each card shows the change vs. the previous month. Tap two months to compare them directly.',
+cmTitle:'Month comparison',cmHint:'Each card shows the change vs. the previous month. Tap a month for details or to compare it with another one.',cmBtnCmp:'Compare',cmBtnCmpOff:'✓ Remove from compare',cmBtnDetails:'Details',mdWorked:'Days worked',mdOf:' of ',mdShifts:'Total shifts',mdTipTotal:'Total tips',mdAvg:'Avg tip / shift',mdBest:'Best day',mdWorst:'Weakest day',mdSoFar:'{x} of {y} days elapsed so far',ariaCloseMd:'Close',
 cmRevenue:'Revenue',cmAvgPerShift:'Ø tip/shift',cmAvgShort:'Ø/shift',cmTipQuote:'Tip rate',perShift:' / shift',pctOfRev:' % of revenue',
 cmEmptyFilter:'No shifts for this selection.',cmEmptyAll:'No shifts logged yet – your monthly overview will appear here after your first shift.',
-cmOneSel:'1 month selected – tap a second one to compare.',badgeLive:'current',badgeBest:'Best month',chipNone:'None',cmUnassigned:'unassigned',ariaCloseCmp:'Close comparison',
+cmOneSel:'1 month selected – tap “Compare” on a second one.',badgeLive:'current',badgeBest:'Best month',chipNone:'None',cmUnassigned:'unassigned',ariaCloseCmp:'Close comparison',
 jobEnded:' (ended)',jobNone:'No employer',jobSince:'since ',btnEndJob:'Close job',lblLastDay:'Last working day',btnEndConfirm:'Close ✓',
 jobNoneActive:'No active employer – new shifts stay unassigned until you create one.',phCompany:'Company name, e.g. Plachutta',
 backfillPre:'Assign your existing ',backfillPost:' shifts to this employer',btnCreateJob:'Create employer',
@@ -998,6 +1065,7 @@ function applyLang(){
   document.querySelectorAll('[data-i18n]').forEach(el=>{el.textContent=t(el.getAttribute('data-i18n'));});
   document.querySelectorAll('[data-i18n-html]').forEach(el=>{el.innerHTML=t(el.getAttribute('data-i18n-html'));});
   document.querySelectorAll('[data-i18n-ph]').forEach(el=>{el.placeholder=t(el.getAttribute('data-i18n-ph'));});
+  document.querySelectorAll('[data-i18n-aria]').forEach(el=>{el.setAttribute('aria-label',t(el.getAttribute('data-i18n-aria')));});
   const sg=document.getElementById('lang-seg');if(sg)sg.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.getAttribute('data-lg')===LANG));
   const asb=document.getElementById('auth-submit');if(asb)asb.textContent=authMode==='register'?t('btnRegister'):t('btnLogin');
 }
@@ -1131,7 +1199,9 @@ async function initApp(){
   document.getElementById('main-topbar').style.display='flex';
   document.getElementById('main-tabs').style.display='flex';
   document.getElementById('main-fab').style.display='flex';
-  updateUserUI(); showTab('home'); trackOpen(); await loadJobs(); await loadShifts();
+  updateUserUI(); showTab('home'); trackOpen();
+  _shiftsShown=false;try{const cj=localStorage.getItem('st_jobs');if(cj&&!isGuest()){jobs=JSON.parse(cj)||[];_jobsReady=true;}}catch{} // Jobs aus Cache, damit der Cache-Render schon korrekt filtert
+  showCachedShifts(); await loadJobs(); await loadShifts();
   updateSyncUI(); flushQueue(); await loadEmailRem(); initRemind(); maybeShowOnboarding();
 }
 
@@ -1401,6 +1471,7 @@ async function handlePasswordReset(){
 }
 
 async function handleLogout(){
+  await _commitDelete();
   if(isGuest()){currentUser=null;shifts=[];showAuthScreen();return;}
   const n=loadQueue().length;
   if(n&&!confirm(n+(n===1?t('lg1'):t('lgN'))+t('lgTail')))return;
@@ -1531,16 +1602,25 @@ function _fmtD(d){if(d===null||!isFinite(d))return null;return (d>0?'+':'')+Math
 function _dCls(d){return d===null?'':d>0?'cm-up':d<0?'cm-down':'';}
 function _q1(v){return LANG==='de'?v.toFixed(1).replace('.',','):v.toFixed(1);}
 function toggleCmpSel(ym){const i=_cmpSel.indexOf(ym);if(i>=0)_cmpSel.splice(i,1);else{_cmpSel.push(ym);if(_cmpSel.length>2)_cmpSel.shift();}renderMonths();}
+/* v1.1.24.6: Tap auf eine Card klappt "Vergleichen | Details" auf – immer nur eine Card offen */
+let _cmOpen=null;
+function toggleCmCard(ym){
+  _cmOpen=_cmOpen===ym?null:ym;
+  document.querySelectorAll('#cm-list .cm-card').forEach(c=>c.classList.toggle('open',c.getAttribute('data-ym')===_cmOpen));
+}
+function _cmpBase(){return(_cmpJob==='all')?shifts:(_cmpJob==='none'?shifts.filter(s=>!s.job_id):shifts.filter(s=>s.job_id===_cmpJob));}
 function clearCmpSel(){_cmpSel=[];renderMonths();}
 function renderMonths(){
   const list=document.getElementById('cm-list'),panel=document.getElementById('cm-panel');
   if(!list)return;
   _renderJobChips();
-  const base=(_cmpJob==='all')?shifts:(_cmpJob==='none'?shifts.filter(s=>!s.job_id):shifts.filter(s=>s.job_id===_cmpJob));
+  const base=_cmpBase();
   const byM={};
   base.forEach(s=>{const k=(s.date||'').slice(0,7);if(k.length===7)(byM[k]=byM[k]||[]).push(s);});
   const keys=Object.keys(byM).sort().reverse();
   _cmpSel=_cmpSel.filter(k=>byM[k]);
+  if(_cmOpen&&!byM[_cmOpen])_cmOpen=null;
+  if(_mdYM&&document.getElementById('sheet-month').classList.contains('show'))renderMonthDetail(); // offenes Detail-Sheet aktuell halten
   if(!keys.length){panel.innerHTML='';list.innerHTML='<div class="cm-hint" style="margin-top:24px;text-align:center;">'+(shifts.length?t('cmEmptyFilter'):t('cmEmptyAll'))+'</div>';return;}
   const nowYM=_ymNow();
   let bestYM=null,bestTip=-1;
@@ -1575,7 +1655,7 @@ function renderMonths(){
     }
     let jobsLine='';
     if(jobs.length&&_cmpJob==='all'){const ns=[...new Set(byM[k].map(s=>s.job_id&&_jobName(s.job_id)).filter(Boolean))];const un=byM[k].some(s=>!s.job_id);if(ns.length)jobsLine='<div class="cm-jobs">'+ns.map(esc).join(' \u00b7 ')+(un?' \u00b7 '+t('cmUnassigned'):'')+'</div>';}
-    out+='<div class="cm-card'+(sel?' sel':'')+'" onclick="toggleCmpSel(\''+k+'\')">'
+    out+='<div class="cm-card'+(sel?' sel':'')+(k===_cmOpen?' open':'')+'" data-ym="'+k+'" onclick="toggleCmCard(\''+k+'\')">'
       +'<div class="cm-head"><div class="cm-title">'+_ymLabel(k)+'</div>'+badges+'<div class="cm-check"></div></div>'
       +'<div class="cm-grid">'
       +'<div><div class="cm-cell-label">'+t('histCount')+'</div><div class="cm-cell-val">'+st.n+'</div></div>'
@@ -1585,10 +1665,61 @@ function renderMonths(){
       +'<div class="cm-sub">\u00d8 '+fmtS(st.avg)+t('perShift')+(st.quote!==null?' \u00b7 '+_q1(st.quote)+t('pctOfRev'):'')+'</div>'
       +jobsLine
       +deltaRow
+      +'<div class="cm-actions"><div class="cm-actions-in">'
+      +'<button type="button" class="cm-act'+(sel?' on':'')+'" onclick="event.stopPropagation();toggleCmpSel(\''+k+'\')">'+(sel?t('cmBtnCmpOff'):t('cmBtnCmp'))+'</button>'
+      +'<button type="button" class="cm-act" onclick="event.stopPropagation();openMonthDetail(\''+k+'\')">'+t('cmBtnDetails')+'</button>'
+      +'</div></div>'
       +'</div>';
   });
   list.innerHTML=out;
 }
+
+/* ---- v1.1.24.6: Monats-Detail-Sheet (nur aus dem shifts-Array, Job-Filter = _cmpJob) ---- */
+let _mdYM=null,_mdSel=null,_mdBars=[],_mdRaf=0;
+function openMonthDetail(ym){
+  _mdYM=ym;_mdSel=null;
+  renderMonthDetail();
+  document.getElementById('sheet-overlay').classList.add('show');
+  const sh=document.getElementById('sheet-month');sh.scrollTop=0;sh.classList.add('show');
+  drawMonthDetailChart();requestAnimationFrame(drawMonthDetailChart); // nach dem Öffnen (nochmal) zeichnen, sobald die Breite feststeht
+}
+function _mdList(){return _cmpBase().filter(s=>(s.date||'').slice(0,7)===_mdYM);}
+function drawMonthChart(ym,canvas,src,sel){
+  if(!canvas||!canvas.parentElement.getBoundingClientRect().width)return[];
+  return _paintDayChart(canvas,ym,src,sel).bars;
+}
+function drawMonthDetailChart(){if(!_mdYM)return;_mdBars=drawMonthChart(_mdYM,document.getElementById('mdChart'),_mdList(),_mdSel);}
+function _mdRedraw(){if(_mdRaf)return;_mdRaf=requestAnimationFrame(()=>{_mdRaf=0;drawMonthDetailChart();});}
+_bindBarDrag(document.getElementById('mdChart'),()=>_mdBars,()=>_mdSel,i=>{_mdSel=i;_mdRedraw();});
+function renderMonthDetail(){
+  if(!_mdYM)return;
+  const ym=_mdYM,list=_mdList(),st=_mStats(list);
+  const y=+ym.slice(0,4),m=+ym.slice(5,7),dim=new Date(y,m,0).getDate();
+  const days={};list.forEach(s=>{const d=days[s.date]||(days[s.date]={tip:0,n:0});d.tip+=(+s.tip||0);d.n++;});
+  const dk=Object.keys(days).sort(),worked=dk.length,multi=dk.some(k=>days[k].n>1);
+  let best=null,worst=null;
+  dk.forEach(k=>{if(!best||days[k].tip>days[best].tip)best=k;if(!worst||days[k].tip<days[worst].tip)worst=k;});
+  const dFmt=ds=>new Date(ds+'T12:00:00').toLocaleDateString(DLOC(),{weekday:'short',day:'numeric',month:'short'});
+  const job=_cmpJob==='all'?'':(_cmpJob==='none'?t('chipNone'):(_jobName(_cmpJob)||''));
+  document.getElementById('md-title').textContent=_ymLabel(ym);
+  const subs=[];
+  if(ym===_ymNow())subs.push(t('mdSoFar').replace('{x}',new Date().getDate()).replace('{y}',dim));
+  if(job)subs.push(esc(job));
+  document.getElementById('md-sub').innerHTML=subs.join(' \u00b7 ');
+  const cell=(lbl,val,note)=>'<div class="md-cell"><div class="md-label">'+lbl+'</div><div class="md-val">'+val+'</div>'+(note?'<div class="md-note">'+note+'</div>':'')+'</div>';
+  let h=cell(t('mdWorked'),worked+'<span style="font-size:13px;color:var(--text3);font-weight:700;">'+t('mdOf')+dim+'</span>',Math.round(worked/dim*100)+' %');
+  if(multi)h+=cell(t('mdShifts'),st.n);
+  h+=cell(t('mdTipTotal'),fmtS(st.tip));
+  h+=cell(t('mdAvg'),fmtS(st.avg));
+  h+=cell(t('mdBest'),best?fmtS(days[best].tip):'\u2014',best?dFmt(best):'');
+  h+=cell(t('mdWorst'),worst&&worked>1?fmtS(days[worst].tip):'\u2014',worst&&worked>1?dFmt(worst):'');
+  if(st.quote!==null)h+=cell(t('cmTipQuote'),_q1(st.quote)+' %');
+  document.getElementById('md-grid').innerHTML=h;
+  if(document.getElementById('sheet-month').classList.contains('show'))_mdRedraw();
+}
+function _mdResize(){if(_mdYM&&document.getElementById('sheet-month').classList.contains('show'))_mdRedraw();}
+window.addEventListener('resize',_mdResize);
+window.addEventListener('orientationchange',()=>setTimeout(_mdResize,250));
 
 /* ---- v1.1.20: Erinnerungen (lokale Notifications, nur in der nativen App aktiv) ---- */
 const REMIND_KEY='st_remind',REMIND_ID0=910001,REMIND_AHEAD=14;
@@ -1847,12 +1978,27 @@ function showToast(msg,duration=2200){
   _toastTimer=setTimeout(()=>{t.classList.remove('show');_toastTimer=null;},duration);
 }
 
+function _renderShifts(){renderHome();renderLog();if(activeTab==='months')renderMonths();planRemindersSoon();}
+/* v1.1.24.5 Stale-while-revalidate: beim Start sofort den Cache zeigen, Server lädt im Hintergrund nach.
+   Ohne Cache (Erstlogin) stattdessen Skeleton-Platzhalter. */
+function _setSkeleton(on){
+  _skel=on;
+  const h=document.getElementById('h-avg-tip');if(h)h.classList.toggle('skel',on);
+  if(on)renderLog();
+}
+function showCachedShifts(){
+  if(_shiftsShown||isGuest())return;
+  _shiftsShown=true;
+  if(localStorage.getItem('st_shifts_cache')===null){_setSkeleton(true);return;}
+  shifts=_dropPendDel(mergePending(loadCachedShifts()));_renderShifts();
+}
 async function loadShifts(){
-  if(isGuest()){shifts=JSON.parse(localStorage.getItem('st_guest_shifts')||'[]');renderHome();renderLog();if(activeTab==='months')renderMonths();planRemindersSoon();return;}
+  if(isGuest()){shifts=_dropPendDel(JSON.parse(localStorage.getItem('st_guest_shifts')||'[]'));_renderShifts();return;}
+  showCachedShifts();
   setSyncStatus('syncing');
-  try{const d=await sbFetch('/rest/v1/shifts?select=*&order=date.desc');shifts=mergePending(d||[]);cacheShifts();renderHome();renderLog();if(activeTab==='months')renderMonths();planRemindersSoon();updateSyncUI();}
+  try{const d=await sbFetch('/rest/v1/shifts?select=*&order=date.desc');shifts=_dropPendDel(mergePending(d||[]));cacheShifts();_setSkeleton(false);_renderShifts();updateSyncUI();}
   catch(e){
-    shifts=loadCachedShifts();renderHome();renderLog();if(activeTab==='months')renderMonths();planRemindersSoon();updateSyncUI();
+    shifts=_dropPendDel(mergePending(loadCachedShifts()));_setSkeleton(false);_renderShifts();updateSyncUI();
     if(e.status===0){showToast(t('toastOffline'));}
     else{setSyncStatus('error');showToast(''+mapDbError(e.message));}
   }
@@ -1880,15 +2026,40 @@ async function saveShift(data){
   }
 }
 
-async function deleteShift(id){
-  if(!confirm(t('confirmDeleteShift')))return;
+/* v1.1.24.5: Löschen mit Undo statt confirm(). Die Schicht verschwindet sofort; der DELETE geht erst
+   nach 5 s (oder beim Schließen des Toasts / App in den Hintergrund) raus. Nur ein Undo gleichzeitig. */
+function _dropPendDel(list){return _pendDel?(list||[]).filter(s=>s.id!==_pendDel.shift.id):(list||[]);}
+function _hideUndoToast(){document.getElementById('undo-toast').classList.remove('show');}
+function deleteShift(id){
+  const s=shifts.find(x=>x.id===id);if(!s)return;
+  if(_pendDel)_commitDelete(); // vorherigen DELETE sofort abschicken
+  shifts=shifts.filter(x=>x.id!==id);_renderShifts(); // optimistisch entfernen
+  _pendDel={shift:s,timer:setTimeout(_commitDelete,UNDO_MS)};
+  document.getElementById('undo-toast-msg').textContent=t('undoDeleted');
+  document.getElementById('undo-toast-btn').textContent=t('undoBtn');
+  const el=document.getElementById('undo-toast');el.classList.remove('show');void el.offsetWidth;el.classList.add('show');
+}
+function undoDelete(){
+  const p=_pendDel;if(!p)return;
+  _pendDel=null;clearTimeout(p.timer);_hideUndoToast();
+  if(!shifts.some(x=>x.id===p.shift.id)){shifts.push(p.shift);shifts.sort((a,b)=>(b.date||'').localeCompare(a.date||''));}
+  if(!isGuest())cacheShifts();
+  _renderShifts();
+}
+function _commitDelete(){
+  const p=_pendDel;if(!p)return Promise.resolve();
+  _pendDel=null;clearTimeout(p.timer);_hideUndoToast();
+  const id=p.shift.id;
   if(isGuest()){
     const stored=JSON.parse(localStorage.getItem('st_guest_shifts')||'[]').filter(s=>s.id!==id);
-    localStorage.setItem('st_guest_shifts',JSON.stringify(stored));showToast(t('toastShiftDeleted'));await loadShifts();return;
+    localStorage.setItem('st_guest_shifts',JSON.stringify(stored));return loadShifts();
   }
-  shifts=shifts.filter(s=>s.id!==id);cacheShifts();renderHome();renderLog();if(activeTab==='months')renderMonths();planRemindersSoon(); // optimistisch entfernen
-  await queueWrite({method:'DELETE',path:`/rest/v1/shifts?id=eq.${encodeURIComponent(id)}`,shiftId:id},t('toastShiftDeleted'));
+  cacheShifts();
+  return queueWrite({method:'DELETE',path:`/rest/v1/shifts?id=eq.${encodeURIComponent(id)}`,shiftId:id},null);
 }
+// iOS kann die App im Hintergrund beenden → offenen DELETE nicht verlieren
+document.addEventListener('visibilitychange',()=>{if(document.hidden)_commitDelete();});
+window.addEventListener('pagehide',()=>{_commitDelete();});
 
 function enqueue(op){const q=loadQueue();q.push({qid:crypto.randomUUID(),ts:Date.now(),...op});saveQueue(q);}
 
@@ -1900,7 +2071,7 @@ async function queueWrite(op,okMsg){
   setSyncStatus('syncing');
   try{
     await sbFetch(op.path,{method:op.method,headers:op.headers,body:op.body!=null?JSON.stringify(op.body):undefined});
-    showToast(okMsg);await loadShifts();
+    if(okMsg)showToast(okMsg);await loadShifts();
   }catch(e){
     if(e.status===0||e.status>=500||e.status===401){
       enqueue(op);showToast(t('toastLocalSaved'));
@@ -1963,6 +2134,47 @@ function closeSheet(){
   document.querySelectorAll('.bottom-sheet').forEach(s=>s.classList.remove('show'));
   document.getElementById('entry-menu-overlay')?.remove();
 }
+
+/* v1.1.24.5: Swipe-to-dismiss. Nach unten ziehen auf Handle/Titel – oder irgendwo, wenn der Inhalt
+   ganz oben steht – zieht das Sheet mit; >100 px oder schneller Wisch schließt, sonst federt es zurück. */
+function initSheetSwipe(sheet){
+  const overlay=document.getElementById('sheet-overlay');
+  let y0=0,t0=0,dy=0,state=null; // null | 'pending' | 'drag'
+  function scrolledInside(el){for(;el&&el!==sheet;el=el.parentElement){if(el.scrollTop>0)return true;}return sheet.scrollTop>0;}
+  sheet.addEventListener('touchstart',e=>{
+    if(e.touches.length!==1||!sheet.classList.contains('show')){state=null;return;}
+    if(e.target.closest('canvas')){state=null;return;} // Chart-Drag hat Vorrang
+    const head=e.target.closest('.sheet-handle,.sheet-title');
+    state=(head||!scrolledInside(e.target))?'pending':null;
+    y0=e.touches[0].clientY;t0=Date.now();dy=0;
+  },{passive:true});
+  sheet.addEventListener('touchmove',e=>{
+    if(!state)return;
+    const d=e.touches[0].clientY-y0;
+    if(state==='pending'){
+      if(Math.abs(d)<6)return;
+      if(d<0){state=null;return;} // nach oben = normal scrollen
+      state='drag';t0=Date.now();y0=e.touches[0].clientY;
+      sheet.classList.add('dragging');overlay.classList.add('dragging');
+      if(document.activeElement&&sheet.contains(document.activeElement))document.activeElement.blur(); // Tastatur weg
+    }
+    e.preventDefault();
+    dy=Math.max(0,e.touches[0].clientY-y0);
+    sheet.style.transform='translateY('+dy+'px)';
+    overlay.style.opacity=String(Math.max(0.2,1-dy/(sheet.offsetHeight||400)));
+  },{passive:false});
+  function end(){
+    if(state!=='drag'){state=null;return;}
+    state=null;
+    const v=dy/Math.max(1,Date.now()-t0); // px/ms
+    sheet.classList.remove('dragging');overlay.classList.remove('dragging');
+    sheet.style.transform='';overlay.style.opacity='';
+    if(dy>100||(v>0.5&&dy>30))closeSheet();
+  }
+  sheet.addEventListener('touchend',end);
+  sheet.addEventListener('touchcancel',end);
+}
+document.querySelectorAll('.bottom-sheet').forEach(initSheetSwipe);
 
 /* ---- v1.1.24.1: In-App-Feedback ---- */
 let fbCategory='idea',_fbSending=false;
@@ -2080,57 +2292,79 @@ function renderHome(){
   if(activeTab==='home'){_chartSelected=null;requestAnimationFrame(()=>{drawChart(null);initChartInteraction();});}
 }
 
-function drawChart(selectedIdx){
-  if(selectedIdx===undefined)selectedIdx=_chartSelected;
-  const canvas=document.getElementById('mainChart');if(!canvas)return;
+/* v1.1.24.6: gemeinsame Zeichenfunktion für Tages-Balkencharts (Home + Monats-Detail).
+   ym = 'YYYY-MM', src = Schichtliste, selectedIdx = markierter Tag. Gibt {bars,total} zurück. */
+function _paintDayChart(canvas,ym,src,selectedIdx){
   const dpr=window.devicePixelRatio||1,rect=canvas.parentElement.getBoundingClientRect(),H=rect.height||110;
   canvas.width=rect.width*dpr;canvas.height=H*dpr;canvas.style.width=rect.width+'px';canvas.style.height=H+'px';
   const ctx=canvas.getContext('2d');ctx.scale(dpr,dpr);const W=rect.width;ctx.clearRect(0,0,W,H);const _cs=getComputedStyle(document.documentElement),_cv=k=>_cs.getPropertyValue(k).trim();const cGrid=_cv('--chart-grid'),cAxis=_cv('--chart-axis'),cBar0=_cv('--chart-bar0'),cDay=_cv('--chart-day'),cBar=_cv('--chart-bar-rgb'),cSel=_cv('--chart-sel-rgb'),cTipBg=_cv('--chart-tip-bg'),cTipFg=_cv('--chart-tip-fg');
-  const _n=new Date(),now=new Date(_n.getFullYear(),_n.getMonth()+_chartMonthOffset,1),dim=new Date(now.getFullYear(),now.getMonth()+1,0).getDate(),days=[];
-  for(let d=1;d<=dim;d++){const ds=`${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;const de=shifts.filter(e=>e.date===ds);days.push({d,ds,tip:sumK(de,'tip'),n:de.length});}
+  const dim=new Date(+ym.slice(0,4),+ym.slice(5,7),0).getDate(),days=[];
+  for(let d=1;d<=dim;d++){const ds=`${ym}-${String(d).padStart(2,'0')}`;const de=src.filter(e=>e.date===ds);days.push({d,ds,tip:sumK(de,'tip'),n:de.length});}
   const maxVal=Math.max(...days.map(d=>d.tip),1),totalMonth=days.reduce((a,d)=>a+d.tip,0);
-  document.getElementById('chart-title').textContent=t('chartTitle')+' — '+now.toLocaleDateString(DLOC(),{month:'long',year:'numeric'});
-  document.getElementById('chart-total-val').textContent=fmtS(totalMonth);
-  const _pv=document.getElementById('chart-prev'),_nx=document.getElementById('chart-next');
-  _pv.setAttribute('aria-label',t('chartPrev'));_nx.setAttribute('aria-label',t('chartNext'));_nx.disabled=_chartMonthOffset>=0;
   const pad={l:28,r:8,t:16,b:22},cW=W-pad.l-pad.r,cH=H-pad.t-pad.b,gap=cW/days.length,bw=Math.max(3,Math.min(14,gap*0.55));
   ctx.strokeStyle=cGrid;ctx.lineWidth=1;
   for(let i=0;i<=3;i++){const y=pad.t+cH-(i/3)*cH;ctx.beginPath();ctx.moveTo(pad.l,y);ctx.lineTo(W-pad.r,y);ctx.stroke();if(i>0){ctx.fillStyle=cAxis;ctx.font='9px Figtree';ctx.textAlign='right';ctx.fillText(fmtS(maxVal*i/3),pad.l-3,y+3);}}
-  _chartBars=[];
+  const bars=[];
   days.forEach((day,i)=>{
     const cx=pad.l+i*gap+gap/2,bh=Math.max(2,(day.tip/maxVal)*cH),by=pad.t+cH-bh;
     const isSel=selectedIdx===i,dimmed=selectedIdx!==null&&selectedIdx!==undefined&&!isSel;
-    _chartBars.push({cx,by,bw,bh,...day});
+    bars.push({cx,by,bw,bh,...day});
     if(day.tip===0){ctx.fillStyle=isSel?`rgba(${cSel},1)`:cBar0;ctx.beginPath();ctx.roundRect(cx-bw/2,pad.t+cH-2,bw,2,[1,1,0,0]);ctx.fill();}
     else{const alpha=dimmed?0.15:1;const g=ctx.createLinearGradient(0,by,0,by+bh);const rgb=isSel?cSel:cBar;g.addColorStop(0,`rgba(${rgb},${isSel?1:alpha*0.88})`);g.addColorStop(1,`rgba(${rgb},${isSel?0.4:alpha*0.15})`);ctx.fillStyle=g;if(isSel){ctx.shadowColor=`rgba(${cSel},0.5)`;ctx.shadowBlur=10;}ctx.beginPath();ctx.roundRect(cx-bw/2,by,bw,bh,[3,3,0,0]);ctx.fill();ctx.shadowBlur=0;ctx.shadowColor='transparent';}
     if(day.d%7===1){ctx.fillStyle=cDay;ctx.font='9px Figtree';ctx.textAlign='center';ctx.fillText(day.d,cx,H-5);}
   });
   if(selectedIdx!==null&&selectedIdx!==undefined){
-    const bar=_chartBars[selectedIdx];
+    const bar=bars[selectedIdx];
     if(bar){
       const dateStr=new Date(bar.ds+'T12:00:00').toLocaleDateString(DLOC(),{weekday:'short',day:'2-digit',month:'2-digit'}).replace(/,/g,'').replace(/^(\p{L}+)\./u,'$1');
       const line1=bar.n?`${dateStr}  ·  ${fmtS(bar.tip)}`:`${dateStr}  ·  ${fmtS(0)}  ·  ${t('chartNoEntry')}`;
-      ctx.font='bold 11.5px Figtree';const lw=ctx.measureText(line1).width;
+      ctx.font='bold 11.5px Figtree';const lw=_tabW(ctx,line1);
       const boxW=lw+22,boxH=26;let bx=bar.cx-boxW/2;bx=Math.max(pad.l,Math.min(W-pad.r-boxW,bx));const boxY=Math.max(2,bar.by-boxH-10);
       ctx.fillStyle=cTipBg;ctx.beginPath();ctx.roundRect(bx,boxY,boxW,boxH,9);ctx.fill();
       const tx=Math.min(Math.max(bar.cx,bx+10),bx+boxW-10);ctx.beginPath();ctx.moveTo(tx-5,boxY+boxH);ctx.lineTo(tx+5,boxY+boxH);ctx.lineTo(tx,boxY+boxH+6);ctx.closePath();ctx.fill();
-      ctx.fillStyle=cTipFg;ctx.textAlign='center';ctx.font='bold 11.5px Figtree';ctx.fillText(line1,bx+boxW/2,boxY+17);
+      ctx.fillStyle=cTipFg;ctx.font='bold 11.5px Figtree';_tabText(ctx,line1,bx+boxW/2-lw/2,boxY+17);
     }
   }
+  return{bars,total:totalMonth};
+}
+function drawChart(selectedIdx){
+  if(selectedIdx===undefined)selectedIdx=_chartSelected;
+  const canvas=document.getElementById('mainChart');if(!canvas)return;
+  const _n=new Date(),now=new Date(_n.getFullYear(),_n.getMonth()+_chartMonthOffset,1),ym=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0');
+  const r=_paintDayChart(canvas,ym,shifts,selectedIdx);_chartBars=r.bars;
+  document.getElementById('chart-title').textContent=t('chartTitle')+' — '+now.toLocaleDateString(DLOC(),{month:'long',year:'numeric'});
+  document.getElementById('chart-total-val').textContent=fmtS(r.total);
+  const _pv=document.getElementById('chart-prev'),_nx=document.getElementById('chart-next');
+  _pv.setAttribute('aria-label',t('chartPrev'));_nx.setAttribute('aria-label',t('chartNext'));_nx.disabled=_chartMonthOffset>=0;
 }
 
+/* v1.1.24.5: tabellarische Ziffern im Canvas – jede Ziffer bekommt die Breite der breitesten Ziffer */
+function _tabDW(ctx){let m=0;for(let i=0;i<10;i++)m=Math.max(m,ctx.measureText(String(i)).width);return m;}
+function _tabW(ctx,str){const dw=_tabDW(ctx);let w=0;for(const ch of str)w+=(ch>='0'&&ch<='9')?dw:ctx.measureText(ch).width;return w;}
+function _tabText(ctx,str,x,y){
+  const dw=_tabDW(ctx);ctx.textAlign='left';
+  for(const ch of str){
+    if(ch>='0'&&ch<='9'){const cw=ctx.measureText(ch).width;ctx.fillText(ch,x+(dw-cw)/2,y);x+=dw;}
+    else{ctx.fillText(ch,x,y);x+=ctx.measureText(ch).width;}
+  }
+}
 /* v1.1.24.2: Monatswechsel (0 = aktueller Monat, -1 = Vormonat ...) */
 function chartMonth(d){_chartMonthOffset=Math.min(0,_chartMonthOffset+d);_chartSelected=null;drawChart(null);}
 let _chartRaf=0;
 function _chartRedraw(){if(_chartRaf)return;_chartRaf=requestAnimationFrame(()=>{_chartRaf=0;drawChart(_chartSelected);});}
 /* v1.1.24.2: Drag-Auswahl – markiert waehrend des Ziehens den naechstgelegenen Balken */
 function initChartInteraction(){
-  const canvas=document.getElementById('mainChart');if(!canvas||canvas._hasListener)return;canvas._hasListener=true;
+  const canvas=document.getElementById('mainChart');if(!canvas)return;
+  _bindBarDrag(canvas,()=>_chartBars,()=>_chartSelected,i=>{_chartSelected=i;_chartRedraw();});
+}
+/* v1.1.24.6: generische Drag-/Tap-Auswahl für Balkencharts (bars(), getSel(), setSel(i)) */
+function _bindBarDrag(canvas,bars,getSel,setSel){
+  if(canvas._hasListener)return;canvas._hasListener=true;
   let drag=false,startIdx=null,wasSel=false,moved=false;
-  function nearest(cx){if(!_chartBars.length)return null;const relX=cx-canvas.getBoundingClientRect().left;let best=0,bd=Infinity;_chartBars.forEach((b,i)=>{const dd=Math.abs(b.cx-relX);if(dd<bd){bd=dd;best=i;}});return best;}
-  function start(cx){const i=nearest(cx);if(i===null)return;drag=true;moved=false;startIdx=i;wasSel=(i===_chartSelected);_chartSelected=i;_chartRedraw();}
-  function move(cx){if(!drag)return;const i=nearest(cx);if(i===null)return;if(i!==startIdx)moved=true;if(i!==_chartSelected){_chartSelected=i;_chartRedraw();}}
-  function end(){if(!drag)return;drag=false;if(!moved&&wasSel){_chartSelected=null;_chartRedraw();}}
+  function nearest(cx){const bs=bars();if(!bs.length)return null;const relX=cx-canvas.getBoundingClientRect().left;let best=0,bd=Infinity;bs.forEach((b,i)=>{const dd=Math.abs(b.cx-relX);if(dd<bd){bd=dd;best=i;}});return best;}
+  function start(cx){const i=nearest(cx);if(i===null)return;drag=true;moved=false;startIdx=i;wasSel=(i===getSel());setSel(i);}
+  function move(cx){if(!drag)return;const i=nearest(cx);if(i===null)return;if(i!==startIdx)moved=true;if(i!==getSel())setSel(i);}
+  function end(){if(!drag)return;drag=false;if(!moved&&wasSel)setSel(null);}
   canvas.addEventListener('touchstart',e=>{e.preventDefault();start(e.touches[0].clientX);},{passive:false});
   canvas.addEventListener('touchmove',e=>{if(!drag)return;e.preventDefault();move(e.touches[0].clientX);},{passive:false});
   canvas.addEventListener('touchend',end);
@@ -2159,6 +2393,7 @@ function renderLog(){
   document.getElementById('hist-avg-tip').textContent=fmtS(avg);
   document.getElementById('hist-count').textContent=filtered.length;
   const list=document.getElementById('log-list');
+  if(_skel){list.innerHTML=Array(4).fill('<div class="log-item skel-item" aria-hidden="true"><div class="log-item-dot"></div><div class="log-item-body"><div class="skel skel-line" style="width:58%"></div><div class="skel skel-line" style="width:34%"></div></div></div>').join('');return;}
   if(!filtered.length){list.innerHTML='<div class="empty"><span class="empty-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg></span><span class="empty-txt">'+esc(t('emptyLog'))+'</span></div>';return;}
   list.innerHTML=filtered.map(s=>{
     const pct=+s.revenue>0?` · ${(+s.tip/+s.revenue*100).toFixed(1)}%`:'';
