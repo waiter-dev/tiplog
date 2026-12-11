@@ -456,14 +456,6 @@ input[type=checkbox],input[type=radio]{accent-color:var(--accent);}
 .pm-locked-txt{font-size:13px;color:var(--text2);line-height:1.5;}
 .log-more{display:flex;align-items:center;justify-content:center;gap:8px;padding:14px 12px;border:1px dashed var(--border2);border-radius:14px;color:var(--text2);font-size:13px;font-weight:700;cursor:pointer;background:transparent;font-family:inherit;width:100%;}
 .log-more .ico{width:15px;height:15px;}
-.pm-sub{font-size:13px;color:var(--text2);line-height:1.5;margin:-12px 0 16px;}
-.pm-feats{background:var(--surface);border:1px solid var(--border);border-radius:16px;overflow:hidden;margin-bottom:14px;}
-.pm-feat{display:flex;align-items:flex-start;gap:12px;padding:12px 14px;border-bottom:1px solid var(--border);}
-.pm-feat:last-child{border-bottom:none;}
-.pm-feat-ico{flex:none;width:30px;height:30px;border-radius:9px;background:var(--surface2);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;color:var(--accent-l);}
-.pm-feat-ico .ico{width:16px;height:16px;}
-.pm-feat-t{font-size:14px;font-weight:700;}
-.pm-feat-s{font-size:12px;color:var(--text2);margin-top:2px;line-height:1.4;}
 .pm-close{width:100%;padding:14px;background:var(--surface2);border:1px solid var(--border);border-radius:14px;color:var(--text);font-family:'Figtree',sans-serif;font-size:15px;font-weight:700;cursor:pointer;}
 .tarif-row{cursor:pointer;}
 /* v1.1.24.8: Upgrade-Buttons (öffnen nur #sheet-premium – kein Kauf, kein Link) */
@@ -495,11 +487,74 @@ input[type=checkbox],input[type=radio]{accent-color:var(--accent);}
 .pm-blur-txt{font-size:13px;font-weight:700;color:var(--text);line-height:1.45;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:8px 12px;}
 .pm-blur-lock{width:42px;height:42px;border-radius:50%;background:var(--surface);border:1px solid var(--border2);display:flex;align-items:center;justify-content:center;color:var(--accent-l);box-shadow:0 2px 10px rgba(0,0,0,.10);}
 .pm-blur-lock .ico{width:19px;height:19px;}
-.pm-feat.hl{background:rgba(var(--accent-rgb),.10);box-shadow:inset 3px 0 0 var(--accent-l);}
-.pm-feat.hl .pm-feat-ico{background:var(--accent);border-color:var(--accent);color:var(--on-accent);}
-.pm-buy{width:100%;padding:15px;border:none;border-radius:14px;background:var(--accent);color:var(--on-accent);font-family:'Figtree',sans-serif;font-size:15px;font-weight:800;margin-bottom:8px;}
-.pm-buy:disabled{opacity:.45;cursor:default;}
 .tarif-badge{display:inline-flex;align-items:center;gap:6px;}
+/* v1.1.24.11: Paywall-Sheet (#sheet-premium) – a) Outcome  b) Preise  c) Social Proof (aus)  d) FAQ.
+   Der CTA ist die einzige vollflächig gefüllte Akzentfläche im Sheet; Auswahl und Badge bleiben bewusst zart. */
+.pw-head{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:10px;margin:0 -20px;padding:22px 20px 10px;background:var(--surface);border-bottom:1px solid transparent;transition:border-color .2s;}
+.pw-head.stuck{border-bottom-color:var(--border);}
+.pw-head .sheet-handle{position:absolute;top:10px;left:50%;margin:0 0 0 -18px;}
+.pw-status{flex:1;min-width:0;font-size:10.5px;font-weight:800;letter-spacing:1.1px;text-transform:uppercase;color:var(--accent-l);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums;}
+.pw-h{font-size:27px;font-weight:900;letter-spacing:-.7px;line-height:1.12;margin:10px 0 20px;text-wrap:balance;}
+.pw-outs{display:flex;flex-direction:column;gap:15px;margin-bottom:22px;}
+.pw-out{display:flex;align-items:flex-start;gap:12px;}
+.pw-out-ico{flex:none;width:36px;height:36px;border-radius:11px;background:var(--surface2);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;color:var(--accent-l);}
+.pw-out-ico .ico{width:18px;height:18px;}
+.pw-out-t{font-size:15px;font-weight:800;letter-spacing:-.1px;line-height:1.3;}
+.pw-out-s{font-size:13px;color:var(--text2);line-height:1.45;margin-top:2px;}
+.pw-cta{display:flex;align-items:center;justify-content:center;width:100%;min-height:56px;padding:0 18px;border:none;border-radius:16px;background:var(--accent);color:var(--on-accent);font-family:'Figtree',sans-serif;font-size:17px;font-weight:800;letter-spacing:.1px;cursor:pointer;box-shadow:var(--shadow-btn);transition:transform .15s;-webkit-appearance:none;appearance:none;}
+.pw-cta:active{transform:scale(.98);}
+.pw-sec{font-size:10px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:.8px;margin:30px 2px 10px;}
+.pw-plans{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding-top:10px;}
+.pw-plan{position:relative;display:flex;flex-direction:column;align-items:flex-start;min-width:0;min-height:116px;padding:15px 14px 14px;border-radius:16px;border:1px solid var(--border2);background:var(--surface2);color:var(--text);font-family:'Figtree',sans-serif;text-align:left;cursor:pointer;transition:border-color .15s,box-shadow .15s,background .15s;-webkit-appearance:none;appearance:none;}
+.pw-plan.on{border-color:var(--accent-l);box-shadow:0 0 0 1px var(--accent-l);background:var(--accent-soft);}
+.pw-plan-name{font-size:13px;font-weight:800;color:var(--text2);}
+.pw-plan.on .pw-plan-name{color:var(--text);}
+.pw-plan-price{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 5px;margin-top:8px;}
+.pw-plan-amt{font-family:'DM Mono',monospace;font-size:25px;font-weight:900;letter-spacing:-1px;word-spacing:-.34em;line-height:1.1;font-variant-numeric:tabular-nums;white-space:nowrap;} /* word-spacing: das geschützte Leerzeichen vor € wäre in der Mono-Schrift eine ganze Zeichenbreite */
+.pw-plan-per{font-size:12px;font-weight:700;color:var(--text2);white-space:nowrap;}
+.pw-plan-sub{font-size:11px;font-weight:600;color:var(--text2);line-height:1.35;margin-top:6px;font-variant-numeric:tabular-nums;}
+.pw-radio{position:absolute;top:13px;right:13px;width:20px;height:20px;border-radius:50%;border:2px solid var(--border2);display:flex;align-items:center;justify-content:center;color:transparent;transition:background .15s,border-color .15s;}
+.pw-radio .ico{width:12px;height:12px;stroke-width:3;}
+.pw-plan.on .pw-radio{border-color:var(--accent);background:var(--accent);color:var(--on-accent);}
+.pw-badge{position:absolute;top:-11px;left:12px;display:inline-flex;align-items:center;height:22px;padding:0 9px;border-radius:99px;border:1px solid var(--award-edge);background:linear-gradient(var(--award-soft),var(--award-soft)),var(--surface);color:var(--award);font-size:10.5px;font-weight:800;letter-spacing:.2px;white-space:nowrap;}
+.pw-note{font-size:12px;color:var(--text2);line-height:1.5;text-align:center;margin:14px 6px 18px;text-wrap:balance;}
+.pw-social{margin-top:30px;}
+.pw-faq{background:var(--surface2);border:1px solid var(--border);border-radius:16px;overflow:hidden;margin-bottom:20px;}
+.pw-q+.pw-q{border-top:1px dashed var(--border2);}
+.pw-q-btn{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:52px;padding:12px 14px 12px 16px;background:none;border:none;color:var(--text);font-family:'Figtree',sans-serif;font-size:14px;font-weight:700;line-height:1.35;text-align:left;cursor:pointer;-webkit-appearance:none;appearance:none;}
+.pw-q-btn .ico{flex:none;width:16px;height:16px;color:var(--text3);transition:transform .2s ease;}
+.pw-q.open .pw-q-btn .ico{transform:rotate(180deg);}
+.pw-a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .25s ease;}
+.pw-q.open .pw-a{grid-template-rows:1fr;}
+.pw-a-in{overflow:hidden;min-height:0;visibility:hidden;transition:visibility 0s .25s;}
+.pw-q.open .pw-a-in{visibility:visible;transition-delay:0s;}
+.pw-a-in p{font-size:13px;color:var(--text2);line-height:1.55;padding:0 16px 15px;}
+.pw-cta:focus-visible,.pw-plan:focus-visible,.pw-q-btn:focus-visible{outline:2px solid var(--accent-l);outline-offset:2px;}
+@media (prefers-reduced-motion:reduce){.pw-a,.pw-a-in,.pw-q-btn .ico,.pw-cta,.pw-plan{transition:none;}}
+/* v1.1.24.12: temporärer Vorschau-Schalter Premium/Gratis im Start-Header (BETA_PLAN_TOGGLE).
+   Reihenfolge rechts: [Premium-Pill, nur Gratis-Ansicht] [Label] [Schalter] [Avatar] – der Schalter bleibt beim Umschalten an seinem Platz.
+   Alles unter .topbar.has-pv gilt nur, solange der Schalter sichtbar ist; ohne ihn bleibt der Header wie bisher. */
+.pv-toggle{align-self:center;flex:none;position:relative;display:inline-flex;align-items:center;gap:6px;cursor:pointer;-webkit-user-select:none;user-select:none;}
+.pv-toggle::before{content:'';position:absolute;left:0;right:0;top:50%;height:44px;transform:translateY(-50%);} /* 44-px-Touch-Ziel ohne sichtbare Änderung */
+.pv-lbl{font-size:11px;font-weight:800;letter-spacing:.2px;color:var(--text2);white-space:nowrap;}
+.pv-toggle.on .pv-lbl{color:var(--accent-l);}
+.pv-input{position:absolute;width:1px;height:1px;margin:0;opacity:0;pointer-events:none;}
+.pv-track{position:relative;flex:none;width:44px;height:26px;border-radius:13px;background:var(--border2);transition:background .2s;}
+.pv-track::after{content:'';position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:var(--knob);box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .2s,background .2s;}
+.pv-input:checked+.pv-track{background:var(--accent);}
+.pv-input:checked+.pv-track::after{transform:translateX(18px);background:var(--on-accent);}
+.pv-input:focus-visible+.pv-track{outline:2px solid var(--accent-l);outline-offset:2px;}
+.topbar.has-pv{gap:10px;}
+.topbar.has-pv .topbar-left{flex:1 1 auto;min-width:0;}
+.topbar.has-pv .topbar-right{flex:none;}
+.topbar.has-pv .topbar-title{white-space:nowrap;}
+.topbar.has-pv .topbar-sub{min-width:0;}
+.topbar.has-pv #sync-label{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+@media (max-width:374px){ /* kleine iPhones (320 pt): Pill nur als Schloss – der Text bleibt für Screenreader erhalten */
+  .topbar.has-pv .pm-pill{width:28px;padding:0;justify-content:center;}
+  .topbar.has-pv .pm-pill>span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;}
+}
+@media (prefers-reduced-motion:reduce){.pv-track,.pv-track::after{transition:none;}}
 </style>
 </head>
 <body>
@@ -595,6 +650,9 @@ input[type=checkbox],input[type=radio]{accent-color:var(--accent);}
   </div>
   <div class="topbar-right">
     <button type="button" class="pm-pill" id="pm-pill" style="display:none;" onclick="openPremiumSheet('header')"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span data-i18n="pmPill">Premium</span></button>
+    <!-- v1.1.24.12: temporärer Vorschau-Schalter Premium/Gratis (BETA_PLAN_TOGGLE). An = Premium, aus = Gratis.
+         Nur Ansicht, nur bei echtem Premium, nur auf dem Dashboard – sichtbar gemacht von renderPlanToggle(). -->
+    <label class="pv-toggle" id="pv-toggle" style="display:none;"><span class="pv-lbl" id="pv-lbl" aria-hidden="true">Premium</span><input type="checkbox" class="pv-input" id="pv-switch" role="switch" checked data-i18n-aria="pvAria" aria-label="Premium-Ansicht" onchange="setPlanView(this.checked)"><span class="pv-track" aria-hidden="true"></span></label>
     <div class="topbar-avatar" id="topbar-avatar" onclick="showTab('profile')">?</div>
   </div>
 </div>
@@ -780,7 +838,7 @@ input[type=checkbox],input[type=radio]{accent-color:var(--accent);}
       </div>
     </div>
     <button class="logout-btn" data-i18n="logout" onclick="handleLogout()">Abmelden</button>
-    <div id="app-version" style="text-align:center;font-size:11px;font-weight:600;color:var(--text3);margin-top:18px;">TipLog v1.1.24.10</div>
+    <div id="app-version" style="text-align:center;font-size:11px;font-weight:600;color:var(--text3);margin-top:18px;">TipLog v1.1.24.12</div>
     <div style="height:16px;"></div>
   </div>
 </div>
@@ -897,14 +955,67 @@ input[type=checkbox],input[type=radio]{accent-color:var(--accent);}
   <div style="height:16px;"></div>
 </div>
 
-<!-- PREMIUM SHEET (v1.1.24.7) – bewusst ohne Kauf-Button/Link -->
-<div class="bottom-sheet" id="sheet-premium">
-  <div class="sheet-handle"></div>
-  <div class="sheet-title" data-i18n="pmTitle">TipLog Premium</div>
-  <div class="pm-sub" id="pm-sub"></div>
-  <div class="pm-feats" id="pm-feats"></div>
-  <button type="button" class="pm-buy" id="pm-buy" disabled data-i18n="premiumSoon">Bald verfügbar</button>
-  <button class="pm-close" onclick="closeSheet()" data-i18n="pmClose">Schließen</button>
+<!-- PAYWALL SHEET (v1.1.24.11) – ersetzt das Premium-Sheet aus v1.1.24.7.
+     Aufbau: a) Outcome  b) Preise  c) Social Proof (per SHOW_SOCIAL_PROOF aus)  d) FAQ – nach a, b und d je ein CTA.
+     Alle CTAs rufen startPurchase(plan) auf (vorerst Stub). Kein Web-Kauf, kein externer Link.
+     .pw-buy = nur sichtbar, solange das Konto kein bezahltes Premium hat. -->
+<div class="bottom-sheet" id="sheet-premium" role="dialog" aria-modal="true" aria-labelledby="pw-title">
+  <div class="pw-head sheet-grab">
+    <div class="sheet-handle"></div>
+    <div class="pw-status" id="pw-status">TipLog Premium</div>
+    <button type="button" class="md-close hit" onclick="closeSheet()" data-i18n-aria="ariaCloseMd" aria-label="Schließen"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+
+  <!-- a) Outcome -->
+  <h2 class="pw-h" id="pw-title" data-i18n="pwHead">Wisse, was du wirklich verdienst.</h2>
+  <div class="pw-outs">
+    <div class="pw-out">
+      <div class="pw-out-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-2-1.5-2 1.5-2-1.5-2 1.5-2-1.5-2 1.5z"/><path d="M9 8h6M9 12h6"/></svg></div>
+      <div><div class="pw-out-t" data-i18n="pwO1t">Echte Zahlen statt Schätzung.</div><div class="pw-out-s" data-i18n="pwO1s">Jede Schicht, jedes Trinkgeld, schwarz auf weiß.</div></div>
+    </div>
+    <div class="pw-out">
+      <div class="pw-out-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></div>
+      <div><div class="pw-out-t" data-i18n="pwO2t">Sieh, was wirkt.</div><div class="pw-out-s" data-i18n="pwO2s">Welche Tage und Schichten dein Trinkgeld heben und welche nicht.</div></div>
+    </div>
+    <div class="pw-out">
+      <div class="pw-out-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></div>
+      <div><div class="pw-out-t" data-i18n="pwO3t">Dein Verlauf über Jahre.</div><div class="pw-out-s" data-i18n="pwO3s">Vergleiche Arbeitgeber, auch nach dem Jobwechsel.</div></div>
+    </div>
+  </div>
+  <button type="button" class="pw-cta pw-buy" data-i18n="pwCta" onclick="startPurchase(_pwPlan)">Premium holen</button>
+
+  <!-- b) Preise: Jahr vorausgewählt und hervorgehoben -->
+  <div class="pw-sec pw-buy" id="pw-plans-lbl" data-i18n="pwPlans">Tarife</div>
+  <div class="pw-plans pw-buy" role="radiogroup" aria-labelledby="pw-plans-lbl">
+    <button type="button" class="pw-plan on" role="radio" aria-checked="true" data-plan="year" onclick="selectPlan('year')">
+      <span class="pw-plan-name" data-i18n="pwYear">Jahr</span>
+      <span class="pw-plan-price"><span class="pw-plan-amt" data-i18n="pwYearAmt">42 €</span><span class="pw-plan-per" data-i18n="pwYearPer">/ Jahr</span></span>
+      <span class="pw-plan-sub" data-i18n="pwYearSub">entspricht 3,50 € / Monat</span>
+      <span class="pw-badge" data-i18n="pwSave">Spare 30 %</span>
+      <span class="pw-radio" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><path d="M6 12.5l4 4 8-9"/></svg></span>
+    </button>
+    <button type="button" class="pw-plan" role="radio" aria-checked="false" data-plan="month" onclick="selectPlan('month')">
+      <span class="pw-plan-name" data-i18n="pwMonth">Monat</span>
+      <span class="pw-plan-price"><span class="pw-plan-amt" data-i18n="pwMonthAmt">4,99 €</span><span class="pw-plan-per" data-i18n="pwMonthPer">/ Monat</span></span>
+      <span class="pw-radio" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><path d="M6 12.5l4 4 8-9"/></svg></span>
+    </button>
+  </div>
+  <p class="pw-note pw-buy" data-i18n="pwTrialNote">14 Tage Premium gratis ab Registrierung. Danach gratis weiter, nichts wird automatisch abgebucht.</p>
+  <button type="button" class="pw-cta pw-buy" data-i18n="pwCta" onclick="startPurchase(_pwPlan)">Premium holen</button>
+
+  <!-- c) Social Proof: bewusst leer und über SHOW_SOCIAL_PROOF (JS) komplett ausgeblendet. Keine Platzhalter. -->
+  <div class="pw-social" id="pw-social" style="display:none;"></div>
+
+  <!-- d) FAQ (Akkordeon) -->
+  <div class="pw-sec" data-i18n="pwFaq">Häufige Fragen</div>
+  <div class="pw-faq" id="pw-faq">
+    <div class="pw-q"><button type="button" class="pw-q-btn" id="pw-q1" aria-expanded="false" aria-controls="pw-a1" onclick="toggleFaq(this)"><span data-i18n="pwQ1">Was passiert nach den 14 Tagen?</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="pw-a" id="pw-a1" role="region" aria-labelledby="pw-q1"><div class="pw-a-in"><p data-i18n="pwA1">Nichts wird abgebucht. Du landest im Gratis-Tarif und deine Einträge bleiben erhalten.</p></div></div></div>
+    <div class="pw-q"><button type="button" class="pw-q-btn" id="pw-q2" aria-expanded="false" aria-controls="pw-a2" onclick="toggleFaq(this)"><span data-i18n="pwQ2">Werde ich vor dem Ende erinnert?</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="pw-a" id="pw-a2" role="region" aria-labelledby="pw-q2"><div class="pw-a-in"><p data-i18n="pwA2">Ja, zweimal: 3 Tage und 1 Tag vorher.</p></div></div></div>
+    <div class="pw-q"><button type="button" class="pw-q-btn" id="pw-q3" aria-expanded="false" aria-controls="pw-a3" onclick="toggleFaq(this)"><span data-i18n="pwQ3">Kann ich jederzeit kündigen?</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="pw-a" id="pw-a3" role="region" aria-labelledby="pw-q3"><div class="pw-a-in"><p data-i18n="pwA3">Ja, in den iPhone-Einstellungen unter Abos. Premium läuft dann bis zum Ende des bezahlten Zeitraums.</p></div></div></div>
+    <div class="pw-q"><button type="button" class="pw-q-btn" id="pw-q4" aria-expanded="false" aria-controls="pw-a4" onclick="toggleFaq(this)"><span data-i18n="pwQ4">Bekomme ich mein Geld zurück?</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="pw-a" id="pw-a4" role="region" aria-labelledby="pw-q4"><div class="pw-a-in"><p data-i18n="pwA4">Erstattungen laufen über Apple, den Antrag stellst du direkt dort.</p></div></div></div>
+    <div class="pw-q"><button type="button" class="pw-q-btn" id="pw-q5" aria-expanded="false" aria-controls="pw-a5" onclick="toggleFaq(this)"><span data-i18n="pwQ5">Für wen lohnt sich Premium?</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="pw-a" id="pw-a5" role="region" aria-labelledby="pw-q5"><div class="pw-a-in"><p data-i18n="pwA5">Für alle, die regelmäßig im Service arbeiten und ihr Trinkgeld über Monate und Arbeitgeber hinweg vergleichen wollen.</p></div></div></div>
+  </div>
+  <button type="button" class="pw-cta pw-buy" data-i18n="pwCta" onclick="startPurchase(_pwPlan)">Premium holen</button>
   <div style="height:16px;"></div>
 </div>
 
@@ -946,8 +1057,9 @@ input[type=checkbox],input[type=radio]{accent-color:var(--accent);}
 if(self!==top){try{top.location=self.location.href;}catch(e){document.documentElement.style.display='none';}}
 const SUPABASE_URL = 'https://qqninfkcgtbxbvjanage.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_cZ8QsDMvRW4sFCUCWVOUvA_EbPvr4qC';
-const APP_VERSION = '1.1.24.10';
+const APP_VERSION = '1.1.24.12';
 const APP_STORE_URL = ''; // v1.1.24.9: nach dem Launch eintragen (z. B. https://apps.apple.com/app/id…?action=write-review); leer = kein Link
+const BETA_PLAN_TOGGLE = true; // v1.1.24.12: temporärer Vorschau-Schalter Premium/Gratis im Start-Header. false = Schalter komplett weg, die App verhält sich wie vorher
 
 let currentSession = JSON.parse(localStorage.getItem('st_session')||'null');
 let currentUser    = JSON.parse(localStorage.getItem('st_user')||'null');
@@ -1057,16 +1169,27 @@ fbTitle:'Feedback senden',fbLblCat:'Kategorie',fbCatIdea:'Idee',fbCatBug:'Fehler
 fbLblMsg:'Nachricht',fbPh:'Was können wir besser machen?',fbHintPre:'Wir antworten per E-Mail an ',fbSend:'Senden ✓',fbSending:'Wird gesendet…',
 fbTooShort:'Bitte mindestens 5 Zeichen schreiben.',fbThanks:'Danke! Dein Feedback ist angekommen.',fbErrPre:'Senden fehlgeschlagen: ',
 fbRate:'Maximal 5 Nachrichten pro Tag – bitte morgen wieder.',fbGuest:'Feedback ist nur mit einem Konto möglich.',
-secPlan:'Tarif',rowPlan:'Tarif',pmTitle:'TipLog Premium',pmPill:'Premium',upgrade:'Upgrade',premiumSoon:'Bald verfügbar',pmClose:'Schließen',
-pmSubFree:'Diese Funktionen gehören zu Premium:',pmSubOn:'In deinem Tarif enthalten:',
-pmF1t:'Monate-Tab',pmF1s:'Monatsvergleich und Details zu jedem Monat',
-pmF2t:'Unbegrenzter Verlauf & Chart',pmF2s:'Alle Einträge, auch älter als 30 Tage – und jeder Monat im Chart',
-pmF3t:'Mehrere Arbeitgeber',pmF3s:'Jobs getrennt erfassen, filtern und auswerten',
-pmF4t:'Erinnerungen',pmF4s:'Abends ans Eintragen erinnert werden',
-pmF5t:'Export',pmF5s:'Deine Schichten als Datei sichern',
+secPlan:'Tarif',rowPlan:'Tarif',pmTitle:'TipLog Premium',pmPill:'Premium',upgrade:'Upgrade',
+pwHead:'Wisse, was du wirklich verdienst.',
+pwO1t:'Echte Zahlen statt Schätzung.',pwO1s:'Jede Schicht, jedes Trinkgeld, schwarz auf weiß.',
+pwO2t:'Sieh, was wirkt.',pwO2s:'Welche Tage und Schichten dein Trinkgeld heben und welche nicht.',
+pwO3t:'Dein Verlauf über Jahre.',pwO3s:'Vergleiche Arbeitgeber, auch nach dem Jobwechsel.',
+pwCta:'Premium holen',pwPlans:'Tarife',pwFaq:'Häufige Fragen',
+pwYear:'Jahr',pwYearAmt:'42 €',pwYearPer:'/ Jahr',pwSave:'Spare 30 %',pwYearSub:'entspricht 3,50 € / Monat',
+pwMonth:'Monat',pwMonthAmt:'4,99 €',pwMonthPer:'/ Monat',
+pwTrialNote:'14 Tage Premium gratis ab Registrierung. Danach gratis weiter, nichts wird automatisch abgebucht.',
+pwQ1:'Was passiert nach den 14 Tagen?',pwA1:'Nichts wird abgebucht. Du landest im Gratis-Tarif und deine Einträge bleiben erhalten.',
+pwQ2:'Werde ich vor dem Ende erinnert?',pwA2:'Ja, zweimal: 3 Tage und 1 Tag vorher.',
+pwQ3:'Kann ich jederzeit kündigen?',pwA3:'Ja, in den iPhone-Einstellungen unter Abos. Premium läuft dann bis zum Ende des bezahlten Zeitraums.',
+pwQ4:'Bekomme ich mein Geld zurück?',pwA4:'Erstattungen laufen über Apple, den Antrag stellst du direkt dort.',
+pwQ5:'Für wen lohnt sich Premium?',pwA5:'Für alle, die regelmäßig im Service arbeiten und ihr Trinkgeld über Monate und Arbeitgeber hinweg vergleichen wollen.',
+pwStubToast:'Kauf kommt mit dem App-Store-Start',
+trN3:'Noch 3 Tage Premium. Danach geht\'s gratis weiter, Monate-Tab und Verlauf sind dann gesperrt.',
+trN1:'Morgen endet dein Premium. Behalte deinen vollen Verlauf, tippe hier für die Tarife.',
 planFree:'Free',planTrial1:'Premium · Testphase, noch 1 Tag',planTrialN:'Premium · Testphase, noch {n} Tage',planUntil:'Premium · bis {d}',planLifetime:'Premium · lebenslang',
 pmLockedMonthsT:'Monatsvergleich',pmLockedMonthsX:'Monatsvergleich und Monats-Details sind Teil von Premium.',
-logOlder:'Ältere Einträge mit Premium',jobMorePremium:'Weiterer Arbeitgeber mit Premium',remPremium:'Premium',chartLocked:'Weitere Monate mit Premium'
+logOlder:'Ältere Einträge mit Premium',jobMorePremium:'Weiterer Arbeitgeber mit Premium',remPremium:'Premium',chartLocked:'Weitere Monate mit Premium',
+pvPremium:'Premium',pvFree:'Gratis',pvAria:'Premium-Ansicht'
 },
 en:{
 loading:'Loading TipLog…',authSub:'Your shift & tip tracker',tabLogin:'Sign in',tabRegister:'Sign up',
@@ -1166,16 +1289,27 @@ fbTitle:'Send feedback',fbLblCat:'Category',fbCatIdea:'Idea',fbCatBug:'Bug',fbCa
 fbLblMsg:'Message',fbPh:'What could we do better?',fbHintPre:'We reply by email to ',fbSend:'Send ✓',fbSending:'Sending…',
 fbTooShort:'Please write at least 5 characters.',fbThanks:'Thanks! Your feedback has arrived.',fbErrPre:'Sending failed: ',
 fbRate:'Maximum 5 messages per day – please try again tomorrow.',fbGuest:'Feedback requires an account.',
-secPlan:'Plan',rowPlan:'Plan',pmTitle:'TipLog Premium',pmPill:'Premium',upgrade:'Upgrade',premiumSoon:'Coming soon',pmClose:'Close',
-pmSubFree:'These features are part of Premium:',pmSubOn:'Included in your plan:',
-pmF1t:'Months tab',pmF1s:'Month comparison and details for every month',
-pmF2t:'Unlimited history & chart',pmF2s:'All entries, including those older than 30 days – and every month in the chart',
-pmF3t:'Multiple employers',pmF3s:'Track, filter and analyse jobs separately',
-pmF4t:'Reminders',pmF4s:'Get reminded to log your shift in the evening',
-pmF5t:'Export',pmF5s:'Save your shifts as a file',
+secPlan:'Plan',rowPlan:'Plan',pmTitle:'TipLog Premium',pmPill:'Premium',upgrade:'Upgrade',
+pwHead:'Know what you really earn.',
+pwO1t:'Real numbers, not guesses.',pwO1s:'Every shift, every tip, in black and white.',
+pwO2t:'See what works.',pwO2s:'Which days and shifts lift your tips, and which don\'t.',
+pwO3t:'Your history over years.',pwO3s:'Compare employers, even after you switch jobs.',
+pwCta:'Get Premium',pwPlans:'Plans',pwFaq:'Common questions',
+pwYear:'Year',pwYearAmt:'€42',pwYearPer:'/ year',pwSave:'Save 30%',pwYearSub:'equals €3.50 / month',
+pwMonth:'Month',pwMonthAmt:'€4.99',pwMonthPer:'/ month',
+pwTrialNote:'14 days of Premium free from sign-up. After that you continue for free, nothing is charged automatically.',
+pwQ1:'What happens after the 14 days?',pwA1:'Nothing is charged. You move to the free plan and your entries are kept.',
+pwQ2:'Will I be reminded before it ends?',pwA2:'Yes, twice: 3 days and 1 day before.',
+pwQ3:'Can I cancel anytime?',pwA3:'Yes, in iPhone Settings under Subscriptions. Premium then runs until the end of the paid period.',
+pwQ4:'Can I get my money back?',pwA4:'Refunds are handled by Apple, you submit the request directly there.',
+pwQ5:'Who is Premium worth it for?',pwA5:'For everyone who works in service regularly and wants to compare their tips across months and employers.',
+pwStubToast:'Purchases arrive with the App Store launch',
+trN3:'3 days of Premium left. After that you continue for free, the Months tab and history will then be locked.',
+trN1:'Your Premium ends tomorrow. Keep your full history, tap here for the plans.',
 planFree:'Free',planTrial1:'Premium · trial, 1 day left',planTrialN:'Premium · trial, {n} days left',planUntil:'Premium · until {d}',planLifetime:'Premium · lifetime',
 pmLockedMonthsT:'Month comparison',pmLockedMonthsX:'Month comparison and month details are part of Premium.',
-logOlder:'Older entries with Premium',jobMorePremium:'Another employer with Premium',remPremium:'Premium',chartLocked:'More months with Premium'
+logOlder:'Older entries with Premium',jobMorePremium:'Another employer with Premium',remPremium:'Premium',chartLocked:'More months with Premium',
+pvPremium:'Premium',pvFree:'Free',pvAria:'Premium view'
 }};
 function t(k){const d=I18N[LANG]||I18N.de;return d[k]!==undefined?d[k]:(I18N.de[k]!==undefined?I18N.de[k]:k);}
 function DLOC(){return LANG==='de'?'de-AT':'en-GB';}
@@ -1191,6 +1325,7 @@ function applyLang(){
 function setLang(l){
   localStorage.setItem('st_lang',l);LANG=l;applyLang();
   if(currentUser){updateSyncUI();renderHome();renderLog();updateProfileUI();if(activeTab==='months')renderMonths();planRemindersSoon();if(emailRem&&emailRem.enabled)_erSave();}
+  if(document.getElementById('sheet-premium').classList.contains('show'))_renderPremiumSheet();
 }
 applyLang();
 document.getElementById('app-version').textContent='TipLog v'+APP_VERSION;
@@ -1465,6 +1600,7 @@ async function confirmDeleteAccount(){
   try{
     await sbFetch('/rest/v1/rpc/delete_account',{method:'POST',body:'{}'});
     clearSession();shifts=[];
+    cancelTrialNotifications(); // v1.1.24.11: gelöschtes Konto bekommt keine Trial-Mitteilung mehr
     closeSheet();
     showAuthScreen();
     showToast(t('toastAccountDeleted'));
@@ -1597,7 +1733,8 @@ async function handleLogout(){
   if(n&&!confirm(n+(n===1?t('lg1'):t('lgN'))+t('lgTail')))return;
   try{await sbFetch('/auth/v1/logout',{method:'POST'});}catch{}
   clearSession();shifts=[];
-  localStorage.removeItem('st_queue');localStorage.removeItem('st_shifts_cache');localStorage.removeItem(PREMIUM_KEY);_setPremiumState(null);document.getElementById('pm-pill').style.display='none';
+  localStorage.removeItem('st_queue');localStorage.removeItem('st_shifts_cache');localStorage.removeItem(PREMIUM_KEY);_setPremiumState(null);document.getElementById('pm-pill').style.display='none';renderPlanToggle();
+  cancelTrialNotifications(); // v1.1.24.11: Trial-Mitteilungen gehören zum Konto – nach dem Abmelden nicht mehr zustellen
   showAuthScreen();
 }
 
@@ -1621,7 +1758,7 @@ function isGuest(){return currentUser?.isGuest===true;}
 
 /* ---- v1.1.24.7: Free/Premium. Quelle der Wahrheit ist public.profiles (nur lesbar, Schreiben nur serverseitig).
    Stale-while-revalidate: Cache in st_premium (pro User), Server lädt parallel zu den Schichten nach.
-   Kein Kauf-Button, kein Kauf-Link (Apple-Regeln). ---- */
+   Kauf nur über startPurchase() im Paywall-Sheet (v1.1.24.11, vorerst Stub); kein Kauf-Link nach außen (Apple-Regeln). ---- */
 const PREMIUM_KEY='st_premium',PREMIUM_REFRESH_MS=15*60*1000;
 const app={premium:false,plan:'free',source:null,trialEndsAt:null,premiumUntil:null,_loadedAt:0};
 const LOCK_SVG='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
@@ -1638,6 +1775,39 @@ function _setPremiumState(p){
   return was!==app.premium;
 }
 function _premiumRow(){return{plan:app.plan,source:app.source,trial_ends_at:app.trialEndsAt,premium_until:app.premiumUntil,created_at:app.createdAt};}
+/* ---- v1.1.24.12: temporärer Vorschau-Schalter Premium/Gratis (BETA_PLAN_TOGGLE, nur bis zum Launch) ----
+   Der Schalter im Start-Header ändert ausschließlich die Ansicht auf diesem Gerät: kein Aufruf an Supabase, es wird nichts
+   gelöscht oder verändert, und app.premium (echter Status aus profiles) bleibt unberührt.
+   Er kann nur herunterstufen – sichtbar und wirksam ist er nur bei echtem Premium.
+   Alle UI-Sperren fragen effectivePremium() ab. app.premium direkt lesen nur noch die Stellen, die den echten Status
+   brauchen: _setPremiumState/checkPremiumExpiry, die Planung lokaler Mitteilungen und die Trial-Mitteilungen. */
+const PLAN_VIEW_KEY='st_plan_view';
+let _planViewFree=false; // true = Gratis-Ansicht gewählt. Standard: Premium
+try{_planViewFree=localStorage.getItem(PLAN_VIEW_KEY)==='free';}catch(e){}
+function effectivePremium(){
+  if(!app.premium)return false; // echtes Gratis-Konto bleibt gesperrt – egal, was der Schalter oder der Speicher sagt
+  return !(BETA_PLAN_TOGGLE&&_planViewFree);
+}
+function setPlanView(premiumOn){
+  if(BETA_PLAN_TOGGLE&&app.premium){
+    _planViewFree=!premiumOn;
+    try{localStorage.setItem(PLAN_VIEW_KEY,_planViewFree?'free':'premium');}catch(e){}
+  }
+  applyPremium(); // alle Gates sofort neu anwenden, ohne Reload; andere Tabs rendern beim Öffnen mit dem neuen Stand
+}
+/* Schalter + Label im Header: nur auf dem Dashboard und nur bei echtem Premium */
+function renderPlanToggle(){
+  const box=document.getElementById('pv-toggle'),bar=document.getElementById('main-topbar');
+  if(!box||!bar)return;
+  const show=BETA_PLAN_TOGGLE&&!!currentUser&&app.premium&&activeTab==='home';
+  box.style.display=show?'':'none';
+  bar.classList.toggle('has-pv',show);
+  if(!show)return;
+  const on=!_planViewFree;
+  box.classList.toggle('on',on);
+  document.getElementById('pv-switch').checked=on;
+  document.getElementById('pv-lbl').textContent=t(on?'pvPremium':'pvFree');
+}
 function loadCachedPremium(){
   let p=null;
   try{const c=JSON.parse(localStorage.getItem(PREMIUM_KEY)||'null');if(c&&currentUser&&c.uid===currentUser.id)p=c.row;}catch{}
@@ -1665,14 +1835,14 @@ function checkPremiumExpiry(){
 }
 /* Alle Gates neu anwenden – ohne Reload */
 function applyPremium(){
-  if(!app.premium){
+  if(!effectivePremium()){
     _chartMonthOffset=0;_cmpJob='all';_cmpSel=[];
     const ms=document.getElementById('sheet-month');
     if(ms&&ms.classList.contains('show'))closeSheet();
     const rs=document.getElementById('sheet-remind');
     if(rs&&rs.classList.contains('show'))closeSheet();
-    cancelAllLocalNotifications();
   }
+  if(!app.premium)cancelAllLocalNotifications(); // echter Status: die Gratis-Ansicht (Vorschau-Schalter) storniert keine geplanten Mitteilungen
   if(!currentUser)return;
   renderHome();renderLog();
   if(activeTab==='months')renderMonths();
@@ -1688,20 +1858,20 @@ async function cancelAllLocalNotifications(){
     const ids=((p&&p.notifications)||[]).map(n=>({id:n.id}));
     if(ids.length)await LN.cancel({notifications:ids});
   }catch(e){
-    try{const ids=[];for(let d=0;d<REMIND_AHEAD;d++)ids.push({id:REMIND_ID0+d});await LN.cancel({notifications:ids});}catch(e2){}
+    try{const ids=TRIAL_NOTIF.map(n=>({id:n.id}));for(let d=0;d<REMIND_AHEAD;d++)ids.push({id:REMIND_ID0+d});await LN.cancel({notifications:ids});}catch(e2){}
   }
 }
 function requirePremium(featureKey){
-  if(app.premium)return true;
+  if(effectivePremium())return true;
   openPremiumSheet(featureKey);
   return false;
 }
 /* v1.1.24.8: gemeinsamer Upgrade-Button – öffnet nur das Sheet, from = Herkunft (Highlight, später Analytics) */
 function upgradeBtn(from){return '<button type="button" class="pm-upg" onclick="event.stopPropagation();openPremiumSheet(\''+from+'\')">'+LOCK_SVG+'<span>'+esc(t('upgrade'))+'</span></button>';}
-const PM_FROM_FEAT={months:'months',details:'months',chart:'history',history:'history',reminders:'reminders',jobs:'jobs'};
 function renderUpgradeUI(){
-  const free=!app.premium&&!!currentUser;
-  const pill=document.getElementById('pm-pill');if(pill)pill.style.display=free?'inline-flex':'none';
+  const free=!effectivePremium()&&!!currentUser;
+  const pill=document.getElementById('pm-pill');if(pill)pill.style.display=free?'inline-flex':'none'; // Premium-Button im Header: nur in der Gratis-Ansicht
+  renderPlanToggle();
   // v1.1.24.8: Chart- und Details-Card bei Free mit echten Daten rendern, aber verschwommen + Overlay
   [['.chart-card','chart'],['.details-card','details']].forEach(([sel,from])=>{
     const card=document.querySelector('#screen-home '+sel);if(!card)return;
@@ -1718,30 +1888,56 @@ function renderUpgradeUI(){
   const pc=document.getElementById('plan-chev'),pu=document.getElementById('plan-upg');
   if(pc&&pu){pc.style.display=free?'none':'';pu.style.display=free?'':'none';pu.innerHTML=free?upgradeBtn('plan'):'';}
 }
-const PM_FEATS=[
-  {k:'months',t:'pmF1t',s:'pmF1s',i:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>'},
-  {k:'history',t:'pmF2t',s:'pmF2s',i:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'},
-  {k:'jobs',t:'pmF3t',s:'pmF3s',i:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/>'},
-  {k:'reminders',t:'pmF4t',s:'pmF4s',i:'<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.9 1.9 0 0 0 3.4 0"/>'},
-  {k:'export',t:'pmF5t',s:'pmF5s',i:'<path d="M12 3v12M7 10l5 5 5-5M4 21h16"/>'}
-];
-let _pmFrom=null;
+/* ---- v1.1.24.11: Paywall-Sheet (#sheet-premium). Einstieg bleibt openPremiumSheet(from) – Header-Pill,
+   Tarif-Zeile, alle gesperrten Stellen und der Tap auf eine Trial-Mitteilung landen hier.
+   Texte stehen als data-i18n im HTML; hier nur Zustand: gewählter Tarif, FAQ, Status-Zeile. ---- */
+const SHOW_SOCIAL_PROOF=false; // Block c) im Sheet: bleibt leer und unsichtbar, bis es echte Stimmen gibt
+let _pmFrom=null,_pwPlan='year'; // _pwPlan: 'year' | 'month' – Jahr ist vorausgewählt
+function _isPaidPremium(){return effectivePremium()&&app.source!=='trial';} // gekauft / lebenslang / manuell – alles außer Testphase (Gratis-Ansicht: zeigt das Sheet wie bei einem Gratis-Konto)
+function selectPlan(p){
+  _pwPlan=p==='month'?'month':'year';
+  document.querySelectorAll('#sheet-premium .pw-plan').forEach(b=>{
+    const on=b.getAttribute('data-plan')===_pwPlan;
+    b.classList.toggle('on',on);b.setAttribute('aria-checked',on?'true':'false');
+  });
+}
+function toggleFaq(btn){ // Akkordeon: immer nur eine Antwort offen
+  const item=btn.closest('.pw-q'),open=!item.classList.contains('open');
+  _closeFaq();
+  if(open){item.classList.add('open');btn.setAttribute('aria-expanded','true');}
+}
+function _closeFaq(){
+  document.querySelectorAll('#pw-faq .pw-q.open').forEach(q=>{q.classList.remove('open');q.querySelector('.pw-q-btn').setAttribute('aria-expanded','false');});
+}
 function _renderPremiumSheet(){
-  const hl=app.premium?null:PM_FROM_FEAT[_pmFrom];
-  document.getElementById('pm-sub').textContent=app.premium?planLabel():t('pmSubFree');
-  document.getElementById('pm-feats').innerHTML=PM_FEATS.map(f=>'<div class="pm-feat'+(f.k===hl?' hl':'')+'"><div class="pm-feat-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true">'+f.i+'</svg></div><div><div class="pm-feat-t">'+esc(t(f.t))+'</div><div class="pm-feat-s">'+esc(t(f.s))+'</div></div></div>').join('');
-  document.getElementById('pm-buy').style.display=app.premium?'none':'block'; // Platzhalter für den späteren Kauf-Button
+  const paid=_isPaidPremium();
+  document.getElementById('pw-status').textContent=effectivePremium()?planLabel():t('pmTitle');
+  document.querySelectorAll('#sheet-premium .pw-buy').forEach(el=>{el.style.display=paid?'none':'';}); // bezahltes Premium: keine Preise, kein CTA
+  document.getElementById('pw-social').style.display=SHOW_SOCIAL_PROOF?'':'none';
+  selectPlan(_pwPlan);
 }
 function openPremiumSheet(from){
   _pmFrom=from||null;app.lastPremiumFrom=_pmFrom; // später für Analytics
   document.querySelectorAll('.bottom-sheet.show').forEach(s=>s.classList.remove('show'));
   document.getElementById('entry-menu-overlay')?.remove();
+  _pwPlan='year';_closeFaq();
   _renderPremiumSheet();
   document.getElementById('sheet-overlay').classList.add('show');
-  const sh=document.getElementById('sheet-premium');sh.scrollTop=0;sh.classList.add('show');
+  const sh=document.getElementById('sheet-premium');sh.scrollTop=0;sh.querySelector('.pw-head').classList.remove('stuck');sh.classList.add('show');
 }
+/* Einziger Kauf-Einstieg: jeder „Premium holen“-Button ruft startPurchase(plan) mit plan = 'year' | 'month'.
+   Vorerst nur ein Stub – StoreKit (Kauf und Wiederherstellen) folgt separat. Kein Web-Kauf, kein externer Link. */
+function startPurchase(plan){
+  plan=plan==='month'?'month':'year';
+  app.lastPurchasePlan=plan; // später für StoreKit / Analytics
+  showToast(t('pwStubToast'),2600);
+}
+(function(){ // Trennlinie unter dem Sheet-Kopf, sobald Inhalt darunter durchscrollt
+  const sh=document.getElementById('sheet-premium'),hd=sh&&sh.querySelector('.pw-head');
+  if(hd)sh.addEventListener('scroll',()=>{hd.classList.toggle('stuck',sh.scrollTop>2);},{passive:true});
+})();
 function planLabel(){
-  if(!app.premium)return t('planFree');
+  if(!effectivePremium())return t('planFree');
   if(!app.premiumUntil||app.source==='lifetime')return t('planLifetime');
   if(app.source==='trial'){
     const n=Math.max(1,Math.ceil((new Date(app.trialEndsAt||app.premiumUntil).getTime()-Date.now())/86400000));
@@ -1763,7 +1959,7 @@ async function loadJobs(){
 function _fillJobSelect(val){
   const wrap=document.getElementById('form-job-wrap'),sel=document.getElementById('form-job');
   if(!wrap||!sel)return;
-  if(!_jobsReady||!jobs.length||!app.premium){wrap.style.display='none';return;}
+  if(!_jobsReady||!jobs.length||!effectivePremium()){wrap.style.display='none';return;}
   const sorted=[...jobs].sort((a,b)=>((a.end_date?1:0)-(b.end_date?1:0))||(b.created_at||'').localeCompare(a.created_at||''));
   sel.innerHTML=sorted.map(j=>'<option value="'+j.id+'">'+esc(j.name)+(j.end_date?t('jobEnded'):'')+'</option>').join('')+'<option value="">'+t('jobNone')+'</option>';
   sel.value=val||'';
@@ -1815,7 +2011,7 @@ function renderJobsUI(){
     if(_jobEndMode){
       html+='<div class="job-form"><div style="font-size:11px;color:var(--text3);font-weight:700;">'+t('lblLastDay')+'</div><input type="date" class="form-input" id="job-end-date" value="'+todayStr()+'"><div style="display:flex;gap:8px;"><button class="job-btn primary" onclick="endJob(\''+act.id+'\')">'+t('btnEndConfirm')+'</button><button class="job-btn" onclick="_jobEndMode=false;renderJobsUI()">'+t('btnCancel')+'</button></div></div>';
     }
-  }else if(jobs.length&&!app.premium){ // v1.1.24.7: Free hat schon einen (beendeten) Job → weiterer nur mit Premium
+  }else if(jobs.length&&!effectivePremium()){ // v1.1.24.7: Free hat schon einen (beendeten) Job → weiterer nur mit Premium
     html+='<div class="settings-row tarif-row" onclick="openPremiumSheet(\'jobs\')"><div class="settings-row-left"><div class="settings-row-title">'+esc(t('btnCreateJob'))+'</div><div class="settings-row-sub">'+esc(t('jobMorePremium'))+'</div></div>'+upgradeBtn('jobs')+'</div>';
   }else{
     const showBackfill=jobs.length===0&&shifts.some(s=>!s.job_id);
@@ -1833,7 +2029,7 @@ function renderJobsUI(){
 function _renderJobChips(){
   const el=document.getElementById('cm-jobchips');
   if(!el)return;
-  if(!_jobsReady||!jobs.length||!app.premium){el.innerHTML='';_cmpJob='all';return;}
+  if(!_jobsReady||!jobs.length||!effectivePremium()){el.innerHTML='';_cmpJob='all';return;}
   if(_cmpJob!=='all'&&_cmpJob!=='none'&&!jobs.find(j=>j.id===_cmpJob))_cmpJob='all';
   const hasNone=shifts.some(s=>!s.job_id);
   if(_cmpJob==='none'&&!hasNone)_cmpJob='all';
@@ -1869,7 +2065,7 @@ function renderMonths(){
   const list=document.getElementById('cm-list'),panel=document.getElementById('cm-panel');
   if(!list)return;
   const hint=document.querySelector('#screen-months .cm-hint');
-  const locked=!app.premium; // v1.1.24.8: Free sieht echte Monatskarten, aber verschwommen + Overlay (wie Dashboard)
+  const locked=!effectivePremium(); // v1.1.24.8: Free sieht echte Monatskarten, aber verschwommen + Overlay (wie Dashboard)
   if(locked){_cmpSel=[];_cmOpen=null;_cmpJob='all';}
   if(hint)hint.style.display=locked?'none':'';
   _renderJobChips();
@@ -2041,7 +2237,7 @@ function renderRemindUI(){
   }
   sec.style.display='block';
   const rc=document.getElementById('remind-chev'),ru=document.getElementById('remind-upg');
-  if(!app.premium){sub.textContent=t('remSub');rc.style.display='none';ru.style.display='';ru.innerHTML=upgradeBtn('reminders');return;}
+  if(!effectivePremium()){sub.textContent=t('remSub');rc.style.display='none';ru.style.display='';ru.innerHTML=upgradeBtn('reminders');return;}
   rc.style.display='';ru.style.display='none';ru.innerHTML='';
   sub.textContent=_remStatus(on,dd);
   mst.checked=on;
@@ -2081,7 +2277,7 @@ async function toggleRemind(){
 }
 async function planReminders(){
   const LN=_LN();if(!LN)return;
-  if(!app.premium){await cancelAllLocalNotifications();return;} // v1.1.24.7: Free – nichts planen, Einstellungen bleiben
+  if(!app.premium){await cancelAllLocalNotifications();return;} // v1.1.24.7: Free – nichts planen, Einstellungen bleiben (bewusst der echte Status, nicht effectivePremium(): der Vorschau-Schalter ändert nur die Ansicht)
   const cfg=_remLoad();
   const ids=[];for(let d=0;d<REMIND_AHEAD;d++)ids.push({id:REMIND_ID0+d});
   try{await LN.cancel({notifications:ids});}catch(e){}
@@ -2101,12 +2297,54 @@ async function planReminders(){
   }
   if(toAdd.length){try{await LN.schedule({notifications:toAdd});}catch(e){}}
 }
-let _remTimer=null,_remListener=false;
-function planRemindersSoon(){if(!_LN())return;clearTimeout(_remTimer);_remTimer=setTimeout(()=>{planReminders().catch(()=>{});},800);}
+/* ---- v1.1.24.11: Trial-Mitteilungen (nur nativ, lokal – dasselbe Plugin wie die Schicht-Erinnerungen) ----
+   Zwei Mitteilungen relativ zum Trial-Ende aus profiles (trial_ends_at): 3 Tage und 1 Tag vorher, je 18:00 Ortszeit.
+   Feste IDs: jeder Lauf storniert zuerst beide und plant nur neu, was noch gilt → beliebig oft wiederholbar.
+   Geplant wird nur, wenn das Konto in der Testphase ist (source 'trial'), der Zeitpunkt in der Zukunft liegt und
+   Mitteilungen bereits erlaubt sind. Es wird hier nie nach der Berechtigung gefragt. Im Web passiert nichts. */
+const TRIAL_NOTIF=[{id:920003,days:3,key:'trN3'},{id:920001,days:1,key:'trN1'}],TRIAL_NOTIF_HOUR=18;
+function _trialEndMs(){
+  if(!currentUser||isGuest()||!app.premium||app.source!=='trial')return null; // Free oder bezahltes Premium: keine Trial-Mitteilung
+  const ms=Date.parse(app.trialEndsAt||app.premiumUntil||'');
+  return isNaN(ms)?null:ms;
+}
+function _trialFireAt(endMs,daysBefore){const e=new Date(endMs);return new Date(e.getFullYear(),e.getMonth(),e.getDate()-daysBefore,TRIAL_NOTIF_HOUR,0,0,0);}
+async function cancelTrialNotifications(){
+  const LN=_LN();if(!LN)return;
+  try{await LN.cancel({notifications:TRIAL_NOTIF.map(n=>({id:n.id}))});}catch(e){}
+}
+async function planTrialNotifications(){
+  const LN=_LN();if(!LN)return;
+  await cancelTrialNotifications();
+  const end=_trialEndMs();if(end===null)return;
+  try{const p=await LN.checkPermissions();if(p.display!=='granted')return;}catch(e){return;}
+  for(const n of TRIAL_NOTIF){
+    const at=_trialFireAt(end,n.days);
+    if(at.getTime()<=Date.now())continue; // Zeitpunkt vorbei: bleibt storniert
+    // einzeln planen: lehnt iOS eine Mitteilung ab, bricht das Plugin den ganzen Aufruf ab – die andere soll trotzdem stehen
+    try{await LN.schedule({notifications:[{id:n.id,title:'TipLog',body:t(n.key),schedule:{at:at},extra:{kind:'trial',days:n.days}}]});}catch(e){}
+  }
+}
+function _isTrialNotif(n){return !!n&&(TRIAL_NOTIF.some(x=>x.id===n.id)||!!(n.extra&&n.extra.kind==='trial'));}
+/* Tap auf eine Mitteilung: Trial-Mitteilung → Paywall-Sheet, alles andere (Schicht-Erinnerung) → Eintrag anlegen wie bisher */
+function _onNotifAction(ev){
+  try{
+    if(_isTrialNotif(ev&&ev.notification)){if(currentUser)openPremiumSheet('trial_notif');return;}
+    showTab('home');openSheet('add');
+  }catch(e){}
+}
+let _remTimer=null,_remListener=false,_remChain=Promise.resolve();
+/* Alle lokalen Mitteilungen in einem Zug planen – nacheinander und nie überlappend: erst die Schicht-Erinnerungen
+   (die bei Free alles Geplante stornieren), danach die Trial-Mitteilungen. */
+function _planAllNotifications(){
+  _remChain=_remChain.then(()=>planReminders()).catch(()=>{}).then(()=>planTrialNotifications()).catch(()=>{});
+  return _remChain;
+}
+function planRemindersSoon(){if(!_LN())return;clearTimeout(_remTimer);_remTimer=setTimeout(_planAllNotifications,800);}
 function initRemind(){
   renderRemindUI();
   const LN=_LN();
-  if(LN&&!_remListener){_remListener=true;try{LN.addListener('localNotificationActionPerformed',()=>{try{showTab('home');openSheet('add');}catch(e){}});}catch(e){}}
+  if(LN&&!_remListener){_remListener=true;try{LN.addListener('localNotificationActionPerformed',_onNotifAction);}catch(e){}}
   planRemindersSoon();
 }
 
@@ -2210,6 +2448,7 @@ function showTab(name){
     const t=document.getElementById('tab-'+s);if(t)t.classList.toggle('active',s===name);
   });
   document.getElementById('main-fab').style.display=name==='profile'?'none':'flex';
+  renderPlanToggle(); // v1.1.24.12: Vorschau-Schalter nur im Header des Dashboards
   if(name==='home'){renderHome();setTimeout(()=>{drawChart(_chartSelected);initChartInteraction();},80);}
   if(name==='log')renderLog();
   if(name==='months')renderMonths();
@@ -2425,7 +2664,7 @@ function initSheetSwipe(sheet){
   sheet.addEventListener('touchstart',e=>{
     if(e.touches.length!==1||!sheet.classList.contains('show')){state=null;return;}
     if(e.target.closest('canvas')){state=null;return;} // Chart-Drag hat Vorrang
-    const head=e.target.closest('.sheet-handle,.sheet-title');
+    const head=e.target.closest('.sheet-handle,.sheet-title,.sheet-grab'); // .sheet-grab = fixierter Kopf scrollbarer Sheets (Paywall)
     state=(head||!scrolledInside(e.target))?'pending':null;
     y0=e.touches[0].clientY;t0=Date.now();dy=0;
   },{passive:true});
@@ -2524,6 +2763,7 @@ function _rvAnySheetOpen(){
 }
 function reviewEligible(){
   if(!currentUser||isGuest())return false;
+  if(!_IAR()&&!APP_STORE_URL)return false; // v1.1.24.12: im Web keine Abfrage, solange APP_STORE_URL leer ist – dort gibt es noch nichts zu bewerten
   if(_rvGet(RV_STATE)==='done')return false;
   const su=+(_rvGet(RV_SNOOZE)||0);if(su&&Date.now()<su)return false;
   if(!_rvGet(OB_KEY))return false;
@@ -2595,7 +2835,7 @@ async function submitShift(){
   if(_jobsReady){
     const w=document.getElementById('form-job-wrap'),sel=document.getElementById('form-job');
     if(w&&w.style.display!=='none'&&sel)payload.job_id=sel.value||null;
-    else if(editingShiftId&&!app.premium){const old=shifts.find(x=>x.id===editingShiftId);payload.job_id=old?(old.job_id||null):((activeJob()&&activeJob().id)||null);} // Free-Bearbeiten: Zuordnung bleibt unangetastet
+    else if(editingShiftId&&!effectivePremium()){const old=shifts.find(x=>x.id===editingShiftId);payload.job_id=old?(old.job_id||null):((activeJob()&&activeJob().id)||null);} // Free-Bearbeiten: Zuordnung bleibt unangetastet (gilt auch in der Gratis-Ansicht – dort ist die Arbeitgeber-Auswahl ausgeblendet)
     else payload.job_id=(activeJob()&&activeJob().id)||null;
   }
   const wasNew=!editingShiftId;
@@ -2679,13 +2919,13 @@ function _paintDayChart(canvas,ym,src,selectedIdx){
 function drawChart(selectedIdx){
   if(selectedIdx===undefined)selectedIdx=_chartSelected;
   const canvas=document.getElementById('mainChart');if(!canvas)return;
-  if(!app.premium)_chartMonthOffset=0;
+  if(!effectivePremium())_chartMonthOffset=0;
   const _n=new Date(),now=new Date(_n.getFullYear(),_n.getMonth()+_chartMonthOffset,1),ym=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0');
   const r=_paintDayChart(canvas,ym,shifts,selectedIdx);_chartBars=r.bars;
   document.getElementById('chart-title').textContent=t('chartTitle')+' — '+now.toLocaleDateString(DLOC(),{month:'long',year:'numeric'});
   document.getElementById('chart-total-val').textContent=fmtS(r.total);
   const _pv=document.getElementById('chart-prev'),_nx=document.getElementById('chart-next');
-  if(app.premium){
+  if(effectivePremium()){
     if(_pv.classList.contains('locked')){_pv.classList.remove('locked');_nx.classList.remove('locked');_pv.textContent='‹';_nx.textContent='›';}
     _pv.setAttribute('aria-label',t('chartPrev'));_nx.setAttribute('aria-label',t('chartNext'));_nx.disabled=_chartMonthOffset>=0;
   }else{ // v1.1.24.7: Free – Pfeile bleiben sichtbar, zeigen ein Schloss und öffnen #sheet-premium
@@ -2733,7 +2973,7 @@ function _bindBarDrag(canvas,bars,getSel,setSel){
 function setHistFilter(filter,el){histFilter=filter;document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));el.classList.add('active');renderLog();}
 
 /* v1.1.24.7: Free sieht im Verlauf nur die letzten 30 Tage (Einträge bleiben erhalten, werden nur nicht gerendert) */
-function _histBase(){return app.premium?shifts:shifts.filter(s=>dateInt(s.date)>=daysAgoInt(29));}
+function _histBase(){return effectivePremium()?shifts:shifts.filter(s=>dateInt(s.date)>=daysAgoInt(29));}
 function getFiltered(){
   const now=new Date(),base=_histBase();
   if(histFilter==='all')return base;
@@ -2754,7 +2994,7 @@ function renderLog(){
   if(_skel){list.innerHTML=Array(4).fill('<div class="log-item skel-item" aria-hidden="true"><div class="log-item-dot"></div><div class="log-item-body"><div class="skel skel-line" style="width:58%"></div><div class="skel skel-line" style="width:34%"></div></div></div>').join('');return;}
   // Hinweiszeile nur, wenn der aktive Filter tatsächlich Einträge verbirgt (30/7 Tage verbergen nie etwas)
   const cutoff=daysAgoInt(29),curM=todayStr().slice(0,7);
-  const olderHidden=!app.premium&&(histFilter==='all'?shifts.some(s=>dateInt(s.date)<cutoff):histFilter==='month'?shifts.some(s=>dateInt(s.date)<cutoff&&(s.date||'').slice(0,7)===curM):false);
+  const olderHidden=!effectivePremium()&&(histFilter==='all'?shifts.some(s=>dateInt(s.date)<cutoff):histFilter==='month'?shifts.some(s=>dateInt(s.date)<cutoff&&(s.date||'').slice(0,7)===curM):false);
   const moreRow=olderHidden?'<div class="log-more" role="button" onclick="openPremiumSheet(\'history\')"><span class="log-more-l"><span class="pm-lock">'+LOCK_SVG+'</span>'+esc(t('logOlder'))+'</span>'+upgradeBtn('history')+'</div>':'';
   if(!filtered.length){list.innerHTML='<div class="empty"><span class="empty-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg></span><span class="empty-txt">'+esc(t('emptyLog'))+'</span></div>'+moreRow;return;}
   list.innerHTML=filtered.map(s=>{
@@ -2763,7 +3003,7 @@ function renderLog(){
       <div class="log-item-dot"></div>
       <div class="log-item-body">
         <div class="log-item-top"><span class="log-item-date">${fmtDateShort(s.date)}</span><span class="log-item-rev">${fmtS(s.revenue||0)}</span></div>
-        <div class="log-item-chips"><span class="log-chip chip-tip">Tip ${fmtF(s.tip||0)}${pct}</span>${(app.premium&&jobs.length&&s.job_id&&_jobName(s.job_id))?`<span class="log-chip" style="background:rgba(var(--overlay-rgb),.07);color:var(--text2);">${esc(_jobName(s.job_id))}</span>`:''}${s.note?`<span class="log-chip" style="background:rgba(var(--overlay-rgb),.07);color:var(--text2);">${esc(s.note.substring(0,20))}</span>`:''}</div>
+        <div class="log-item-chips"><span class="log-chip chip-tip">Tip ${fmtF(s.tip||0)}${pct}</span>${(effectivePremium()&&jobs.length&&s.job_id&&_jobName(s.job_id))?`<span class="log-chip" style="background:rgba(var(--overlay-rgb),.07);color:var(--text2);">${esc(_jobName(s.job_id))}</span>`:''}${s.note?`<span class="log-chip" style="background:rgba(var(--overlay-rgb),.07);color:var(--text2);">${esc(s.note.substring(0,20))}</span>`:''}</div>
       </div>
       <button class="log-item-menu" onclick="showEntryMenu(event,'${s.id}')">⋮</button>
     </div>`;
