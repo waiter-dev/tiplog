@@ -56,6 +56,13 @@
   --sal:env(safe-area-inset-left,0px);
   --sar:env(safe-area-inset-right,0px);
   --topbh:52px; --tabh:50px;
+  /* v1.1.24.14 Motion: zentrale Dauern + eine gemeinsame Kurve. Häufige Aktionen (Tab, Eintrags-Sheet, Speichern, Chart-Monat)
+     höchstens --dur-fast; seltene Momente (Onboarding, Paywall, Job abschließen) dürfen --dur-slow. --dur-morph = Monats-Card ↔ Details-Sheet. */
+  --dur-press:80ms; --dur-fast:120ms; --dur-base:200ms; --dur-slow:350ms; --dur-morph:280ms;
+  --ease:cubic-bezier(.2,0,0,1);
+  --press-scale:.97; --press-scale-sm:.92; /* -sm: kleine Ziele (Tab-Icons, FAB, Pfeile) – 0.97 wäre dort unter 1 px und nicht sichtbar */
+  --press:scale var(--dur-press) var(--ease); /* hängt an jeder transition-Liste eines drückbaren Elements */
+  --motion:1; /* 0 bei prefers-reduced-motion: Keyframes verlieren ihren Weg und bleiben reine Fades */
 }
 [data-theme="dark"] {
   /* === DUNKEL (v1.1.24.3) = Abend-Version des Papier-Looks === */
@@ -90,6 +97,7 @@
 html,body{height:100%;overflow:hidden;background:var(--bg);}
 body{font-family:'Figtree',sans-serif;color:var(--text);overscroll-behavior:none;}
 input[type=checkbox],input[type=radio]{accent-color:var(--accent);}
+button,[role=button],.topbar-avatar,.settings-row,.pm-blur-in{transition:var(--press);} /* v1.1.24.14: Druck-Feedback, Regeln am Ende des Stylesheets */
 
 /* LOADING */
 #screen-loading{position:fixed;inset:0;z-index:999;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;}
@@ -104,14 +112,13 @@ input[type=checkbox],input[type=radio]{accent-color:var(--accent);}
 .auth-title{font-size:calc(28px*var(--dt,1));font-weight:900;letter-spacing:-0.5px;margin-bottom:6px;}
 .auth-sub{font-size:calc(14px*var(--dt,1));color:var(--text2);margin-bottom:32px;}
 .auth-tabs{display:flex;gap:4px;background:var(--surface2);border-radius:12px;padding:4px;width:100%;max-width:360px;margin-bottom:20px;}
-.auth-tab{flex:1;padding:9px;border:none;background:transparent;color:var(--text3);font-family:'Figtree',sans-serif;font-size:calc(14px*var(--dt,1));font-weight:700;border-radius:9px;cursor:pointer;transition:all .2s;}
+.auth-tab{flex:1;padding:9px;border:none;background:transparent;color:var(--text3);font-family:'Figtree',sans-serif;font-size:calc(14px*var(--dt,1));font-weight:700;border-radius:9px;cursor:pointer;transition:all var(--dur-fast) var(--ease),var(--press);}
 .auth-tab.active{background:var(--surface3);color:var(--text);}
 .auth-form{width:100%;max-width:360px;display:flex;flex-direction:column;gap:10px;}
-.auth-field{width:100%;padding:14px 16px;background:var(--surface2);border:1px solid var(--border2);border-radius:12px;color:var(--text);font-family:'Figtree',sans-serif;font-size:calc(15px*var(--dt,1));outline:none;transition:border-color .2s;-webkit-appearance:none;}
+.auth-field{width:100%;padding:14px 16px;background:var(--surface2);border:1px solid var(--border2);border-radius:12px;color:var(--text);font-family:'Figtree',sans-serif;font-size:calc(15px*var(--dt,1));outline:none;transition:border-color var(--dur-fast) var(--ease);-webkit-appearance:none;}
 .auth-field:focus{border-color:var(--accent);}
 .auth-field::placeholder{color:var(--text3);}
-.auth-btn{width:100%;padding:15px;background:var(--accent);border:none;border-radius:12px;color:var(--on-accent);font-family:'Figtree',sans-serif;font-size:calc(16px*var(--dt,1));font-weight:800;cursor:pointer;margin-top:4px;transition:all .2s;box-shadow:var(--shadow-btn);}
-.auth-btn:active{transform:scale(0.98);}
+.auth-btn{width:100%;padding:15px;background:var(--accent);border:none;border-radius:12px;color:var(--on-accent);font-family:'Figtree',sans-serif;font-size:calc(16px*var(--dt,1));font-weight:800;cursor:pointer;margin-top:4px;transition:all var(--dur-fast) var(--ease),var(--press);box-shadow:var(--shadow-btn);}
 .auth-btn:disabled{opacity:0.6;pointer-events:none;}
 .auth-error{background:rgba(var(--red-rgb),0.1);border:1px solid rgba(var(--red-rgb),0.25);border-radius:10px;padding:10px 14px;font-size:calc(13px*var(--dt,1));font-weight:600;color:var(--red);display:none;}
 .auth-error.show{display:block;}
@@ -123,7 +130,7 @@ input[type=checkbox],input[type=radio]{accent-color:var(--accent);}
 .auth-divider{display:flex;align-items:center;gap:10px;width:100%;max-width:360px;margin-top:6px;}
 .auth-divider-line{flex:1;height:1px;background:var(--border);}
 .auth-divider-text{font-size:calc(12px*var(--dt,1));color:var(--text3);font-weight:600;}
-.auth-social-btn{width:100%;max-width:360px;padding:13px;border:1px solid var(--border2);border-radius:12px;background:var(--surface);color:var(--text);font-family:'Figtree',sans-serif;font-size:calc(15px*var(--dt,1));font-weight:700;cursor:pointer;transition:all .2s;display:flex;align-items:center;justify-content:center;gap:10px;margin-top:8px;}
+.auth-social-btn{width:100%;max-width:360px;padding:13px;border:1px solid var(--border2);border-radius:12px;background:var(--surface);color:var(--text);font-family:'Figtree',sans-serif;font-size:calc(15px*var(--dt,1));font-weight:700;cursor:pointer;transition:all var(--dur-fast) var(--ease),var(--press);display:flex;align-items:center;justify-content:center;gap:10px;margin-top:8px;}
 .auth-social-btn:active{background:var(--surface2);}
 .auth-social-btn svg{width:18px;height:18px;flex-shrink:0;}
 .auth-social-btn.apple{background:var(--text);color:var(--bg);border-color:var(--text);}
@@ -142,20 +149,19 @@ input[type=checkbox],input[type=radio]{accent-color:var(--accent);}
 @keyframes blink{0%,100%{opacity:1}50%{opacity:0.3}}
 
 /* SCREENS */
-.screen{position:absolute;inset:0;padding-top:calc(var(--sat) + var(--topbh) + 2px);padding-bottom:calc(var(--tabh) + max(var(--sab),16px) + 8px);padding-left:var(--sal);padding-right:var(--sar);overflow-y:auto;-webkit-overflow-scrolling:touch;opacity:0;transform:translateY(8px);pointer-events:none;transition:opacity .22s ease,transform .22s ease;}
+.screen{position:absolute;inset:0;padding-top:calc(var(--sat) + var(--topbh) + 2px);padding-bottom:calc(var(--tabh) + max(var(--sab),16px) + 8px);padding-left:var(--sal);padding-right:var(--sar);overflow-y:auto;-webkit-overflow-scrolling:touch;opacity:0;transform:translateY(8px);pointer-events:none;transition:opacity var(--dur-fast) var(--ease),transform var(--dur-fast) var(--ease);}
 .screen.active{opacity:1;transform:translateY(0);pointer-events:all;}
 
 /* TABS */
 .tabs{position:fixed;bottom:0;left:0;right:0;z-index:60;padding-bottom:max(var(--sab),16px);padding-left:var(--sal);padding-right:var(--sar);background:var(--chrome-bg);backdrop-filter:blur(28px);-webkit-backdrop-filter:blur(28px);border-top:1px solid var(--border);display:flex;align-items:flex-start;padding-top:10px;}
-.tab-btn{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;background:none;border:none;cursor:pointer;color:var(--text3);transition:color .2s;padding:0 2px;}
+.tab-btn{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;background:none;border:none;cursor:pointer;color:var(--text3);transition:color var(--dur-fast) var(--ease);padding:0 2px;}
 .tab-btn.active{color:var(--accent-l);}
-.tab-icon{width:32px;height:32px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:calc(18px*var(--dt,1));transition:background .2s,transform .15s;}
+.tab-icon{width:32px;height:32px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:calc(18px*var(--dt,1));transition:background var(--dur-fast) var(--ease),transform var(--dur-fast) var(--ease),var(--press);}
 .tab-btn.active .tab-icon{background:rgba(var(--accent-rgb),0.18);transform:scale(1.08);}
 .tab-label{font-size:calc(11px*var(--dt,1));font-weight:700;letter-spacing:0.2px;}
 
 /* FAB */
-.fab{position:fixed;right:20px;bottom:calc(max(var(--sab),16px) + var(--tabh) + 14px);width:52px;height:52px;background:var(--accent);border-radius:16px;border:none;display:flex;align-items:center;justify-content:center;font-size:calc(26px*var(--dt,1));color:var(--on-accent);cursor:pointer;box-shadow:var(--shadow-btn);transition:all .2s;z-index:40;}
-.fab:active{transform:scale(0.92);}
+.fab{position:fixed;right:20px;bottom:calc(max(var(--sab),16px) + var(--tabh) + 14px);width:52px;height:52px;background:var(--accent);border-radius:16px;border:none;display:flex;align-items:center;justify-content:center;font-size:calc(26px*var(--dt,1));color:var(--on-accent);cursor:pointer;box-shadow:var(--shadow-btn);transition:all var(--dur-fast) var(--ease),var(--press);z-index:40;}
 
 /* DASHBOARD */
 .dash-wrap{padding:10px 16px 8px;display:flex;flex-direction:column;gap:12px;}
@@ -188,7 +194,7 @@ input[type=checkbox],input[type=radio]{accent-color:var(--accent);}
 
 /* VERLAUF */
 .filter-row{display:flex;gap:7px;padding:8px 16px 6px;}
-.filter-btn{flex:1;padding:7px 4px;border-radius:10px;border:1px solid var(--border);background:var(--surface);color:var(--text2);font-family:'Figtree',sans-serif;font-size:calc(11px*var(--dt,1));font-weight:700;cursor:pointer;transition:all .2s;}
+.filter-btn{flex:1;padding:7px 4px;border-radius:10px;border:1px solid var(--border);background:var(--surface);color:var(--text2);font-family:'Figtree',sans-serif;font-size:calc(11px*var(--dt,1));font-weight:700;cursor:pointer;transition:all var(--dur-fast) var(--ease),var(--press);}
 .filter-btn.active{background:var(--surface3);border-color:var(--border2);color:var(--text);}
 .hist-summary{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;padding:0 16px 10px;}
 .hist-stat{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:12px;text-align:center;}
@@ -210,26 +216,25 @@ input[type=checkbox],input[type=radio]{accent-color:var(--accent);}
 /* DROPDOWN */
 .entry-menu-overlay{position:fixed;inset:0;z-index:150;}
 .entry-menu-popup{position:fixed;z-index:151;background:var(--surface3);border:1px solid var(--border2);border-radius:16px;overflow:hidden;min-width:180px;box-shadow:0 10px 40px rgba(0,0,0,.6);}
-.entry-menu-item{display:flex;align-items:center;gap:11px;padding:14px 18px;font-size:calc(14px*var(--dt,1));font-weight:700;cursor:pointer;transition:background .15s;color:var(--text);}
+.entry-menu-item{display:flex;align-items:center;gap:11px;padding:14px 18px;font-size:calc(14px*var(--dt,1));font-weight:700;cursor:pointer;transition:background var(--dur-fast) var(--ease);color:var(--text);}
 .entry-menu-item:active{background:rgba(var(--overlay-rgb),.08);}
 .entry-menu-item+.entry-menu-item{border-top:1px solid var(--border);}
 .entry-menu-item.danger{color:var(--red);}
 
 /* SHEET */
-.sheet-overlay{position:fixed;inset:0;background:rgba(var(--scrim-rgb),0.65);backdrop-filter:blur(4px);z-index:200;display:none;opacity:0;transition:opacity 0.25s;}
-.sheet-overlay.show{display:block;opacity:1;}
-.bottom-sheet{position:fixed;bottom:0;left:0;right:0;background:var(--surface);border-top:1px solid var(--border2);border-radius:24px 24px 0 0;z-index:201;transform:translateY(100%);transition:transform 0.3s cubic-bezier(0.4,0,0.2,1);max-height:88vh;overflow-y:auto;padding:0 20px;padding-bottom:max(var(--sab),20px);}
+.sheet-overlay{position:fixed;inset:0;background:rgba(var(--scrim-rgb),0.65);backdrop-filter:blur(4px);z-index:200;opacity:0;visibility:hidden;transition:opacity var(--dur-fast) var(--ease),visibility 0s linear var(--dur-fast);} /* v1.1.24.14: visibility statt display, damit der Schleier wirklich ein- und ausblendet */
+.sheet-overlay.show{opacity:1;visibility:visible;transition-delay:0s;}
+.bottom-sheet{position:fixed;bottom:0;left:0;right:0;background:var(--surface);border-top:1px solid var(--border2);border-radius:24px 24px 0 0;z-index:201;transform:translateY(100%);transition:transform var(--sheet-dur,var(--dur-base)) var(--ease);max-height:88vh;overflow-y:auto;padding:0 20px;padding-bottom:max(var(--sab),20px);}
 .bottom-sheet.show{transform:translateY(0);}
 .sheet-handle{width:36px;height:4px;background:var(--border2);border-radius:2px;margin:12px auto 20px;}
 .sheet-title{font-size:calc(18px*var(--dt,1));font-weight:800;margin-bottom:20px;}
 .form-group{margin-bottom:14px;}
 .form-label{font-size:calc(11px*var(--dt,1));font-weight:700;color:var(--text2);text-transform:uppercase;letter-spacing:0.6px;margin-bottom:7px;display:block;}
-.form-input{width:100%;padding:14px 15px;background:var(--surface2);border:1px solid var(--border2);border-radius:13px;color:var(--text);font-family:'Figtree',sans-serif;font-size:calc(17px*var(--dt,1));font-weight:700;outline:none;transition:border-color .2s;-webkit-appearance:none;}
+.form-input{width:100%;padding:14px 15px;background:var(--surface2);border:1px solid var(--border2);border-radius:13px;color:var(--text);font-family:'Figtree',sans-serif;font-size:calc(17px*var(--dt,1));font-weight:700;outline:none;transition:border-color var(--dur-fast) var(--ease);-webkit-appearance:none;}
 .form-input:focus{border-color:var(--accent);}
 .form-input::placeholder{color:var(--text3);font-weight:400;}
 .form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
-.form-submit{width:100%;padding:16px;background:var(--accent);border:none;border-radius:14px;color:var(--on-accent);font-family:'Figtree',sans-serif;font-size:calc(16px*var(--dt,1));font-weight:800;cursor:pointer;margin-top:8px;transition:all .2s;box-shadow:var(--shadow-btn);}
-.form-submit:active{transform:scale(0.98);}
+.form-submit{width:100%;padding:16px;background:var(--accent);border:none;border-radius:14px;color:var(--on-accent);font-family:'Figtree',sans-serif;font-size:calc(16px*var(--dt,1));font-weight:800;cursor:pointer;margin-top:8px;transition:all var(--dur-fast) var(--ease),var(--press);box-shadow:var(--shadow-btn);}
 .form-submit:disabled{opacity:0.5;pointer-events:none;}
 
 /* PROFILE */
@@ -250,14 +255,14 @@ input[type=checkbox],input[type=radio]{accent-color:var(--accent);}
 .guest-banner-title{font-size:calc(13px*var(--dt,1));font-weight:800;color:var(--accent-l);margin-bottom:6px;}
 .guest-banner-sub{font-size:calc(12px*var(--dt,1));color:var(--text2);line-height:1.5;margin-bottom:12px;}
 .guest-banner-btn{width:100%;padding:11px;background:var(--accent);border:none;border-radius:10px;color:var(--on-accent);font-family:'Figtree',sans-serif;font-size:calc(13px*var(--dt,1));font-weight:800;cursor:pointer;}
-.logout-btn{width:100%;padding:15px;background:rgba(var(--red-rgb),0.1);border:1px solid rgba(var(--red-rgb),0.25);border-radius:14px;color:var(--red);font-family:'Figtree',sans-serif;font-size:calc(15px*var(--dt,1));font-weight:800;cursor:pointer;margin-top:4px;transition:all .2s;}
+.logout-btn{width:100%;padding:15px;background:rgba(var(--red-rgb),0.1);border:1px solid rgba(var(--red-rgb),0.25);border-radius:14px;color:var(--red);font-family:'Figtree',sans-serif;font-size:calc(15px*var(--dt,1));font-weight:800;cursor:pointer;margin-top:4px;transition:all var(--dur-fast) var(--ease),var(--press);}
 .logout-btn:active{background:rgba(var(--red-rgb),0.2);}
 
 /* MISC */
 .empty{text-align:center;padding:40px 20px;color:var(--text3);}
 .empty-icon{font-size:calc(40px*var(--dt,1));display:flex;justify-content:center;margin-bottom:12px;opacity:0.5;}
 .empty-txt{font-size:calc(13px*var(--dt,1));font-weight:600;}
-.toast{position:fixed;top:calc(var(--sat) + var(--topbh) + 12px);left:50%;transform:translateX(-50%) translateY(-60px);opacity:0;background:var(--surface3);border:1px solid var(--border2);border-radius:14px;padding:10px 18px;font-size:calc(13px*var(--dt,1));font-weight:700;z-index:300;transition:transform .3s cubic-bezier(.34,1.56,.64,1),opacity .25s ease;white-space:nowrap;pointer-events:none;}
+.toast{position:fixed;top:calc(var(--sat) + var(--topbh) + 12px);left:50%;transform:translateX(-50%) translateY(-60px);opacity:0;background:var(--surface3);border:1px solid var(--border2);border-radius:14px;padding:10px 18px;font-size:calc(13px*var(--dt,1));font-weight:700;z-index:300;transition:transform var(--dur-fast) var(--ease),opacity var(--dur-fast) var(--ease);white-space:nowrap;pointer-events:none;}
 .toast.show{transform:translateX(-50%) translateY(0);opacity:1;}
 .spinner{width:18px;height:18px;border:2px solid rgba(var(--overlay-rgb),0.2);border-top-color:var(--on-accent);border-radius:50%;animation:spin .7s linear infinite;display:inline-block;vertical-align:middle;margin-right:8px;}
 @keyframes spin{to{transform:rotate(360deg)}}
@@ -267,7 +272,7 @@ input[type=checkbox],input[type=radio]{accent-color:var(--accent);}
 .details-hdr{display:flex;align-items:center;justify-content:space-between;padding:16px;border-bottom:1px solid var(--border);}
 .details-hdr-title{font-size:calc(14px*var(--dt,1));font-weight:800;}
 .details-toggle{display:flex;gap:4px;background:var(--surface2);border-radius:10px;padding:3px;}
-.dtoggle{padding:5px 12px;border-radius:8px;border:none;background:none;color:var(--text3);font-family:'Figtree',sans-serif;font-size:calc(11px*var(--dt,1));font-weight:700;cursor:pointer;transition:all .2s;}
+.dtoggle{padding:5px 12px;border-radius:8px;border:none;background:none;color:var(--text3);font-family:'Figtree',sans-serif;font-size:calc(11px*var(--dt,1));font-weight:700;cursor:pointer;transition:all var(--dur-fast) var(--ease),var(--press);}
 .dtoggle.active{background:var(--accent);color:var(--on-accent);}
 .details-grid{display:grid;grid-template-columns:1fr 1fr;}
 .detail-item{padding:14px 16px;border-bottom:1px solid var(--border);border-right:1px solid var(--border);}
@@ -276,19 +281,19 @@ input[type=checkbox],input[type=radio]{accent-color:var(--accent);}
 .detail-item-label{font-size:calc(11px*var(--dt,1));color:var(--text3);text-transform:uppercase;letter-spacing:0.5px;font-weight:700;margin-bottom:4px;}
 .detail-item-val{font-size:calc(17px*var(--dt,1));font-weight:900;font-family:'DM Mono',monospace;}
 
-/* v1.1.19 Hell-Feinschliff */.tip-hero-amount,.chart-total,.tip-pct-badge,.chip-tip,.log-item-rev,.col-purple,.col-green,.col-yellow{color:var(--text);}.topbar-title{color:var(--accent-l);}.seg{display:flex;gap:3px;background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:3px;}.seg button{flex:1;padding:9px 6px;border:none;background:transparent;color:var(--text2);font-family:'Figtree',sans-serif;font-size:calc(12px*var(--dt,1));font-weight:700;border-radius:8px;cursor:pointer;transition:all .15s;letter-spacing:.3px;}.seg button.on{background:var(--surface);color:var(--text);box-shadow:0 1px 3px rgba(0,0,0,.12);}
+/* v1.1.19 Hell-Feinschliff */.tip-hero-amount,.chart-total,.tip-pct-badge,.chip-tip,.log-item-rev,.col-purple,.col-green,.col-yellow{color:var(--text);}.topbar-title{color:var(--accent-l);}.seg{display:flex;gap:3px;background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:3px;}.seg button{flex:1;padding:9px 6px;border:none;background:transparent;color:var(--text2);font-family:'Figtree',sans-serif;font-size:calc(12px*var(--dt,1));font-weight:700;border-radius:8px;cursor:pointer;transition:all var(--dur-fast) var(--ease),var(--press);letter-spacing:.3px;}.seg button.on{background:var(--surface);color:var(--text);box-shadow:0 1px 3px rgba(0,0,0,.12);}
 /* Monatsvergleich */
 .cm-wrap{padding:0 16px;}
 .cm-page-title{font-size:calc(20px*var(--dt,1));font-weight:900;margin:14px 2px 4px;}
 .cm-hint{font-size:calc(12px*var(--dt,1));color:var(--text3);margin:2px 2px 12px;line-height:1.5;}
-.cm-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:14px 16px;margin-bottom:10px;cursor:pointer;transition:border-color .15s,box-shadow .15s;}
+.cm-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:14px 16px;margin-bottom:10px;cursor:pointer;transition:border-color var(--dur-fast) var(--ease),box-shadow var(--dur-fast) var(--ease),var(--press);}
 .cm-card.sel{border-color:var(--accent-l);box-shadow:0 0 0 1px var(--accent-l);}
 .cm-head{display:flex;align-items:center;gap:8px;margin-bottom:10px;}
 .cm-title{font-size:calc(15px*var(--dt,1));font-weight:800;flex:1;}
 .cm-badge{font-size:calc(11px*var(--dt,1));font-weight:700;padding:3px 8px;border-radius:99px;background:var(--surface2);color:var(--text2);border:1px solid var(--border2);white-space:nowrap;}
 .cm-badge.live{color:var(--accent-l);border-color:var(--accent-l);background:transparent;}
 .cm-badge.best{background:var(--award-soft);color:var(--award);border-color:var(--award-edge);}
-.cm-check{width:18px;height:18px;border-radius:50%;border:2px solid var(--border2);flex-shrink:0;transition:all .15s;}
+.cm-check{width:18px;height:18px;border-radius:50%;border:2px solid var(--border2);flex-shrink:0;transition:all var(--dur-fast) var(--ease);}
 .cm-card.sel .cm-check{border-color:var(--accent-l);background:var(--accent-l);}
 .cm-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:8px;}
 .cm-cell-label{font-size:calc(11px*var(--dt,1));color:var(--text3);font-weight:700;text-transform:uppercase;letter-spacing:.4px;margin-bottom:2px;}
@@ -328,8 +333,8 @@ input[type=checkbox],input[type=radio]{accent-color:var(--accent);}
 .rem-time{width:112px;padding:8px 10px;font-size:calc(14px*var(--dt,1));font-weight:700;}
 .rem-time:disabled{opacity:.4;}
 /* v1.1.24.2 Erinnerungen-Sheet */
-.tl-switch,.rem-row input[type=checkbox]{-webkit-appearance:none;appearance:none;position:relative;width:44px;height:26px;border-radius:13px;background:var(--border2);margin:0;flex:none;cursor:pointer;transition:background .2s;}
-.tl-switch::after,.rem-row input[type=checkbox]::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:var(--knob);box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .2s;}
+.tl-switch,.rem-row input[type=checkbox]{-webkit-appearance:none;appearance:none;position:relative;width:44px;height:26px;border-radius:13px;background:var(--border2);margin:0;flex:none;cursor:pointer;transition:background var(--dur-fast) var(--ease);}
+.tl-switch::after,.rem-row input[type=checkbox]::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:var(--knob);box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform var(--dur-fast) var(--ease);}
 .tl-switch:checked,.rem-row input[type=checkbox]:checked{background:var(--accent);}
 .tl-switch:checked::after,.rem-row input[type=checkbox]:checked::after{transform:translateX(18px);background:var(--on-accent);}
 .rem-card{background:var(--surface2);border:1px solid var(--border);border-radius:14px;padding:12px 14px;margin-bottom:12px;}
@@ -345,7 +350,7 @@ input[type=checkbox],input[type=radio]{accent-color:var(--accent);}
 #mainChart{touch-action:none;-webkit-user-select:none;user-select:none;}
 /* v1.1.24.1 Feedback */
 .fb-chips{display:flex;gap:8px;margin-bottom:14px;}
-.fb-chip{flex:1;padding:11px 6px;border-radius:12px;border:1px solid var(--border2);background:var(--surface2);color:var(--text2);font-family:'Figtree',sans-serif;font-size:calc(13px*var(--dt,1));font-weight:700;cursor:pointer;transition:all .15s;}
+.fb-chip{flex:1;padding:11px 6px;border-radius:12px;border:1px solid var(--border2);background:var(--surface2);color:var(--text2);font-family:'Figtree',sans-serif;font-size:calc(13px*var(--dt,1));font-weight:700;cursor:pointer;transition:all var(--dur-fast) var(--ease),var(--press);}
 .fb-chip.on{background:rgba(var(--accent-rgb),.15);border-color:rgba(var(--accent-rgb),.45);color:var(--accent-l);}
 .fb-text{min-height:130px;resize:vertical;font-size:calc(15px*var(--dt,1));font-weight:500;line-height:1.5;font-family:'Figtree',sans-serif;}
 .fb-count{text-align:right;font-size:calc(11px*var(--dt,1));font-weight:600;color:var(--text3);margin-top:5px;}
@@ -381,13 +386,12 @@ input[type=checkbox],input[type=radio]{accent-color:var(--accent);}
 .ob-title{font-family:'Fraunces',serif;font-weight:600;font-style:italic;font-size:calc(21px*var(--dt,1));letter-spacing:-.2px;margin-bottom:10px;}
 .ob-text{font-family:'DM Mono',monospace;font-size:calc(12.5px*var(--dt,1));line-height:1.75;color:#605e59;max-width:260px;margin:0 auto;}
 .ob-dots{display:flex;justify-content:center;gap:6px;margin:22px 0 20px;}
-.ob-dot{width:6px;height:6px;border-radius:50%;background:#d8d4c8;transition:all .2s;}
+.ob-dot{width:6px;height:6px;border-radius:50%;background:#d8d4c8;transition:all var(--dur-slow) var(--ease);}
 .ob-dot.on{background:#1b613a;width:18px;border-radius:3px;}
 .ob-btn{width:100%;padding:13px;background:#211f1a;border:none;border-radius:3px;color:#f2f1eb;font-family:'DM Mono',monospace;font-size:calc(12.5px*var(--dt,1));font-weight:500;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;}
-.ob-btn:active{transform:scale(.98);}
 .ob-skip{background:none;border:none;color:#605e59;font-family:'DM Mono',monospace;font-size:calc(11px*var(--dt,1));letter-spacing:.3px;padding:12px;cursor:pointer;margin-top:4px;}
 .sp-card{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:calc(100% - 48px);max-width:340px;background:var(--surface);border:1px solid var(--border2);border-radius:22px;padding:24px 20px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.45);}
-.sp-check{font-size:calc(40px*var(--dt,1));line-height:1;animation:pop .4s ease;color:var(--ok-text);display:flex;justify-content:center;}
+.sp-check{font-size:calc(40px*var(--dt,1));line-height:1;animation:pop var(--dur-base) var(--ease);color:var(--ok-text);display:flex;justify-content:center;}
 /* v1.1.24.4: Linien-Icons statt Emojis */
 .ico{width:1em;height:1em;display:block;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
 .loading-logo,.auth-logo{color:var(--on-accent);}
@@ -429,21 +433,19 @@ button,input,select,textarea{font-family:inherit;}
 .skel-item .log-item-dot{background:var(--skel-bg);}
 .skel-line{height:12px;}
 .skel-line+.skel-line{margin-top:8px;height:10px;}
-@media (prefers-reduced-motion:reduce){.skel::after{animation:none;}}
 /* v1.1.24.5 Undo-Toast (Schicht löschen) */
-.undo-toast{position:fixed;left:calc(16px + var(--sal));right:calc(16px + var(--sar));bottom:calc(max(var(--sab),16px) + var(--tabh) + 78px);z-index:250;display:flex;align-items:center;gap:12px;background:var(--surface3);border:1px solid var(--border2);border-radius:14px;padding:6px 6px 6px 16px;box-shadow:0 8px 30px rgba(0,0,0,.25);transform:translateY(16px);opacity:0;pointer-events:none;transition:transform .25s cubic-bezier(.34,1.56,.64,1),opacity .2s ease;}
+.undo-toast{position:fixed;left:calc(16px + var(--sal));right:calc(16px + var(--sar));bottom:calc(max(var(--sab),16px) + var(--tabh) + 78px);z-index:250;display:flex;align-items:center;gap:12px;background:var(--surface3);border:1px solid var(--border2);border-radius:14px;padding:6px 6px 6px 16px;box-shadow:0 8px 30px rgba(0,0,0,.25);transform:translateY(16px);opacity:0;pointer-events:none;transition:transform var(--dur-fast) var(--ease),opacity var(--dur-fast) var(--ease);}
 .undo-toast.show{transform:translateY(0);opacity:1;pointer-events:auto;}
 .undo-toast-msg{flex:1;min-width:0;font-size:calc(13px*var(--dt,1));font-weight:700;color:var(--text);}
 .undo-toast-btn{flex:none;min-height:44px;padding:0 14px;border:none;border-radius:10px;background:transparent;color:var(--accent-l);font-family:'Figtree',sans-serif;font-size:calc(14px*var(--dt,1));font-weight:800;cursor:pointer;}
 .undo-toast-btn:active{background:rgba(var(--overlay-rgb),.12);}
 /* v1.1.24.6 Monats-Cards: Aufklappzeile + Detail-Sheet */
-.cm-actions{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .25s ease,opacity .2s ease,margin-top .25s ease;margin-top:0;}
+.cm-actions{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows var(--dur-base) var(--ease),opacity var(--dur-base) var(--ease),margin-top var(--dur-base) var(--ease);margin-top:0;}
 .cm-actions>.cm-actions-in{overflow:hidden;min-height:0;display:flex;gap:8px;}
 .cm-card.open .cm-actions{grid-template-rows:1fr;opacity:1;margin-top:12px;}
 .cm-card.open{border-color:var(--border2);}
 .cm-act{flex:1;min-height:44px;padding:0 10px;border-radius:12px;border:1px solid var(--border2);background:var(--surface2);color:var(--text);font-family:'Figtree',sans-serif;font-size:calc(13px*var(--dt,1));font-weight:800;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 .cm-act.on{background:rgba(var(--accent-rgb),.15);border-color:rgba(var(--accent-rgb),.45);color:var(--accent-l);}
-.cm-act:active{transform:scale(.98);}
 .md-head{display:flex;align-items:flex-start;gap:10px;margin-bottom:4px;}
 .md-head .sheet-title{flex:1;margin-bottom:0;}
 .md-close{flex:none;width:32px;height:32px;border-radius:10px;border:1px solid var(--border2);background:var(--surface2);color:var(--text2);font-size:calc(14px*var(--dt,1));font-weight:700;font-family:inherit;cursor:pointer;display:flex;align-items:center;justify-content:center;}
@@ -455,7 +457,6 @@ button,input,select,textarea{font-family:inherit;}
 .md-label{font-size:calc(11px*var(--dt,1));color:var(--text3);text-transform:uppercase;letter-spacing:.5px;font-weight:700;margin-bottom:4px;}
 .md-val{font-size:calc(18px*var(--dt,1));font-weight:900;font-family:'DM Mono',monospace;letter-spacing:-.3px;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 .md-note{font-size:calc(11px*var(--dt,1));color:var(--text2);font-weight:600;margin-top:2px;font-variant-numeric:tabular-nums;}
-@media (prefers-reduced-motion:reduce){.cm-actions{transition:none;}}
 /* v1.1.24.5 Swipe-to-dismiss */
 .bottom-sheet.dragging{transition:none;}
 .sheet-overlay.dragging{transition:none;}
@@ -504,7 +505,7 @@ button,input,select,textarea{font-family:inherit;}
 .tarif-badge{display:inline-flex;align-items:center;gap:6px;}
 /* v1.1.24.11: Paywall-Sheet (#sheet-premium) – a) Outcome  b) Preise  c) Social Proof (aus)  d) FAQ.
    Der CTA ist die einzige vollflächig gefüllte Akzentfläche im Sheet; Auswahl und Badge bleiben bewusst zart. */
-.pw-head{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:10px;margin:0 -20px;padding:22px 20px 10px;background:var(--surface);border-bottom:1px solid transparent;transition:border-color .2s;}
+.pw-head{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:10px;margin:0 -20px;padding:22px 20px 10px;background:var(--surface);border-bottom:1px solid transparent;transition:border-color var(--dur-fast) var(--ease);}
 .pw-head.stuck{border-bottom-color:var(--border);}
 .pw-head .sheet-handle{position:absolute;top:10px;left:50%;margin:0 0 0 -18px;}
 .pw-status{flex:1;min-width:0;font-size:calc(11px*var(--dt,1));font-weight:800;letter-spacing:1.1px;text-transform:uppercase;color:var(--accent-l);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums;}
@@ -515,11 +516,10 @@ button,input,select,textarea{font-family:inherit;}
 .pw-out-ico .ico{width:18px;height:18px;}
 .pw-out-t{font-size:calc(15px*var(--dt,1));font-weight:800;letter-spacing:-.1px;line-height:1.3;}
 .pw-out-s{font-size:calc(13px*var(--dt,1));color:var(--text2);line-height:1.45;margin-top:2px;}
-.pw-cta{display:flex;align-items:center;justify-content:center;width:100%;min-height:56px;padding:0 18px;border:none;border-radius:16px;background:var(--accent);color:var(--on-accent);font-family:'Figtree',sans-serif;font-size:calc(17px*var(--dt,1));font-weight:800;letter-spacing:.1px;cursor:pointer;box-shadow:var(--shadow-btn);transition:transform .15s;-webkit-appearance:none;appearance:none;}
-.pw-cta:active{transform:scale(.98);}
+.pw-cta{display:flex;align-items:center;justify-content:center;width:100%;min-height:56px;padding:0 18px;border:none;border-radius:16px;background:var(--accent);color:var(--on-accent);font-family:'Figtree',sans-serif;font-size:calc(17px*var(--dt,1));font-weight:800;letter-spacing:.1px;cursor:pointer;box-shadow:var(--shadow-btn);transition:var(--press);-webkit-appearance:none;appearance:none;}
 .pw-sec{font-size:calc(11px*var(--dt,1));font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:.8px;margin:30px 2px 10px;}
 .pw-plans{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding-top:10px;}
-.pw-plan{position:relative;display:flex;flex-direction:column;align-items:flex-start;min-width:0;min-height:116px;padding:15px 14px 14px;border-radius:16px;border:1px solid var(--border2);background:var(--surface2);color:var(--text);font-family:'Figtree',sans-serif;text-align:left;cursor:pointer;transition:border-color .15s,box-shadow .15s,background .15s;-webkit-appearance:none;appearance:none;}
+.pw-plan{position:relative;display:flex;flex-direction:column;align-items:flex-start;min-width:0;min-height:116px;padding:15px 14px 14px;border-radius:16px;border:1px solid var(--border2);background:var(--surface2);color:var(--text);font-family:'Figtree',sans-serif;text-align:left;cursor:pointer;transition:border-color var(--dur-fast) var(--ease),box-shadow var(--dur-fast) var(--ease),background var(--dur-fast) var(--ease),var(--press);-webkit-appearance:none;appearance:none;}
 .pw-plan.on{border-color:var(--accent-l);box-shadow:0 0 0 1px var(--accent-l);background:var(--accent-soft);}
 .pw-plan-name{font-size:calc(13px*var(--dt,1));font-weight:800;color:var(--text2);}
 .pw-plan.on .pw-plan-name{color:var(--text);}
@@ -527,7 +527,7 @@ button,input,select,textarea{font-family:inherit;}
 .pw-plan-amt{font-family:'DM Mono',monospace;font-size:calc(25px*var(--dt,1));font-weight:900;letter-spacing:-1px;word-spacing:-.34em;line-height:1.1;font-variant-numeric:tabular-nums;white-space:nowrap;} /* word-spacing: das geschützte Leerzeichen vor € wäre in der Mono-Schrift eine ganze Zeichenbreite */
 .pw-plan-per{font-size:calc(12px*var(--dt,1));font-weight:700;color:var(--text2);white-space:nowrap;}
 .pw-plan-sub{font-size:calc(11px*var(--dt,1));font-weight:600;color:var(--text2);line-height:1.35;margin-top:6px;font-variant-numeric:tabular-nums;}
-.pw-radio{position:absolute;top:13px;right:13px;width:20px;height:20px;border-radius:50%;border:2px solid var(--border2);display:flex;align-items:center;justify-content:center;color:transparent;transition:background .15s,border-color .15s;}
+.pw-radio{position:absolute;top:13px;right:13px;width:20px;height:20px;border-radius:50%;border:2px solid var(--border2);display:flex;align-items:center;justify-content:center;color:transparent;transition:background var(--dur-fast) var(--ease),border-color var(--dur-fast) var(--ease);}
 .pw-radio .ico{width:12px;height:12px;stroke-width:3;}
 .pw-plan.on .pw-radio{border-color:var(--accent);background:var(--accent);color:var(--on-accent);}
 .pw-badge{position:absolute;top:-11px;left:12px;display:inline-flex;align-items:center;height:22px;padding:0 9px;border-radius:99px;border:1px solid var(--award-edge);background:linear-gradient(var(--award-soft),var(--award-soft)),var(--surface);color:var(--award);font-size:calc(11px*var(--dt,1));font-weight:800;letter-spacing:.2px;white-space:nowrap;}
@@ -541,15 +541,14 @@ button,input,select,textarea{font-family:inherit;}
 .pw-faq{background:var(--surface2);border:1px solid var(--border);border-radius:16px;overflow:hidden;margin-bottom:20px;}
 .pw-q+.pw-q{border-top:1px dashed var(--border2);}
 .pw-q-btn{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:52px;padding:12px 14px 12px 16px;background:none;border:none;color:var(--text);font-family:'Figtree',sans-serif;font-size:calc(14px*var(--dt,1));font-weight:700;line-height:1.35;text-align:left;cursor:pointer;-webkit-appearance:none;appearance:none;}
-.pw-q-btn .ico{flex:none;width:16px;height:16px;color:var(--text3);transition:transform .2s ease;}
+.pw-q-btn .ico{flex:none;width:16px;height:16px;color:var(--text3);transition:transform var(--dur-base) var(--ease);}
 .pw-q.open .pw-q-btn .ico{transform:rotate(180deg);}
-.pw-a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .25s ease;}
+.pw-a{display:grid;grid-template-rows:0fr;transition:grid-template-rows var(--dur-base) var(--ease);}
 .pw-q.open .pw-a{grid-template-rows:1fr;}
-.pw-a-in{overflow:hidden;min-height:0;visibility:hidden;transition:visibility 0s .25s;}
+.pw-a-in{overflow:hidden;min-height:0;visibility:hidden;transition:visibility 0s var(--dur-base);}
 .pw-q.open .pw-a-in{visibility:visible;transition-delay:0s;}
 .pw-a-in p{font-size:calc(13px*var(--dt,1));color:var(--text2);line-height:1.55;padding:0 16px 15px;}
 .pw-cta:focus-visible,.pw-plan:focus-visible,.pw-q-btn:focus-visible{outline:2px solid var(--accent-l);outline-offset:2px;}
-@media (prefers-reduced-motion:reduce){.pw-a,.pw-a-in,.pw-q-btn .ico,.pw-cta,.pw-plan{transition:none;}}
 /* v1.1.24.12: temporärer Vorschau-Schalter Premium/Gratis im Start-Header (BETA_PLAN_TOGGLE).
    Reihenfolge rechts: [Premium-Pill, nur Gratis-Ansicht] [Label] [Schalter] [Avatar] – der Schalter bleibt beim Umschalten an seinem Platz.
    Alles unter .topbar.has-pv gilt nur, solange der Schalter sichtbar ist; ohne ihn bleibt der Header wie bisher. */
@@ -558,8 +557,8 @@ button,input,select,textarea{font-family:inherit;}
 .pv-lbl{font-size:calc(11px*var(--dt,1));font-weight:800;letter-spacing:.2px;color:var(--text2);white-space:nowrap;}
 .pv-toggle.on .pv-lbl{color:var(--accent-l);}
 .pv-input{position:absolute;width:1px;height:1px;margin:0;opacity:0;pointer-events:none;}
-.pv-track{position:relative;flex:none;width:44px;height:26px;border-radius:13px;background:var(--border2);transition:background .2s;}
-.pv-track::after{content:'';position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:var(--knob);box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .2s,background .2s;}
+.pv-track{position:relative;flex:none;width:44px;height:26px;border-radius:13px;background:var(--border2);transition:background var(--dur-fast) var(--ease);}
+.pv-track::after{content:'';position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:var(--knob);box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform var(--dur-fast) var(--ease),background var(--dur-fast) var(--ease);}
 .pv-input:checked+.pv-track{background:var(--accent);}
 .pv-input:checked+.pv-track::after{transform:translateX(18px);background:var(--on-accent);}
 .pv-input:focus-visible+.pv-track{outline:2px solid var(--accent-l);outline-offset:2px;}
@@ -573,7 +572,67 @@ button,input,select,textarea{font-family:inherit;}
   .topbar.has-pv .pm-pill{width:28px;padding:0;justify-content:center;}
   .topbar.has-pv .pm-pill>span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;}
 }
-@media (prefers-reduced-motion:reduce){.pv-track,.pv-track::after{transition:none;}}
+/* ===== v1.1.24.14: Motion- und Tempo-Paket ===== */
+/* Sheets: Eintrags-Sheet schnell (häufig), Paywall darf langsam (selten), alle anderen --dur-base */
+#sheet-add{--sheet-dur:var(--dur-fast);}
+#sheet-premium{--sheet-dur:var(--dur-slow);}
+/* Druck-Feedback: leichter Scale in --dur-press auf allem Antippbaren. Eigene scale-Eigenschaft statt transform,
+   damit bestehende transforms (aktives Tab-Icon, vergrößerte Touch-Flächen) unberührt bleiben. */
+:where(button:not(.tab-btn),[role=button]:not(.pm-blur-ov),.cm-card,.settings-row[onclick]):active{scale:var(--press-scale);}
+:where(.fab,.chart-nav,.md-close,.log-item-menu,.topbar-avatar,.cm-panel-close,.hit,.pm-pill):active{scale:var(--press-scale-sm);}
+.tab-btn:active .tab-icon{scale:var(--press-scale-sm);}
+.pm-blur-ov:active .pm-blur-in{scale:var(--press-scale);}
+button:disabled:active{scale:none;}
+/* Knopf in einer antippbaren Fläche gedrückt: nur der Knopf reagiert, nicht zusätzlich die Fläche */
+:is(.cm-card,.settings-row,.pm-locked-view,.log-more):has(button:active){scale:none;}
+.pm-blur-ov:has(button:active) .pm-blur-in{scale:none;}
+/* Eintrag wartet auf Sync – nur sichtbar, solange der letzte Sync-Versuch fehlgeschlagen ist */
+.log-item.unsynced .log-item-dot{background:var(--yellow);}
+.log-item.unsynced .log-item-chips{flex-wrap:wrap;}
+.chip-unsynced{background:rgba(var(--overlay-rgb),.07);color:var(--yellow);}
+@keyframes tl-fade{from{opacity:0;}}
+@keyframes tl-rise{from{opacity:0;transform:translateY(calc(12px*var(--motion)));}}
+@keyframes sp-in{from{opacity:0;transform:translate(-50%,-50%) scale(calc(1 - .05*var(--motion)));}}
+@keyframes chart-swap{from{opacity:0;transform:translateX(calc(var(--swap-x,0px)*var(--motion)));}}
+/* Speicher-Pop: blendet in --dur-base ein, lässt Taps durch (blockiert nichts) und schließt bei jedem Tap */
+#save-pop{pointer-events:none;animation:tl-fade var(--dur-base) var(--ease);}
+.sp-card{pointer-events:auto;animation:sp-in var(--dur-base) var(--ease);}
+/* Chart-Monatswechsel: kurzer Wisch in Blätterrichtung */
+.chart-wrap.swap{animation:chart-swap var(--dur-fast) var(--ease);}
+/* seltene Momente dürfen --dur-slow: Onboarding, Job abschließen (Paywall siehe --sheet-dur oben) */
+#onboard{animation:tl-fade var(--dur-slow) var(--ease);}
+.ob-icon,.ob-title,.ob-text{animation:tl-rise var(--dur-slow) var(--ease);}
+.job-form.anim,.job-row.anim{animation:tl-rise var(--dur-slow) var(--ease);}
+.pop-in{animation:pop var(--dur-slow) var(--ease);}
+/* Shared Layout: Monats-Card ↔ Details-Sheet (View Transitions API; ohne Unterstützung bleibt die normale Sheet-Animation).
+   Der Name md-morph sitzt nur während des Übergangs auf der Card bzw. dem Sheet – per JS gesetzt und danach wieder entfernt. */
+.bottom-sheet.vt,.sheet-overlay.vt{transition:none;}
+::view-transition-group(md-morph){animation-duration:var(--dur-morph);animation-timing-function:var(--ease);}
+::view-transition-image-pair(md-morph){overflow:clip;border-radius:24px 24px 0 0;animation:md-radius var(--dur-morph) var(--ease) both;}
+::view-transition-old(md-morph),::view-transition-new(md-morph){animation-duration:var(--dur-morph);animation-timing-function:var(--ease);}
+html.md-closing::view-transition-image-pair(md-morph){animation-direction:reverse;}
+html.md-vt::view-transition-old(root),html.md-vt::view-transition-new(root){animation-duration:var(--dur-morph);animation-timing-function:var(--ease);}
+@keyframes md-radius{from{border-radius:16px;}to{border-radius:24px 24px 0 0;}}
+/* prefers-reduced-motion: keine Wege, kein Scale – nur kurze Fades. --motion:0 nimmt den Keyframes den Weg;
+   den Card→Sheet-Übergang überspringt das JS, das Sheet blendet dann ein statt hochzufahren. */
+@media (prefers-reduced-motion:reduce){
+  :root{--motion:0;--press-scale:1;--press-scale-sm:1;--press:opacity var(--dur-press) var(--ease);}
+  :where(button:not(.tab-btn),[role=button]:not(.pm-blur-ov),.cm-card,.settings-row[onclick],.topbar-avatar):active{opacity:.6;}
+  .tab-btn:active .tab-icon,.pm-blur-ov:active .pm-blur-in{opacity:.6;}
+  :is(.cm-card,.settings-row,.pm-locked-view,.log-more):has(button:active){opacity:1;}
+  .screen,.screen.active{transform:none;}
+  .bottom-sheet{transform:none;opacity:0;visibility:hidden;transition:opacity var(--dur-fast) var(--ease),visibility 0s linear var(--dur-fast);}
+  .bottom-sheet.show{transform:none;opacity:1;visibility:visible;transition-delay:0s;}
+  .bottom-sheet.dragging,.bottom-sheet.vt{transition:none;}
+  .toast,.toast.show{transform:translateX(-50%);}
+  .undo-toast,.undo-toast.show{transform:none;}
+  .tab-icon{transition:background var(--dur-fast) var(--ease),var(--press);}
+  .tl-switch::after,.rem-row input[type=checkbox]::after,.pv-track::after{transition:none;}
+  .cm-actions{transition:opacity var(--dur-fast) var(--ease);}
+  .pw-a,.pw-a-in,.pw-q-btn .ico{transition:none;}
+  .ob-dot{transition:background-color var(--dur-fast) var(--ease);}
+  .loading-logo,.skel::after,.sp-check,.pop-in{animation:none;}
+}
 </style>
 </head>
 <body>
@@ -858,7 +917,7 @@ button,input,select,textarea{font-family:inherit;}
       </div>
     </div>
     <button class="logout-btn" data-i18n="logout" onclick="handleLogout()">Abmelden</button>
-    <div id="app-version" style="text-align:center;font-size:calc(11px*var(--dt,1));font-weight:600;color:var(--text3);margin-top:18px;">TipLog v1.1.24.13</div>
+    <div id="app-version" style="text-align:center;font-size:calc(11px*var(--dt,1));font-weight:600;color:var(--text3);margin-top:18px;">TipLog v1.1.24.14</div>
     <div style="height:16px;"></div>
   </div>
 </div>
@@ -875,8 +934,8 @@ button,input,select,textarea{font-family:inherit;}
 <button class="fab" id="main-fab" style="display:none;" onclick="openSheet('add')">＋</button>
 
 <!-- SPEICHER-BESTAETIGUNG -->
-<div id="save-pop" style="display:none;position:fixed;inset:0;z-index:230;background:rgba(var(--scrim-rgb),.55);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);" onclick="closeSavePop()">
-  <div class="sp-card" onclick="event.stopPropagation()">
+<div id="save-pop" style="display:none;position:fixed;inset:0;z-index:230;background:rgba(var(--scrim-rgb),.55);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);">
+  <div class="sp-card">
     <div class="sp-check"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.8"/></svg></div>
     <div class="sp-title" data-i18n="spTitle">Schicht gespeichert</div>
     <div class="sp-date" id="sp-date"></div>
@@ -940,7 +999,7 @@ button,input,select,textarea{font-family:inherit;}
   </div>
   <div id="delete-error" class="auth-error" style="margin-bottom:12px;"></div>
   <button id="delete-confirm-btn" onclick="confirmDeleteAccount()"
-    style="width:100%;padding:16px;background:rgba(var(--red-rgb),0.15);border:1px solid rgba(var(--red-rgb),0.3);border-radius:14px;color:var(--red);font-family:'Figtree',sans-serif;font-size:calc(16px*var(--dt,1));font-weight:800;cursor:pointer;transition:opacity .2s;">
+    style="width:100%;padding:16px;background:rgba(var(--red-rgb),0.15);border:1px solid rgba(var(--red-rgb),0.3);border-radius:14px;color:var(--red);font-family:'Figtree',sans-serif;font-size:calc(16px*var(--dt,1));font-weight:800;cursor:pointer;transition:opacity var(--dur-base) var(--ease),var(--press);">
     Ja, Konto löschen
   </button>
   <button onclick="closeSheet()" data-i18n="btnCancel" style="width:100%;padding:14px;background:none;border:none;color:var(--text2);font-family:'Figtree',sans-serif;font-size:calc(14px*var(--dt,1));font-weight:700;cursor:pointer;margin-top:6px;">Abbrechen</button>
@@ -1081,7 +1140,7 @@ button,input,select,textarea{font-family:inherit;}
 if(self!==top){try{top.location=self.location.href;}catch(e){document.documentElement.style.display='none';}}
 const SUPABASE_URL = 'https://qqninfkcgtbxbvjanage.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_cZ8QsDMvRW4sFCUCWVOUvA_EbPvr4qC';
-const APP_VERSION = '1.1.24.13';
+const APP_VERSION = '1.1.24.14';
 const APP_STORE_URL = ''; // v1.1.24.9: nach dem Launch eintragen (z. B. https://apps.apple.com/app/id…?action=write-review); leer = kein Link
 const BETA_PLAN_TOGGLE = true; // v1.1.24.12: temporärer Vorschau-Schalter Premium/Gratis im Start-Header. false = Schalter komplett weg, die App verhält sich wie vorher
 
@@ -1215,7 +1274,8 @@ trN1:'Morgen endet dein Premium. Behalte deinen vollen Verlauf, tippe hier für 
 planFree:'Free',planTrial1:'Premium · Testphase, noch 1 Tag',planTrialN:'Premium · Testphase, noch {n} Tage',planUntil:'Premium · bis {d}',planLifetime:'Premium · lebenslang',
 pmLockedMonthsT:'Monatsvergleich',pmLockedMonthsX:'Monatsvergleich und Monats-Details sind Teil von Premium.',
 logOlder:'Ältere Einträge mit Premium',jobMorePremium:'Weiterer Arbeitgeber mit Premium',remPremium:'Premium',chartLocked:'Weitere Monate mit Premium',
-pvPremium:'Premium',pvFree:'Gratis',pvAria:'Premium-Ansicht'
+pvPremium:'Premium',pvFree:'Gratis',pvAria:'Premium-Ansicht',
+unsynced:'Nicht synchronisiert',toastUnsynced:'Nicht synchronisiert – neuer Versuch folgt automatisch'
 },
 en:{
 loading:'Loading TipLog…',authSub:'Your shift & tip tracker',tabLogin:'Sign in',tabRegister:'Sign up',
@@ -1337,7 +1397,8 @@ trN1:'Your Premium ends tomorrow. Keep your full history, tap here for the plans
 planFree:'Free',planTrial1:'Premium · trial, 1 day left',planTrialN:'Premium · trial, {n} days left',planUntil:'Premium · until {d}',planLifetime:'Premium · lifetime',
 pmLockedMonthsT:'Month comparison',pmLockedMonthsX:'Month comparison and month details are part of Premium.',
 logOlder:'Older entries with Premium',jobMorePremium:'Another employer with Premium',remPremium:'Premium',chartLocked:'More months with Premium',
-pvPremium:'Premium',pvFree:'Free',pvAria:'Premium view'
+pvPremium:'Premium',pvFree:'Free',pvAria:'Premium view',
+unsynced:'Not synced',toastUnsynced:'Not synced – will retry automatically'
 }};
 function t(k){const d=I18N[LANG]||I18N.de;return d[k]!==undefined?d[k]:(I18N.de[k]!==undefined?I18N.de[k]:k);}
 function DLOC(){return LANG==='de'?'de-AT':'en-GB';}
@@ -1380,9 +1441,11 @@ async function sbFetch(path,options={}){
   if(!options._noAuthRetry&&currentSession?.refresh_token&&currentSession.expires_at&&(currentSession.expires_at-Date.now()/1000)<REFRESH_MARGIN_S){await refreshSession();}
   const h={'apikey':SUPABASE_KEY,'Content-Type':'application/json',...options.headers};
   if(currentSession?.access_token) h['Authorization']=`Bearer ${currentSession.access_token}`;
-  let res;
-  try{res=await fetch(`${SUPABASE_URL}${path}`,{...options,headers:h});}
+  let res,ctl=null,tm=null;
+  if(options._timeoutMs&&typeof AbortController!=='undefined'){ctl=new AbortController();tm=setTimeout(()=>ctl.abort(),options._timeoutMs);} // v1.1.24.14: Zeitlimit für den Hintergrund-Sync – eine hängende Verbindung zählt wie offline
+  try{res=await fetch(`${SUPABASE_URL}${path}`,ctl?{...options,headers:h,signal:ctl.signal}:{...options,headers:h});}
   catch(netErr){const e=new Error('network');e.status=0;throw e;}
+  finally{if(tm)clearTimeout(tm);}
   // Abgelaufener Token → einmal refreshen und denselben Request wiederholen
   if(res.status===401&&!options._noAuthRetry&&currentSession?.refresh_token){
     if(await refreshSession())return sbFetch(path,{...options,_noAuthRetry:true});
@@ -1737,7 +1800,7 @@ async function resendConfirmation(){
 let _resetCooldownUntil=0;
 function showResetSent(){
   const s=document.getElementById('auth-reset-status');s.style.display='block';
-  s.innerHTML='<div style="display:flex;align-items:center;gap:8px;background:var(--ok-bg);border:1px solid var(--ok-edge);border-radius:10px;padding:10px 14px;"><span style="font-size:calc(18px*var(--dt,1));display:inline-flex;color:var(--ok-text);animation:pop .4s ease;"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.8"/></svg></span><span style="font-size:calc(13px*var(--dt,1));font-weight:600;color:var(--text);">'+esc(t('resetSentMsg'))+'</span></div>';
+  s.innerHTML='<div style="display:flex;align-items:center;gap:8px;background:var(--ok-bg);border:1px solid var(--ok-edge);border-radius:10px;padding:10px 14px;"><span style="font-size:calc(18px*var(--dt,1));display:inline-flex;color:var(--ok-text);" class="pop-in"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.8"/></svg></span><span style="font-size:calc(13px*var(--dt,1));font-weight:600;color:var(--text);">'+esc(t('resetSentMsg'))+'</span></div>';
 }
 async function handlePasswordReset(){
   const email=document.getElementById('auth-email').value.trim();
@@ -1755,12 +1818,14 @@ async function handlePasswordReset(){
 }
 
 async function handleLogout(){
-  await _commitDelete();
-  if(isGuest()){currentUser=null;shifts=[];showAuthScreen();return;}
+  const pend=_commitDelete(); // offenen Undo-Delete festschreiben (Gast: lokal · Konto: in die Queue)
+  if(isGuest()){await pend;currentUser=null;shifts=[];showAuthScreen();return;}
+  await Promise.race([Promise.resolve(pend).then(()=>flushQueue()),new Promise(r=>setTimeout(r,4000))]); // v1.1.24.14: laufenden Hintergrund-Sync kurz abwarten, damit die Abfrage unten nur echte Reste meldet
   const n=loadQueue().length;
   if(n&&!confirm(n+(n===1?t('lg1'):t('lgN'))+t('lgTail')))return;
   try{await sbFetch('/auth/v1/logout',{method:'POST'});}catch{}
   clearSession();shifts=[];
+  _syncStalled=false;clearTimeout(_retryTimer);_retryTimer=null;
   localStorage.removeItem('st_queue');localStorage.removeItem('st_shifts_cache');localStorage.removeItem(PREMIUM_KEY);_setPremiumState(null);document.getElementById('pm-pill').style.display='none';renderPlanToggle();
   cancelTrialNotifications(); // v1.1.24.11: Trial-Mitteilungen gehören zum Konto – nach dem Abmelden nicht mehr zustellen
   showAuthScreen();
@@ -2027,7 +2092,7 @@ function planLabel(){
 function renderPlanRow(){const el=document.getElementById('plan-sub');if(el)el.textContent=planLabel();}
 
 /* ---- v1.1.19.5: Arbeitgeber / Jobs (aus v1.1.19.4 gemergt, i18n-Fassung) ---- */
-let jobs=[],_jobsReady=false,_jobEndMode=false,_cmpJob='all';
+let jobs=[],_jobsReady=false,_jobEndMode=false,_cmpJob='all',_jobAnim=null; // _jobAnim (v1.1.24.14): was beim nächsten renderJobsUI einmalig eingeblendet wird ('form' | Job-ID)
 function activeJob(){return jobs.find(j=>!j.end_date)||null;}
 function _jobName(id){const j=jobs.find(x=>x.id===id);return j?j.name:null;}
 async function loadJobs(){
@@ -2071,13 +2136,14 @@ async function endJob(id){
     await sbFetch('/rest/v1/jobs?id=eq.'+encodeURIComponent(id),{method:'PATCH',headers:{'Prefer':'return=minimal'},body:JSON.stringify({end_date:end})});
     const j=jobs.find(x=>x.id===id);if(j)j.end_date=end;
     localStorage.setItem('st_jobs',JSON.stringify(jobs));
-    _jobEndMode=false;showToast(t('toastJobEnded'));
+    _jobEndMode=false;_jobAnim=id;showToast(t('toastJobEnded'));
     renderJobsUI();renderHome();if(activeTab==='months')renderMonths();planRemindersSoon();
   }catch(e){showToast(t('toastJobEndNeedsNet'));}
 }
 function _jobDateFmt(d){return d?new Date(d+'T12:00:00').toLocaleDateString(DLOC(),{day:'2-digit',month:'short',year:'numeric'}):'\u2014';}
 function renderJobsUI(){
   const sec=document.getElementById('jobs-section'),card=document.getElementById('jobs-card');
+  const an=_jobAnim;_jobAnim=null;
   if(!sec||!card)return;
   if(!_jobsReady||isGuest()){sec.style.display='none';return;}
   sec.style.display='block';
@@ -2086,9 +2152,9 @@ function renderJobsUI(){
   if(act){
     const st=_mStats(shifts.filter(s=>s.job_id===act.id));
     html+='<div class="job-row"><div class="job-info"><div class="job-name">'+esc(act.name)+'</div><div class="job-meta">'+t('jobSince')+_jobDateFmt(act.start_date)+'</div><div class="job-bal">'+st.n+(st.n===1?t('shift1'):t('shiftN'))+' \u00b7 Tip '+fmtS(st.tip)+' \u00b7 '+t('cmRevenue')+' '+fmtS(st.rev)+'</div></div>'
-      +(_jobEndMode?'':'<button class="job-btn" onclick="_jobEndMode=true;renderJobsUI()">'+t('btnEndJob')+'</button>')+'</div>';
+      +(_jobEndMode?'':'<button class="job-btn" onclick="_jobEndMode=true;_jobAnim=\'form\';renderJobsUI()">'+t('btnEndJob')+'</button>')+'</div>';
     if(_jobEndMode){
-      html+='<div class="job-form"><div style="font-size:calc(11px*var(--dt,1));color:var(--text3);font-weight:700;">'+t('lblLastDay')+'</div><input type="date" class="form-input" id="job-end-date" value="'+todayStr()+'"><div style="display:flex;gap:8px;"><button class="job-btn primary" onclick="endJob(\''+act.id+'\')">'+t('btnEndConfirm')+'</button><button class="job-btn" onclick="_jobEndMode=false;renderJobsUI()">'+t('btnCancel')+'</button></div></div>';
+      html+='<div class="job-form'+(an==='form'?' anim':'')+'"><div style="font-size:calc(11px*var(--dt,1));color:var(--text3);font-weight:700;">'+t('lblLastDay')+'</div><input type="date" class="form-input" id="job-end-date" value="'+todayStr()+'"><div style="display:flex;gap:8px;"><button class="job-btn primary" onclick="endJob(\''+act.id+'\')">'+t('btnEndConfirm')+'</button><button class="job-btn" onclick="_jobEndMode=false;renderJobsUI()">'+t('btnCancel')+'</button></div></div>';
     }
   }else if(jobs.length&&!effectivePremium()){ // v1.1.24.7: Free hat schon einen (beendeten) Job → weiterer nur mit Premium
     html+='<div class="settings-row tarif-row" onclick="openPremiumSheet(\'jobs\')"><div class="settings-row-left"><div class="settings-row-title">'+esc(t('btnCreateJob'))+'</div><div class="settings-row-sub">'+esc(t('jobMorePremium'))+'</div></div>'+upgradeBtn('jobs')+'</div>';
@@ -2101,7 +2167,7 @@ function renderJobsUI(){
   const done=jobs.filter(j=>j.end_date).sort((a,b)=>(b.end_date||'').localeCompare(a.end_date||''));
   done.forEach(j=>{
     const st=_mStats(shifts.filter(s=>s.job_id===j.id));
-    html+='<div class="job-row"><div class="job-info"><div class="job-name">'+esc(j.name)+'</div><div class="job-meta">'+_jobDateFmt(j.start_date)+' \u2013 '+_jobDateFmt(j.end_date)+'</div><div class="job-bal">'+st.n+(st.n===1?t('shift1'):t('shiftN'))+' \u00b7 Tip '+fmtS(st.tip)+' \u00b7 '+t('cmRevenue')+' '+fmtS(st.rev)+(st.n?' \u00b7 \u00d8 '+fmtS(st.avg)+t('perShift'):'')+'</div></div></div>';
+    html+='<div class="job-row'+(an===j.id?' anim':'')+'"><div class="job-info"><div class="job-name">'+esc(j.name)+'</div><div class="job-meta">'+_jobDateFmt(j.start_date)+' \u2013 '+_jobDateFmt(j.end_date)+'</div><div class="job-bal">'+st.n+(st.n===1?t('shift1'):t('shiftN'))+' \u00b7 Tip '+fmtS(st.tip)+' \u00b7 '+t('cmRevenue')+' '+fmtS(st.rev)+(st.n?' \u00b7 \u00d8 '+fmtS(st.avg)+t('perShift'):'')+'</div></div></div>';
   });
   card.innerHTML=html;
 }
@@ -2222,13 +2288,66 @@ function renderMonths(){
 
 /* ---- v1.1.24.6: Monats-Detail-Sheet (nur aus dem shifts-Array, Job-Filter = _cmpJob) ---- */
 let _mdYM=null,_mdSel=null,_mdBars=[],_mdRaf=0;
+/* ---- v1.1.24.14: Shared Layout Monats-Card ↔ Details-Sheet (View Transitions API) ----
+   Die angetippte Card wird sichtbar zum Sheet und beim Schließen wieder zur Card. view-transition-name (md-morph) sitzt
+   nur für die Dauer des Übergangs auf genau einem Element – vorher auf der Quelle, nachher auf dem Ziel – und wird danach
+   entfernt. Ohne API-Unterstützung, bei „Bewegung reduzieren“ oder wenn die Card nicht im Bild ist, bleibt die normale
+   Sheet-Animation. Dauer und Kurve stehen im CSS (--dur-morph, --ease). */
+const MD_VT='md-morph';
+let _mdVT=null;
+function _vtOK(){
+  if(typeof document.startViewTransition!=='function')return false;
+  try{return !matchMedia('(prefers-reduced-motion:reduce)').matches;}catch(e){return true;}
+}
+function _mdCard(ym){return ym?document.querySelector('#cm-list .cm-card[data-ym="'+ym+'"]'):null;}
+function _mdVTCleanup(){
+  const sh=document.getElementById('sheet-month'),ov=document.getElementById('sheet-overlay'),root=document.documentElement;
+  sh.style.viewTransitionName='';
+  document.querySelectorAll('#cm-list .cm-card').forEach(c=>{c.style.viewTransitionName='';});
+  sh.classList.remove('vt');ov.classList.remove('vt');root.classList.remove('md-vt','md-closing');
+}
+/* from = Element, das im Ausgangsbild den Namen trägt; update() baut das Zielbild und setzt den Namen dort. */
+function _mdMorph(closing,from,update){
+  const sh=document.getElementById('sheet-month'),ov=document.getElementById('sheet-overlay'),root=document.documentElement;
+  _mdVTCleanup();
+  from.style.viewTransitionName=MD_VT;
+  sh.classList.add('vt');ov.classList.add('vt'); // eigene Sheet-/Schleier-Transition aus: das Zielbild steht sofort, die Bewegung macht der Übergang
+  root.classList.add('md-vt');root.classList.toggle('md-closing',closing);
+  let vt;
+  try{vt=document.startViewTransition(update);}catch(e){_mdVTCleanup();return false;}
+  _mdVT=vt;
+  const done=()=>{if(_mdVT===vt)_mdVT=null;if(!_mdVT)_mdVTCleanup();}; // auch nach dem Sicherheitsnetz nochmal aufräumen, solange kein neuerer Übergang läuft
+  if(vt.ready)vt.ready.catch(()=>{});
+  vt.finished.then(done,done);
+  setTimeout(done,_ms('--dur-morph')+600); // Sicherheitsnetz, falls der Browser den Übergang nie abschließt
+  return true;
+}
 function openMonthDetail(ym){
   if(!requirePremium('months'))return;
   _mdYM=ym;_mdSel=null;
-  renderMonthDetail();
-  document.getElementById('sheet-overlay').classList.add('show');
-  const sh=document.getElementById('sheet-month');sh.scrollTop=0;sh.classList.add('show');
-  drawMonthDetailChart();requestAnimationFrame(drawMonthDetailChart); // nach dem Öffnen (nochmal) zeichnen, sobald die Breite feststeht
+  const sh=document.getElementById('sheet-month'),ov=document.getElementById('sheet-overlay');
+  const show=()=>{
+    renderMonthDetail();
+    ov.classList.add('show');sh.scrollTop=0;sh.classList.add('show');
+    drawMonthDetailChart(); // sofort zeichnen: beim Card→Sheet-Übergang gehört der Chart schon ins Zielbild
+  };
+  const card=_vtOK()?_mdCard(ym):null;
+  if(!(card&&_mdMorph(false,card,()=>{card.style.viewTransitionName='';sh.style.viewTransitionName=MD_VT;show();})))show();
+  requestAnimationFrame(drawMonthDetailChart); // nach dem Öffnen (nochmal) zeichnen, sobald die Breite feststeht
+}
+/* Schließen als Übergang zurück zur Card. Gibt false zurück, wenn das nicht geht – dann schließt closeSheet() wie bisher. */
+function _mdMorphClose(){
+  const sh=document.getElementById('sheet-month'),ov=document.getElementById('sheet-overlay');
+  if(!sh.classList.contains('show')||activeTab!=='months'||!_vtOK())return false;
+  const card=_mdCard(_mdYM);if(!card)return false;
+  const r=card.getBoundingClientRect();
+  if(!r.width||r.bottom<=0||r.top>=window.innerHeight)return false; // Card nicht im Bild
+  return _mdMorph(true,sh,()=>{
+    sh.style.viewTransitionName='';
+    sh.classList.remove('show','dragging');ov.classList.remove('dragging');sh.style.transform='';ov.style.opacity=''; // auch nach Swipe: Ausgangsbild war die gezogene Position
+    if(!document.querySelector('.bottom-sheet.show'))ov.classList.remove('show');
+    const c=_mdCard(_mdYM);if(c)c.style.viewTransitionName=MD_VT;
+  });
 }
 function _mdList(){return _cmpBase().filter(s=>(s.date||'').slice(0,7)===_mdYM);}
 function drawMonthChart(ym,canvas,src,sel){
@@ -2490,9 +2609,13 @@ function showSavePop(e){
   if(n>1&&+e.tip>0&&+e.tip>=Math.max.apply(null,tips))info=t('spBest');
   else{const mn=new Date(ym+'-15T12:00:00').toLocaleDateString(DLOC(),{month:'long'});info=t('spSumPre')+mn+': '+fmtS(sum)+t('spSumMid')+n+(n===1?t('shift1'):t('shiftN'));}
   document.getElementById('sp-info').textContent=info;
-  el.style.display='block';
+  _spShownAt=Date.now();el.style.display='block';
 }
 function closeSavePop(){const el=document.getElementById('save-pop');if(el)el.style.display='none';if(_rvPending){_rvPending=false;setTimeout(maybeShowReview,1500);}}
+/* v1.1.24.14: Der Pop blockiert nichts. Ein Tap irgendwo schließt ihn sofort – und wirkt trotzdem auf das, was darunter liegt
+   (Plus-Button, Tab …), weil der Schleier keine Taps abfängt. 200 ms Schonfrist gegen den zweiten Tap eines Doppeltipps auf „Speichern“. */
+let _spShownAt=0;
+document.addEventListener('click',()=>{const el=document.getElementById('save-pop');if(el&&el.style.display!=='none'&&Date.now()-_spShownAt>200)closeSavePop();},true);
 
 /* ---- v1.1.22: E-Mail-Erinnerungen (Web, gespeichert in Supabase reminder_prefs) ---- */
 let emailRem=null,_erReady=false,_erTimer=null;
@@ -2566,6 +2689,7 @@ function setSyncStatus(state,n){
 }
 function updateSyncUI(){if(isGuest())return;const n=loadQueue().length;if(n>0)setSyncStatus('pending',n);else setSyncStatus('ok');}
 
+function _ms(v){try{const s=getComputedStyle(document.documentElement).getPropertyValue(v).trim(),n=parseFloat(s);return isNaN(n)?0:(/ms$/.test(s)?n:n*1000);}catch(e){return 0;}} // v1.1.24.14: Dauer einer Motion-Variable (--dur-…) in ms
 let _toastTimer;
 function showToast(msg,duration=2200){
   const t=document.getElementById('toast');
@@ -2588,15 +2712,29 @@ function showCachedShifts(){
   if(localStorage.getItem('st_shifts_cache')===null){_setSkeleton(true);return;}
   shifts=_dropPendDel(mergePending(loadCachedShifts()));_renderShifts();
 }
-async function loadShifts(){
+/* v1.1.24.14: soft=true ist der stille Abgleich nach einem Hintergrund-Sync – er rendert nur, wenn der Server-Stand
+   wirklich von dem abweicht, was schon auf dem Bildschirm ist (kein Neuaufbau unter dem Finger, kein Offline-Toast).
+   Eine Antwort, die von einer neueren Abfrage überholt wurde, wird verworfen (sonst könnte ein alter Stand kurz einen
+   frisch gespeicherten Eintrag verdrängen). */
+let _loadSeq=0,_loadForce=false;
+function _shiftSig(){return shifts.map(s=>[s.id,s.date,+s.revenue||0,+s.tip||0,s.note||'',s.job_id||''].join('\u0001')).join('\u0002');}
+async function loadShifts(soft){
   if(isGuest()){shifts=_dropPendDel(JSON.parse(localStorage.getItem('st_guest_shifts')||'[]'));_renderShifts();return;}
   showCachedShifts();
   setSyncStatus('syncing');
-  try{const d=await sbFetch('/rest/v1/shifts?select=*&order=date.desc');shifts=_dropPendDel(mergePending(d||[]));cacheShifts();_setSkeleton(false);_renderShifts();updateSyncUI();}
-  catch(e){
-    shifts=_dropPendDel(mergePending(loadCachedShifts()));_setSkeleton(false);_renderShifts();updateSyncUI();
-    if(e.status===0){showToast(t('toastOffline'));}
-    else{setSyncStatus('error');showToast(''+mapDbError(e.message));}
+  if(soft!==true)_loadForce=true;
+  const seq=++_loadSeq;let d=null,err=null;
+  try{d=await sbFetch('/rest/v1/shifts?select=*&order=date.desc');}catch(e){err=e;}
+  if(seq!==_loadSeq)return;
+  const before=_shiftSig(),force=_loadForce||_skel;_loadForce=false;
+  shifts=_dropPendDel(mergePending(err?loadCachedShifts():(d||[])));
+  if(!err)cacheShifts();
+  _setSkeleton(false);
+  if(force||_shiftSig()!==before)_renderShifts();
+  updateSyncUI();
+  if(err){
+    if(err.status===0){if(soft!==true)showToast(t('toastOffline'));}
+    else{setSyncStatus('error');showToast(''+mapDbError(err.message));}
   }
 }
 
@@ -2608,17 +2746,17 @@ async function saveShift(data){
     stored.sort((a,b)=>b.date.localeCompare(a.date));
     localStorage.setItem('st_guest_shifts',JSON.stringify(stored));await loadShifts();return;
   }
-  // Optimistisch: sofort lokal anzeigen & cachen, dann speichern (direkt oder via Queue)
+  // v1.1.24.14 Optimistisch: lokal ändern & cachen; queueWrite legt die Op dauerhaft ab, rendert sofort und sendet im Hintergrund (kein await aufs Netz)
   if(editingShiftId){
     const id=editingShiftId,i=shifts.findIndex(s=>s.id===id);
     if(i>=0)shifts[i]={...shifts[i],...data};
-    shifts.sort((a,b)=>(b.date||'').localeCompare(a.date||''));cacheShifts();renderHome();renderLog();if(activeTab==='months')renderMonths();planRemindersSoon();
-    await queueWrite({method:'PATCH',path:`/rest/v1/shifts?id=eq.${encodeURIComponent(id)}`,headers:{'Prefer':'return=minimal'},body:data,shiftId:id},t('toastShiftUpdated'));
+    shifts.sort((a,b)=>(b.date||'').localeCompare(a.date||''));cacheShifts();
+    queueWrite({method:'PATCH',path:`/rest/v1/shifts?id=eq.${encodeURIComponent(id)}`,headers:{'Prefer':'return=minimal'},body:data,shiftId:id},t('toastShiftUpdated'));
   }else{
     // Client-UUID als Primärschlüssel: macht Insert-Retries duplikatsicher (ignore-duplicates)
     const row={...data,id:crypto.randomUUID(),user_id:currentUser.id,created_at:new Date().toISOString()};
-    shifts.unshift(row);shifts.sort((a,b)=>(b.date||'').localeCompare(a.date||''));cacheShifts();renderHome();renderLog();if(activeTab==='months')renderMonths();planRemindersSoon();
-    await queueWrite({method:'POST',path:'/rest/v1/shifts',headers:{'Prefer':'resolution=ignore-duplicates,return=minimal'},body:row,shiftId:row.id},t('toastShiftSaved'));
+    shifts.unshift(row);shifts.sort((a,b)=>(b.date||'').localeCompare(a.date||''));cacheShifts();
+    queueWrite({method:'POST',path:'/rest/v1/shifts',headers:{'Prefer':'resolution=ignore-duplicates,return=minimal'},body:row,shiftId:row.id},t('toastShiftSaved'));
   }
 }
 
@@ -2651,7 +2789,8 @@ function _commitDelete(){
     localStorage.setItem('st_guest_shifts',JSON.stringify(stored));return loadShifts();
   }
   cacheShifts();
-  return queueWrite({method:'DELETE',path:`/rest/v1/shifts?id=eq.${encodeURIComponent(id)}`,shiftId:id},null);
+  enqueue({method:'DELETE',path:`/rest/v1/shifts?id=eq.${encodeURIComponent(id)}`,shiftId:id}); // v1.1.24.14: erst dauerhaft ablegen (übersteht App-Kill), dann im Hintergrund senden
+  return flushQueue(true);
 }
 // iOS kann die App im Hintergrund beenden → offenen DELETE nicht verlieren
 document.addEventListener('visibilitychange',()=>{if(document.hidden)_commitDelete();});
@@ -2659,48 +2798,76 @@ window.addEventListener('pagehide',()=>{_commitDelete();});
 
 function enqueue(op){const q=loadQueue();q.push({qid:crypto.randomUUID(),ts:Date.now(),...op});saveQueue(q);}
 
-/* Schreibzugriff: direkt versuchen; bei fehlendem Netz, Server-5xx oder toter Session
-   in die Queue – es geht NIE ein Eintrag verloren. */
-async function queueWrite(op,okMsg){
-  // Sobald etwas in der Queue liegt, wird hinten angestellt (FIFO-Reihenfolge sichern)
-  if(loadQueue().length){enqueue(op);showToast(t('toastLocalSaved'));setTimeout(flushQueue,300);return;}
-  setSyncStatus('syncing');
-  try{
-    await sbFetch(op.path,{method:op.method,headers:op.headers,body:op.body!=null?JSON.stringify(op.body):undefined});
-    if(okMsg)showToast(okMsg);await loadShifts();
-  }catch(e){
-    if(e.status===0||e.status>=500||e.status===401){
-      enqueue(op);showToast(t('toastLocalSaved'));
-      if(!currentSession)showAuthScreen(); // 401 trotz Refresh-Versuch = Session endgültig ungültig
-      setTimeout(flushQueue,1500);
-    }else{setSyncStatus('error');showToast(''+mapDbError(e.message));await loadShifts();} // 4xx: optimistische Änderung per Server-Reload zurückrollen
-  }
+/* ---- v1.1.24.14: Optimistisches Schreiben ----
+   Neu, Bearbeiten und Löschen sind sofort im UI. Jede Op liegt ZUERST dauerhaft in der Queue (übersteht App-Kill und
+   Funkloch) und wird dann im Hintergrund gesendet – niemand wartet auf das Netz, und es geht nie ein Eintrag verloren.
+   Schlägt das Senden fehl (offline, Zeitlimit, Server-5xx, tote Session), bleibt die Op liegen: der Eintrag ist im
+   Verlauf als „nicht synchronisiert“ markiert, ein Toast meldet es, und es wird automatisch erneut versucht
+   (Backoff-Timer; dazu wie bisher: online-Event, App im Vordergrund, alle 30 s). */
+const SYNC_TIMEOUT_MS=15000,SYNC_RETRY_MS=[4000,8000,15000,30000,60000];
+let _syncStalled=loadQueue().length>0; // true = letzter Versuch fehlgeschlagen (oder Reste aus der letzten Sitzung)
+let _flushing=false,_flushP=null,_flushNotify=false,_retryTimer=null,_retryN=0;
+function _dequeue(qid){saveQueue(loadQueue().filter(o=>o.qid!==qid));}
+/* IDs der Schichten, deren Anlegen/Ändern noch nicht beim Server ist – nur gefüllt, solange der Sync hängt (im Normalfall blitzt nichts auf) */
+function _unsyncedIds(){const ids=new Set();if(_syncStalled)for(const op of loadQueue())if(op.shiftId&&op.method!=='DELETE')ids.add(op.shiftId);return ids;}
+function queueWrite(op,okMsg){
+  enqueue(op);      // 1. dauerhaft ablegen
+  _renderShifts();  // 2. sofort zeigen (Home, Verlauf, Chart, ggf. Monate)
+  if(okMsg)showToast(okMsg);
+  return flushQueue(true); // 3. senden – der Aufrufer wartet nicht darauf
 }
-
-let _flushing=false;
-async function flushQueue(){
-  if(_flushing||isGuest()||!currentSession)return;
-  const q=loadQueue();if(!q.length)return;
-  _flushing=true;setSyncStatus('syncing');let synced=0;
+function _scheduleRetry(){
+  clearTimeout(_retryTimer);
+  _retryTimer=setTimeout(()=>{_retryTimer=null;flushQueue();},SYNC_RETRY_MS[Math.min(_retryN++,SYNC_RETRY_MS.length-1)]);
+}
+/* userWrite===true: der Aufruf kommt von einer Eingabe → ein Fehlschlag wird per Toast gemeldet; stille Wiederholungen melden nichts. */
+function flushQueue(userWrite){
+  if(userWrite===true)_flushNotify=true;
+  if(_flushing)return _flushP; // die laufende Schleife liest die Queue pro Runde neu und nimmt neue Ops mit
+  if(isGuest()||!currentSession||!loadQueue().length){_flushNotify=false;return Promise.resolve();}
+  _flushing=true;
+  return _flushP=_flushRun();
+}
+async function _flushRun(){
+  clearTimeout(_retryTimer);_retryTimer=null;
+  setSyncStatus('syncing');
+  const wasStalled=_syncStalled,tried=new Set();
+  let synced=0,failed=null,rejected=null;
   try{
-    while(q.length){
-      const op=q[0];
+    for(;;){
+      // Queue pro Runde frisch lesen und gezielt per qid entfernen: eine Op, die während des Sendens dazukommt, geht so nicht verloren
+      const op=loadQueue().find(o=>!tried.has(o.qid));if(!op)break;
+      tried.add(op.qid);
       try{
-        await sbFetch(op.path,{method:op.method,headers:op.headers,body:op.body!=null?JSON.stringify(op.body):undefined});
-        q.shift();saveQueue(q);synced++;
+        await sbFetch(op.path,{method:op.method,headers:op.headers,body:op.body!=null?JSON.stringify(op.body):undefined,_timeoutMs:SYNC_TIMEOUT_MS});
+        _dequeue(op.qid);synced++;
       }catch(e){
-        if(e.status===409){q.shift();saveQueue(q);synced++;} // Duplikat = kam beim ersten Versuch schon an
-        else if(e.status===0||e.status>=500||e.status===401)break; // offline / Server down / Session tot → Rest bleibt liegen
+        if(e.status===409){_dequeue(op.qid);synced++;} // Duplikat = kam beim ersten Versuch schon an
+        else if(e.status===0||e.status>=500||e.status===401){failed=e;break;} // offline / Zeitlimit / Server down / Session tot → Rest bleibt liegen
         else{
           // dauerhafter 4xx-Fehler: aussortieren, damit die Queue nicht ewig blockiert
           console.warn('Sync-Op verworfen (HTTP '+e.status+')',op);
           try{const dead=JSON.parse(localStorage.getItem('st_dead')||'[]');dead.push({...op,error:e.status});localStorage.setItem('st_dead',JSON.stringify(dead.slice(-20)));}catch{}
-          q.shift();saveQueue(q);
+          _dequeue(op.qid);rejected=e;
         }
       }
     }
-  }finally{_flushing=false;updateSyncUI();}
-  if(synced&&!loadQueue().length){showToast(synced===1?t('synced1'):''+synced+t('syncedN'));await loadShifts();}
+  }catch(e){failed=failed||e;}
+  finally{_flushing=false;}
+  const notify=_flushNotify;_flushNotify=false;
+  if(failed){
+    _syncStalled=true;
+    if(notify){
+      if(failed.status===401&&!currentSession)showAuthScreen(); // 401 trotz Refresh-Versuch = Session endgültig ungültig
+      showToast(t('toastUnsynced'),2800);
+    }
+    _scheduleRetry();
+  }else{_syncStalled=loadQueue().length>0;_retryN=0;}
+  updateSyncUI();
+  if(wasStalled||_syncStalled)renderLog(); // Markierung „nicht synchronisiert“ setzen bzw. entfernen
+  if(rejected){setSyncStatus('error');showToast(''+mapDbError(rejected.message));}
+  else if(!failed&&wasStalled&&synced)showToast(synced===1?t('synced1'):''+synced+t('syncedN'));
+  if(!failed&&(synced||rejected))await loadShifts(true); // Server-Stand still abgleichen; eine abgelehnte (4xx) Änderung wird dabei zurückgerollt
 }
 
 function mapDbError(msg){
@@ -2721,7 +2888,7 @@ function openSheet(type){
     _fillJobSelect((activeJob()&&activeJob().id)||'');
     document.getElementById('form-submit-btn').textContent=t('btnSave');
     document.getElementById('sheet-add').classList.add('show');
-    setTimeout(()=>document.getElementById('form-revenue').focus(),350);
+    setTimeout(()=>document.getElementById('form-revenue').focus(),_ms('--dur-fast')+60); // v1.1.24.14: direkt nach dem (jetzt kurzen) Einfahren
   }
 }
 
@@ -2729,9 +2896,11 @@ function closeSheet(){
   const rv=document.getElementById('sheet-review');
   if(rv&&rv.classList.contains('show')&&!_rvHandled)_reviewSnooze(); // Overlay/Swipe = Später
   _rvHandled=false;
+  document.getElementById('entry-menu-overlay')?.remove();
+  const ae=document.activeElement;if(ae&&ae!==document.body&&ae.closest&&ae.closest('.bottom-sheet'))ae.blur(); // v1.1.24.14: Tastatur geht mit dem Sheet
+  if(_mdMorphClose())return; // v1.1.24.14: Monats-Detail wird sichtbar wieder zur Card (sonst normale Sheet-Animation)
   document.getElementById('sheet-overlay').classList.remove('show');
   document.querySelectorAll('.bottom-sheet').forEach(s=>s.classList.remove('show'));
-  document.getElementById('entry-menu-overlay')?.remove();
 }
 
 /* v1.1.24.5: Swipe-to-dismiss. Nach unten ziehen auf Handle/Titel – oder irgendwo, wenn der Inhalt
@@ -2766,9 +2935,11 @@ function initSheetSwipe(sheet){
     if(state!=='drag'){state=null;return;}
     state=null;
     const v=dy/Math.max(1,Date.now()-t0); // px/ms
+    const close=dy>100||(v>0.5&&dy>30);
+    if(close&&sheet.id==='sheet-month'&&_mdMorphClose())return; // v1.1.24.14: aus der gezogenen Position zurück zur Card (räumt die Zieh-Styles selbst auf)
     sheet.classList.remove('dragging');overlay.classList.remove('dragging');
     sheet.style.transform='';overlay.style.opacity='';
-    if(dy>100||(v>0.5&&dy>30))closeSheet();
+    if(close)closeSheet();
   }
   sheet.addEventListener('touchend',end);
   sheet.addEventListener('touchcancel',end);
@@ -2793,7 +2964,7 @@ function openFeedback(){
   const btn=document.getElementById('fb-submit-btn');btn.disabled=false;btn.textContent=t('fbSend');
   document.getElementById('sheet-overlay').classList.add('show');
   document.getElementById('sheet-feedback').classList.add('show');
-  setTimeout(()=>document.getElementById('fb-text').focus(),350);
+  setTimeout(()=>document.getElementById('fb-text').focus(),_ms('--dur-base')+60);
 }
 async function submitFeedback(){
   if(_fbSending)return;
@@ -2905,11 +3076,10 @@ async function submitShift(){
   const revenue=parseFloat(document.getElementById('form-revenue').value);
   const tip=parseFloat(document.getElementById('form-tip').value);
   const note=document.getElementById('form-note')?.value.trim()||'';
-  const btn=document.getElementById('form-submit-btn');
+  if(!document.getElementById('sheet-add').classList.contains('show'))return; // v1.1.24.14: zweiter Tap, während das Sheet schon schließt
   if(!date){showToast(t('toastPickDate'));return;}
   if(isNaN(revenue)||revenue<0){showToast(t('toastValidRevenue'));return;}
   if(isNaN(tip)||tip<0){showToast(t('toastValidTip'));return;}
-  btn.disabled=true;btn.innerHTML='<span class="spinner"></span>'+t('tSaving');
   const payload={date,revenue,tip,hours:0,note};
   if(_jobsReady){
     const w=document.getElementById('form-job-wrap'),sel=document.getElementById('form-job');
@@ -2918,9 +3088,9 @@ async function submitShift(){
     else payload.job_id=(activeJob()&&activeJob().id)||null;
   }
   const wasNew=!editingShiftId;
+  // v1.1.24.14: Sheet zu, Eintrag sichtbar, Speicher-Pop sofort – saveShift wartet nicht mehr aufs Netz, der Sync läuft im Hintergrund
   closeSheet();await saveShift(payload);
   if(wasNew){showSavePop(payload);_rvPending=true;}
-  btn.disabled=false;btn.textContent=editingShiftId?t('btnUpdate'):t('btnSave');
 }
 
 const fmtS=v=>'€'+Math.round(+v).toLocaleString(DLOC());
@@ -3024,7 +3194,15 @@ function _tabText(ctx,str,x,y){
   }
 }
 /* v1.1.24.2: Monatswechsel (0 = aktueller Monat, -1 = Vormonat ...) */
-function chartMonth(d){if(!requirePremium('chart')){_chartMonthOffset=0;return;}_chartMonthOffset=Math.min(0,_chartMonthOffset+d);_chartSelected=null;drawChart(null);}
+function chartMonth(d){
+  if(!requirePremium('chart')){_chartMonthOffset=0;return;}
+  const next=Math.min(0,_chartMonthOffset+d),changed=next!==_chartMonthOffset;
+  _chartMonthOffset=next;_chartSelected=null;drawChart(null);
+  if(changed){ // v1.1.24.14: kurzer Wisch in Blätterrichtung (--dur-fast); der neue Monat steht sofort, nur das Einblenden ist animiert
+    const w=document.querySelector('#screen-home .chart-wrap');
+    if(w){w.style.setProperty('--swap-x',(d<0?-12:12)+'px');w.classList.remove('swap');void w.offsetWidth;w.classList.add('swap');}
+  }
+}
 let _chartRaf=0;
 function _chartRedraw(){if(_chartRaf)return;_chartRaf=requestAnimationFrame(()=>{_chartRaf=0;drawChart(_chartSelected);});}
 /* v1.1.24.2: Drag-Auswahl – markiert waehrend des Ziehens den naechstgelegenen Balken */
@@ -3076,13 +3254,14 @@ function renderLog(){
   const olderHidden=!effectivePremium()&&(histFilter==='all'?shifts.some(s=>dateInt(s.date)<cutoff):histFilter==='month'?shifts.some(s=>dateInt(s.date)<cutoff&&(s.date||'').slice(0,7)===curM):false);
   const moreRow=olderHidden?'<div class="log-more" role="button" onclick="openPremiumSheet(\'history\')"><span class="log-more-l"><span class="pm-lock">'+LOCK_SVG+'</span>'+esc(t('logOlder'))+'</span>'+upgradeBtn('history')+'</div>':'';
   if(!filtered.length){list.innerHTML='<div class="empty"><span class="empty-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg></span><span class="empty-txt">'+esc(t('emptyLog'))+'</span></div>'+moreRow;return;}
+  const uns=_unsyncedIds(); // v1.1.24.14: Einträge, deren Sync gerade hängt
   list.innerHTML=filtered.map(s=>{
-    const pct=+s.revenue>0?` · ${(+s.tip/+s.revenue*100).toFixed(1)}%`:'';
-    return `<div class="log-item">
+    const pct=+s.revenue>0?` · ${(+s.tip/+s.revenue*100).toFixed(1)}%`:'',un=uns.has(s.id);
+    return `<div class="log-item${un?' unsynced':''}">
       <div class="log-item-dot"></div>
       <div class="log-item-body">
         <div class="log-item-top"><span class="log-item-date">${fmtDateShort(s.date)}</span><span class="log-item-rev">${fmtS(s.revenue||0)}</span></div>
-        <div class="log-item-chips"><span class="log-chip chip-tip">Tip ${fmtF(s.tip||0)}${pct}</span>${(effectivePremium()&&jobs.length&&s.job_id&&_jobName(s.job_id))?`<span class="log-chip" style="background:rgba(var(--overlay-rgb),.07);color:var(--text2);">${esc(_jobName(s.job_id))}</span>`:''}${s.note?`<span class="log-chip" style="background:rgba(var(--overlay-rgb),.07);color:var(--text2);">${esc(s.note.substring(0,20))}</span>`:''}</div>
+        <div class="log-item-chips"><span class="log-chip chip-tip">Tip ${fmtF(s.tip||0)}${pct}</span>${(effectivePremium()&&jobs.length&&s.job_id&&_jobName(s.job_id))?`<span class="log-chip" style="background:rgba(var(--overlay-rgb),.07);color:var(--text2);">${esc(_jobName(s.job_id))}</span>`:''}${s.note?`<span class="log-chip" style="background:rgba(var(--overlay-rgb),.07);color:var(--text2);">${esc(s.note.substring(0,20))}</span>`:''}${un?`<span class="log-chip chip-unsynced">${esc(t('unsynced'))}</span>`:''}</div>
       </div>
       <button class="log-item-menu" onclick="showEntryMenu(event,'${s.id}')">⋮</button>
     </div>`;
@@ -3144,6 +3323,7 @@ function _applyTheme(m){var sd=matchMedia("(prefers-color-scheme:dark)").matches
    Begrenzt auf 1–1.35; wo -apple-system-body nicht unterstützt wird, bleibt alles wie bisher. */
 function _applyDynType(){try{if(!(window.CSS&&CSS.supports&&CSS.supports("font","-apple-system-body")))return;var p=document.createElement("span");p.style.cssText="font:-apple-system-body;position:absolute;visibility:hidden;";p.textContent="M";document.body.appendChild(p);var px=parseFloat(getComputedStyle(p).fontSize);p.remove();if(px>0)document.documentElement.style.setProperty("--dt",Math.min(1.35,Math.max(1,px/17)).toFixed(3));}catch(e){}}
 _applyDynType();document.addEventListener("visibilitychange",function(){if(!document.hidden)_applyDynType();});
+document.addEventListener('touchstart',function(){},{passive:true}); // v1.1.24.14: iOS-WebViews zeigen :active (Druck-Feedback) nur, wenn es einen Touch-Listener gibt
 if('serviceWorker'in navigator&&location.protocol!=='capacitor:'){window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{});});}
 </script>
 
