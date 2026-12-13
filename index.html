@@ -2025,7 +2025,7 @@ function openPremiumSheet(from){
    Aktiv wird der Kauf erst, wenn RC_API_KEY gesetzt UND das Plugin im iOS-Projekt installiert ist – bis dahin (und im Web)
    zeigt der Button weiter den Hinweis-Toast. RC_API_KEY ist der öffentliche iOS-SDK-Key (beginnt mit appl_), kein Geheimnis.
    Nach dem Kauf: Status sofort lokal setzen (_rcApply); die Wahrheit in public.profiles schreibt der Webhook (Edge Function rc-webhook). */
-const RC_API_KEY='';            // TODO Launch: öffentlicher RevenueCat-iOS-Key
+const RC_API_KEY='appl_QhorBmtCarqvXiNCQNTolJCHSyA'; // öffentlicher RevenueCat-iOS-Key (App „TipLog (App Store)“)
 const RC_ENTITLEMENT='premium'; // Name des Entitlements in RevenueCat
 let _rcDone=false,_rcUid=null,_pwBusy=false;
 function _RC(){try{return (IS_NATIVE&&RC_API_KEY&&window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.Purchases)||null;}catch(e){return null;}}
