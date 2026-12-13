@@ -509,7 +509,7 @@ button,input,select,textarea{font-family:inherit;}
 .pw-head.stuck{border-bottom-color:var(--border);}
 .pw-head .sheet-handle{position:absolute;top:10px;left:50%;margin:0 0 0 -18px;}
 .pw-status{flex:1;min-width:0;font-size:calc(11px*var(--dt,1));font-weight:800;letter-spacing:1.1px;text-transform:uppercase;color:var(--accent-l);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums;}
-.pw-h{font-size:calc(27px*var(--dt,1));font-weight:900;letter-spacing:-.7px;line-height:1.12;margin:10px 0 20px;text-wrap:balance;}
+.pw-h{font-size:calc(32px*var(--dt,1));font-weight:900;letter-spacing:-1px;line-height:1.08;margin:12px 0 22px;text-wrap:balance;}
 .pw-outs{display:flex;flex-direction:column;gap:15px;margin-bottom:22px;}
 .pw-out{display:flex;align-items:flex-start;gap:12px;}
 .pw-out-ico{flex:none;width:36px;height:36px;border-radius:11px;background:var(--surface2);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;color:var(--accent-l);}
@@ -537,9 +537,15 @@ button,input,select,textarea{font-family:inherit;}
 .pw-legal{font-size:calc(12px*var(--dt,1));color:var(--text2);line-height:1.55;text-align:center;margin:10px 6px 0;text-wrap:balance;}
 .pw-legal a{color:var(--accent-l);text-decoration:underline;cursor:pointer;}
 .pw-legal span{display:block;margin-bottom:6px;}
+.pw-legal a+a{margin-left:18px;}
+.pw-plan-wide{grid-column:1/-1;min-height:0;}
+#sheet-premium{padding-bottom:0;} /* unterer Abstand kommt von .pw-end bzw. der Kauf-Leiste */
+.pw-end{height:max(var(--sab),24px);}
+.pw-bar{position:sticky;bottom:0;z-index:2;margin:0 -20px;padding:12px 20px max(var(--sab),14px);background:var(--surface);border-top:1px solid var(--border);}
+.pw-bill{font-size:calc(12px*var(--dt,1));color:var(--text2);line-height:1.45;text-align:center;margin:8px 4px 0;font-variant-numeric:tabular-nums;text-wrap:balance;}
 .pw-social{margin-top:30px;}
 .pw-faq{background:var(--surface2);border:1px solid var(--border);border-radius:16px;overflow:hidden;margin-bottom:20px;}
-.pw-q+.pw-q{border-top:1px dashed var(--border2);}
+.pw-q{border-bottom:1px dashed var(--border2);}.pw-q:last-child{border-bottom:none;}
 .pw-q-btn{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:52px;padding:12px 14px 12px 16px;background:none;border:none;color:var(--text);font-family:'Figtree',sans-serif;font-size:calc(14px*var(--dt,1));font-weight:700;line-height:1.35;text-align:left;cursor:pointer;-webkit-appearance:none;appearance:none;}
 .pw-q-btn .ico{flex:none;width:16px;height:16px;color:var(--text3);transition:transform var(--dur-base) var(--ease);}
 .pw-q.open .pw-q-btn .ico{transform:rotate(180deg);}
@@ -1061,7 +1067,6 @@ html.md-vt::view-transition-old(root),html.md-vt::view-transition-new(root){anim
       <div><div class="pw-out-t" data-i18n="pwO3t">Dein Verlauf über Jahre.</div><div class="pw-out-s" data-i18n="pwO3s">Vergleiche Arbeitgeber, auch nach dem Jobwechsel.</div></div>
     </div>
   </div>
-  <button type="button" class="pw-cta pw-buy" data-i18n="pwCta" onclick="startPurchase(_pwPlan)">Premium holen</button>
 
   <!-- b) Preise: Jahr vorausgewählt und hervorgehoben -->
   <div class="pw-sec pw-buy" id="pw-plans-lbl" data-i18n="pwPlans">Tarife</div>
@@ -1078,9 +1083,14 @@ html.md-vt::view-transition-old(root),html.md-vt::view-transition-new(root){anim
       <span class="pw-plan-price"><span class="pw-plan-amt" data-i18n="pwMonthAmt">4,99 €</span><span class="pw-plan-per" data-i18n="pwMonthPer">/ Monat</span></span>
       <span class="pw-radio" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><path d="M6 12.5l4 4 8-9"/></svg></span>
     </button>
+    <!-- v1.1.24.14: Lifetime nur im Web (.pw-web). In der iOS-App nie sichtbar und nie wählbar (Apple-Regeln). -->
+    <button type="button" class="pw-plan pw-plan-wide pw-web" role="radio" aria-checked="false" data-plan="life" onclick="selectPlan('life')">
+      <span class="pw-plan-name" data-i18n="pwLife">Lifetime</span>
+      <span class="pw-plan-price"><span class="pw-plan-amt" data-i18n="pwLifeAmt">50 €</span><span class="pw-plan-per" data-i18n="pwLifePer">einmalig</span></span>
+      <span class="pw-plan-sub" data-i18n="pwLifeSub">Einmal zahlen, für immer Premium. Alle künftigen Funktionen inklusive.</span>
+      <span class="pw-radio" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><path d="M6 12.5l4 4 8-9"/></svg></span>
+    </button>
   </div>
-  <p class="pw-note pw-buy" data-i18n="pwTrialNote">14 Tage Premium gratis ab Registrierung. Danach gratis weiter, nichts wird automatisch abgebucht.</p>
-  <button type="button" class="pw-cta pw-buy" data-i18n="pwCta" onclick="startPurchase(_pwPlan)">Premium holen</button>
 
   <!-- c) Social Proof: bewusst leer und über SHOW_SOCIAL_PROOF (JS) komplett ausgeblendet. Keine Platzhalter. -->
   <div class="pw-social" id="pw-social" style="display:none;"></div>
@@ -1088,18 +1098,22 @@ html.md-vt::view-transition-old(root),html.md-vt::view-transition-new(root){anim
   <!-- d) FAQ (Akkordeon) -->
   <div class="pw-sec" data-i18n="pwFaq">Häufige Fragen</div>
   <div class="pw-faq" id="pw-faq">
-    <div class="pw-q"><button type="button" class="pw-q-btn" id="pw-q1" aria-expanded="false" aria-controls="pw-a1" onclick="toggleFaq(this)"><span data-i18n="pwQ1">Was passiert nach den 14 Tagen?</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="pw-a" id="pw-a1" role="region" aria-labelledby="pw-q1"><div class="pw-a-in"><p data-i18n="pwA1">Nichts wird abgebucht. Du landest im Gratis-Tarif und deine Einträge bleiben erhalten.</p></div></div></div>
-    <div class="pw-q"><button type="button" class="pw-q-btn" id="pw-q2" aria-expanded="false" aria-controls="pw-a2" onclick="toggleFaq(this)"><span data-i18n="pwQ2">Werde ich vor dem Ende erinnert?</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="pw-a" id="pw-a2" role="region" aria-labelledby="pw-q2"><div class="pw-a-in"><p data-i18n="pwA2">Ja, zweimal: 3 Tage und 1 Tag vorher.</p></div></div></div>
+    <div class="pw-q pw-trialq"><button type="button" class="pw-q-btn" id="pw-q1" aria-expanded="false" aria-controls="pw-a1" onclick="toggleFaq(this)"><span data-i18n="pwQ1">Was passiert nach den 14 Tagen?</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="pw-a" id="pw-a1" role="region" aria-labelledby="pw-q1"><div class="pw-a-in"><p data-i18n="pwA1">Nichts wird abgebucht. Du landest im Gratis-Tarif und deine Einträge bleiben erhalten.</p></div></div></div>
+    <div class="pw-q pw-trialq"><button type="button" class="pw-q-btn" id="pw-q2" aria-expanded="false" aria-controls="pw-a2" onclick="toggleFaq(this)"><span data-i18n="pwQ2">Werde ich vor dem Ende erinnert?</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="pw-a" id="pw-a2" role="region" aria-labelledby="pw-q2"><div class="pw-a-in"><p data-i18n="pwA2">Ja, zweimal: 3 Tage und 1 Tag vorher.</p></div></div></div>
     <div class="pw-q"><button type="button" class="pw-q-btn" id="pw-q3" aria-expanded="false" aria-controls="pw-a3" onclick="toggleFaq(this)"><span data-i18n="pwQ3">Kann ich jederzeit kündigen?</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="pw-a" id="pw-a3" role="region" aria-labelledby="pw-q3"><div class="pw-a-in"><p data-i18n="pwA3">Ja, in den iPhone-Einstellungen unter Abos. Premium läuft dann bis zum Ende des bezahlten Zeitraums.</p></div></div></div>
     <div class="pw-q"><button type="button" class="pw-q-btn" id="pw-q4" aria-expanded="false" aria-controls="pw-a4" onclick="toggleFaq(this)"><span data-i18n="pwQ4">Bekomme ich mein Geld zurück?</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="pw-a" id="pw-a4" role="region" aria-labelledby="pw-q4"><div class="pw-a-in"><p data-i18n="pwA4">Erstattungen laufen über Apple, den Antrag stellst du direkt dort.</p></div></div></div>
     <div class="pw-q"><button type="button" class="pw-q-btn" id="pw-q5" aria-expanded="false" aria-controls="pw-a5" onclick="toggleFaq(this)"><span data-i18n="pwQ5">Für wen lohnt sich Premium?</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="pw-a" id="pw-a5" role="region" aria-labelledby="pw-q5"><div class="pw-a-in"><p data-i18n="pwA5">Für alle, die regelmäßig im Service arbeiten und ihr Trinkgeld über Monate und Arbeitgeber hinweg vergleichen wollen.</p></div></div></div>
   </div>
-  <button type="button" class="pw-cta pw-buy" data-i18n="pwCta" onclick="startPurchase(_pwPlan)">Premium holen</button>
   <!-- v1.1.24.14: Pflichtangaben für Abos (App-Review): Wiederherstellen + Verlängerungs-Hinweis nur nativ (.pw-native), Rechtstexte immer -->
   <button type="button" class="pw-restore pw-buy pw-native" data-i18n="pwRestore" onclick="restorePurchases()">Käufe wiederherstellen</button>
   <p class="pw-legal"><span class="pw-buy pw-native" data-i18n="pwRenew">Das Abo verlängert sich automatisch, bis du es kündigst. Die Zahlung läuft über deinen Apple-Account.</span>
-    <a class="hit-link" onclick="pwLegal('agb')" data-i18n="terms">Nutzungsbedingungen</a> · <a class="hit-link" onclick="pwLegal('datenschutz')" data-i18n="privacy">Datenschutz</a></p>
-  <div style="height:16px;"></div>
+    <a class="hit-link" onclick="pwLegal('agb')" data-i18n="terms">Nutzungsbedingungen</a><a class="hit-link" onclick="pwLegal('datenschutz')" data-i18n="privacy">Datenschutz</a></p>
+  <div class="pw-end"></div>
+  <!-- v1.1.24.14: EIN Kauf-Knopf, fest am unteren Rand des Sheets. Die Zeile darunter sagt, was genau abgebucht wird (je nach gewähltem Tarif). -->
+  <div class="pw-bar pw-buy">
+    <button type="button" class="pw-cta" data-i18n="pwCta" onclick="startPurchase(_pwPlan)">Premium holen</button>
+    <p class="pw-bill" id="pw-bill"></p>
+  </div>
 </div>
 
 <!-- FEEDBACK SHEET -->
@@ -1260,13 +1274,14 @@ pwO3t:'Dein Verlauf über Jahre.',pwO3s:'Vergleiche Arbeitgeber, auch nach dem J
 pwCta:'Premium holen',pwPlans:'Tarife',pwFaq:'Häufige Fragen',
 pwYear:'Jahr',pwYearAmt:'29,99 €',pwYearPer:'/ Jahr',pwSave:'Spare 50 %',pwYearSub:'entspricht 2,50 € / Monat',
 pwMonth:'Monat',pwMonthAmt:'4,99 €',pwMonthPer:'/ Monat',
-pwTrialNote:'14 Tage Premium gratis ab Registrierung. Danach gratis weiter, nichts wird automatisch abgebucht.',
 pwQ1:'Was passiert nach den 14 Tagen?',pwA1:'Nichts wird abgebucht. Du landest im Gratis-Tarif und deine Einträge bleiben erhalten.',
 pwQ2:'Werde ich vor dem Ende erinnert?',pwA2:'Ja, zweimal: 3 Tage und 1 Tag vorher.',
 pwQ3:'Kann ich jederzeit kündigen?',pwA3:'Ja, in den iPhone-Einstellungen unter Abos. Premium läuft dann bis zum Ende des bezahlten Zeitraums.',
 pwQ4:'Bekomme ich mein Geld zurück?',pwA4:'Erstattungen laufen über Apple, den Antrag stellst du direkt dort.',
 pwQ5:'Für wen lohnt sich Premium?',pwA5:'Für alle, die regelmäßig im Service arbeiten und ihr Trinkgeld über Monate und Arbeitgeber hinweg vergleichen wollen.',
-pwStubToast:'Kauf kommt mit dem App-Store-Start',
+pwStubToast:'Kauf kommt mit dem App-Store-Start',pwStubWeb:'Der Kauf im Web kommt in Kürze',
+pwLife:'Lifetime',pwLifeAmt:'50 €',pwLifePer:'einmalig',pwLifeSub:'Einmal zahlen, für immer Premium. Alle künftigen Funktionen inklusive.',
+pwBillYear:'29,99 € pro Jahr. Wird sofort abgebucht, jederzeit kündbar.',pwBillMonth:'4,99 € pro Monat. Wird sofort abgebucht, jederzeit kündbar.',pwBillLife:'50 € einmalig. Kein Abo, keine Verlängerung.',
 pwRestore:'Käufe wiederherstellen',pwRenew:'Das Abo verlängert sich automatisch, bis du es kündigst. Die Zahlung läuft über deinen Apple-Account.',
 pwOk:'Premium ist aktiv. Danke!',pwErr:'Kauf nicht möglich. Bitte versuch es später noch einmal.',pwRestoreOk:'Premium wiederhergestellt.',pwRestoreNone:'Kein aktives Abo zu diesem Apple-Account gefunden.',
 trN3:'Noch 3 Tage Premium. Danach geht\'s gratis weiter, Monate-Tab und Verlauf sind dann gesperrt.',
@@ -1383,13 +1398,14 @@ pwO3t:'Your history over years.',pwO3s:'Compare employers, even after you switch
 pwCta:'Get Premium',pwPlans:'Plans',pwFaq:'Common questions',
 pwYear:'Year',pwYearAmt:'€29.99',pwYearPer:'/ year',pwSave:'Save 50%',pwYearSub:'equals €2.50 / month',
 pwMonth:'Month',pwMonthAmt:'€4.99',pwMonthPer:'/ month',
-pwTrialNote:'14 days of Premium free from sign-up. After that you continue for free, nothing is charged automatically.',
 pwQ1:'What happens after the 14 days?',pwA1:'Nothing is charged. You move to the free plan and your entries are kept.',
 pwQ2:'Will I be reminded before it ends?',pwA2:'Yes, twice: 3 days and 1 day before.',
 pwQ3:'Can I cancel anytime?',pwA3:'Yes, in iPhone Settings under Subscriptions. Premium then runs until the end of the paid period.',
 pwQ4:'Can I get my money back?',pwA4:'Refunds are handled by Apple, you submit the request directly there.',
 pwQ5:'Who is Premium worth it for?',pwA5:'For everyone who works in service regularly and wants to compare their tips across months and employers.',
-pwStubToast:'Purchases arrive with the App Store launch',
+pwStubToast:'Purchases arrive with the App Store launch',pwStubWeb:'Purchases on the web are coming soon',
+pwLife:'Lifetime',pwLifeAmt:'€50',pwLifePer:'one-time',pwLifeSub:'Pay once, Premium forever. All future features included.',
+pwBillYear:'€29.99 per year. Charged right away, cancel anytime.',pwBillMonth:'€4.99 per month. Charged right away, cancel anytime.',pwBillLife:'€50 one-time. No subscription, no renewal.',
 pwRestore:'Restore purchases',pwRenew:'The subscription renews automatically until you cancel. Payment is charged to your Apple account.',
 pwOk:'Premium is active. Thank you!',pwErr:'Purchase not possible. Please try again later.',pwRestoreOk:'Premium restored.',pwRestoreNone:'No active subscription found for this Apple account.',
 trN3:'3 days of Premium left. After that you continue for free, the Months tab and history will then be locked.',
@@ -1989,8 +2005,9 @@ function renderUpgradeUI(){
 const SHOW_SOCIAL_PROOF=false; // Block c) im Sheet: bleibt leer und unsichtbar, bis es echte Stimmen gibt
 let _pmFrom=null,_pwPlan='year'; // _pwPlan: 'year' | 'month' – Jahr ist vorausgewählt
 function _isPaidPremium(){return effectivePremium()&&app.source!=='trial';} // gekauft / lebenslang / manuell – alles außer Testphase (Gratis-Ansicht: zeigt das Sheet wie bei einem Gratis-Konto)
-function selectPlan(p){
-  _pwPlan=p==='month'?'month':'year';
+function selectPlan(p){ // 'life' gibt es nur im Web
+  _pwPlan=p==='month'?'month':(p==='life'&&!IS_NATIVE?'life':'year');
+  const bill=document.getElementById('pw-bill');if(bill)bill.textContent=t(_pwPlan==='month'?'pwBillMonth':_pwPlan==='life'?'pwBillLife':'pwBillYear');
   document.querySelectorAll('#sheet-premium .pw-plan').forEach(b=>{
     const on=b.getAttribute('data-plan')===_pwPlan;
     b.classList.toggle('on',on);b.setAttribute('aria-checked',on?'true':'false');
@@ -2007,7 +2024,9 @@ function _closeFaq(){
 function _renderPremiumSheet(){
   const paid=_isPaidPremium();
   document.getElementById('pw-status').textContent=effectivePremium()?planLabel():t('pmTitle');
-  document.querySelectorAll('#sheet-premium .pw-buy').forEach(el=>{el.style.display=(paid||(el.classList.contains('pw-native')&&!IS_NATIVE))?'none':'';}); // bezahltes Premium: keine Preise, kein CTA; .pw-native nur in der iOS-App
+  document.querySelectorAll('#sheet-premium .pw-buy').forEach(el=>{el.style.display=(paid||(el.classList.contains('pw-native')&&!IS_NATIVE))?'none':'';});
+  document.querySelectorAll('#sheet-premium .pw-web').forEach(el=>{el.style.display=(paid||IS_NATIVE)?'none':'';}); // Lifetime: nur Web
+  const inTrial=app.premium&&app.source==='trial';document.querySelectorAll('#sheet-premium .pw-trialq').forEach(el=>{el.style.display=inTrial?'':'none';}); // Fragen zur Testphase nur währenddessen // bezahltes Premium: keine Preise, kein CTA; .pw-native nur in der iOS-App
   document.getElementById('pw-social').style.display=SHOW_SOCIAL_PROOF?'':'none';
   selectPlan(_pwPlan);
 }
@@ -2047,9 +2066,10 @@ function _rcApply(info){
 function _rcCancelled(e){return !!(e&&(e.userCancelled||e.code==='1'||e.code===1||(e.data&&e.data.userCancelled)||/cancel/i.test(e.message||'')));}
 function _pwSetBusy(on){_pwBusy=on;document.querySelectorAll('#sheet-premium .pw-cta,#sheet-premium .pw-restore').forEach(b=>{b.disabled=on;});}
 async function startPurchase(plan){
-  plan=plan==='month'?'month':'year';
+  plan=plan==='month'?'month':(plan==='life'&&!IS_NATIVE?'life':'year');
   app.lastPurchasePlan=plan; // später für Analytics
   if(_pwBusy)return;
+  if(!IS_NATIVE){showToast(t('pwStubWeb'),2600);return;} // Web: Stripe-Kauf (Jahr, Monat, Lifetime) folgt
   if(!_RC()){showToast(t('pwStubToast'),2600);return;}
   _pwSetBusy(true);
   try{
