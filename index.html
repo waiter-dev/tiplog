@@ -280,6 +280,35 @@ button,[role=button],.topbar-avatar,.settings-row,.pm-blur-in{transition:var(--p
 .detail-item:nth-last-child(-n+2){border-bottom:none;}
 .detail-item-label{font-size:calc(11px*var(--dt,1));color:var(--text3);text-transform:uppercase;letter-spacing:0.5px;font-weight:700;margin-bottom:4px;}
 .detail-item-val{font-size:calc(17px*var(--dt,1));font-weight:900;font-family:'DM Mono',monospace;}
+/* v1.1.24.15: Antippbar sind genau die acht Kacheln der Details-Karte und die Zeile „Auswertung öffnen“ im Chart.
+   Erkennbar nach Apples Regeln für Bedienelemente: eigene Form (abgesetzte Fläche), Akzentfarbe am Pfeil, mindestens 44 pt hoch,
+   sichtbare Reaktion beim Drücken. Die vier Karten darüber sind reine Anzeige: keine Form, kein Pfeil, keine Akzentfarbe am Rand. */
+.details-hint{padding:10px 16px 0;font-size:calc(12px*var(--dt,1));color:var(--text2);font-weight:600;}
+.details-grid{gap:8px;padding:12px;}
+.details-grid .detail-item.st-tap{position:relative;min-height:64px;padding:12px 34px 12px 14px;border:1px solid var(--border2);border-radius:14px;background:var(--surface2);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform var(--dur-fast) var(--ease),background var(--dur-fast) var(--ease);}
+.details-grid .detail-item.st-tap::after{content:'';position:absolute;right:13px;top:50%;width:9px;height:9px;margin-top:-5px;border-right:2.5px solid var(--accent-l);border-top:2.5px solid var(--accent-l);border-radius:1px;transform:rotate(45deg);}
+.details-grid .detail-item.st-tap:active{transform:scale(.97);background:var(--surface3);}
+.details-grid .detail-item.st-tap:focus-visible,.chart-more:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+.detail-item-note{display:block;font-family:'Figtree',sans-serif;font-size:calc(11px*var(--dt,1));font-weight:600;color:var(--text2);margin-top:2px;}
+.chart-more{display:flex;align-items:center;justify-content:space-between;gap:10px;width:calc(100% + 32px);min-height:48px;margin:12px -16px -16px;padding:0 16px;border:none;border-top:1px solid var(--border);background:transparent;color:var(--accent-l);font-family:'Figtree',sans-serif;font-size:calc(14px*var(--dt,1));font-weight:700;text-align:left;cursor:pointer;-webkit-appearance:none;appearance:none;-webkit-tap-highlight-color:transparent;transition:background var(--dur-fast) var(--ease);}
+.chart-more::after{content:'';flex:none;width:9px;height:9px;margin-right:3px;border-right:2.5px solid var(--accent-l);border-top:2.5px solid var(--accent-l);border-radius:1px;transform:rotate(45deg);}
+.chart-more:active{background:var(--surface2);}
+.st-hero{margin:2px 0 14px;}
+.st-hero-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+.st-hero-val{font-family:'DM Mono',monospace;font-size:calc(40px*var(--dt,1));font-weight:900;letter-spacing:-1.5px;line-height:1.05;font-variant-numeric:tabular-nums;}
+.st-hero-note{font-size:calc(13px*var(--dt,1));color:var(--text2);font-weight:600;margin-top:4px;font-variant-numeric:tabular-nums;}
+.st-hero-note:empty{display:none;}
+.st-ranges{display:flex;gap:6px;overflow-x:auto;margin:0 -20px 14px;padding:0 20px;scrollbar-width:none;-webkit-overflow-scrolling:touch;}
+.st-ranges::-webkit-scrollbar{display:none;}
+.st-ranges .filter-btn{flex:none;min-height:36px;padding:7px 13px;font-size:calc(12px*var(--dt,1));white-space:nowrap;}
+.st-ranges .filter-btn.active{background:var(--accent);border-color:var(--accent);color:var(--on-accent);}
+.st-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px;}
+.st-unit{font-size:calc(11px*var(--dt,1));color:var(--text3);text-transform:uppercase;letter-spacing:.5px;font-weight:700;}
+.st-chart-wrap{height:190px;margin:0 -4px 14px;}
+.st-empty{display:none;padding:36px 12px;text-align:center;color:var(--text2);font-size:calc(14px*var(--dt,1));font-weight:600;background:var(--surface2);border:1px dashed var(--border2);border-radius:14px;margin-bottom:14px;}
+.md-cell.st-wide{grid-column:1/-1;}
+.md-cell.st-wide .md-val{white-space:normal;font-family:inherit;font-size:calc(14px*var(--dt,1));font-weight:600;letter-spacing:0;line-height:1.4;}
+.st-edit{display:block;width:100%;min-height:46px;margin-top:4px;border-radius:14px;border:1px solid var(--border2);background:var(--surface2);color:var(--text);font-family:'Figtree',sans-serif;font-size:calc(14px*var(--dt,1));font-weight:700;cursor:pointer;-webkit-appearance:none;appearance:none;}
 
 /* v1.1.19 Hell-Feinschliff */.tip-hero-amount,.chart-total,.tip-pct-badge,.chip-tip,.log-item-rev,.col-purple,.col-green,.col-yellow{color:var(--text);}.topbar-title{color:var(--accent-l);}.seg{display:flex;gap:3px;background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:3px;}.seg button{flex:1;padding:9px 6px;border:none;background:transparent;color:var(--text2);font-family:'Figtree',sans-serif;font-size:calc(12px*var(--dt,1));font-weight:700;border-radius:8px;cursor:pointer;transition:all var(--dur-fast) var(--ease),var(--press);letter-spacing:.3px;}.seg button.on{background:var(--surface);color:var(--text);box-shadow:0 1px 3px rgba(0,0,0,.12);}
 /* Monatsvergleich */
@@ -492,11 +521,11 @@ button,input,select,textarea{font-family:inherit;}
 .log-more{justify-content:space-between;text-align:left;}
 .log-more-l{display:inline-flex;align-items:center;gap:8px;}
 .pm-blur{position:relative;}
-.pm-blur .chart-wrap,.pm-blur .legend-item,.pm-blur .chart-nav,.pm-blur .chart-total,.pm-blur .details-toggle,.pm-blur .details-grid{filter:blur(6px);pointer-events:none;-webkit-user-select:none;user-select:none;}
-.pm-blur-ov{position:absolute;inset:0;z-index:3;display:flex;align-items:center;justify-content:center;cursor:pointer;background:rgba(var(--scrim-rgb),.04);-webkit-tap-highlight-color:transparent;}
+.pm-blur .chart-wrap,.pm-blur .legend-item,.pm-blur .chart-more,.pm-blur .details-hint,.pm-blur .chart-nav,.pm-blur .chart-total,.pm-blur .details-toggle,.pm-blur .details-grid{filter:blur(6px);transform:translateZ(0);pointer-events:none;-webkit-user-select:none;user-select:none;} /* v1.1.24.16: translateZ(0) = eigene Ebene. Ohne sie zeichnet iOS beim Druck auf Upgrade nur das Rechteck unter Schloss und Knopf neu und schneidet den Weichzeichner dort hart ab (sichtbarer Kasten). */
+.pm-blur-ov{position:absolute;inset:0;z-index:3;transform:translateZ(0);display:flex;align-items:center;justify-content:center;cursor:pointer;background:rgba(var(--scrim-rgb),.04);-webkit-tap-highlight-color:transparent;}
 .pm-blur-in{display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:28px;}
 .pm-blur-box{position:relative;}
-.pm-blur-content{filter:blur(6px);pointer-events:none;-webkit-user-select:none;user-select:none;}
+.pm-blur-content{filter:blur(6px);transform:translateZ(0);pointer-events:none;-webkit-user-select:none;user-select:none;}
 .pm-blur-box>.pm-blur-ov{align-items:flex-start;}
 .pm-blur-box .pm-blur-in{position:sticky;top:calc(var(--sat) + var(--topbh) + 90px);margin-top:70px;max-width:260px;text-align:center;}
 .pm-blur-txt{font-size:calc(13px*var(--dt,1));font-weight:700;color:var(--text);line-height:1.45;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:8px 12px;}
@@ -779,6 +808,7 @@ html.md-vt::view-transition-old(root),html.md-vt::view-transition-new(root){anim
       </div>
       <div class="chart-wrap"><canvas id="mainChart" style="cursor:pointer;"></canvas></div>
       <div class="legend-item"><div class="legend-dot" style="background:var(--accent)"></div><span data-i18n="chartLegend">Trinkgeld · antippen für Details</span></div>
+      <button type="button" class="chart-more" id="chart-more" data-i18n="chartMore" onclick="openStat('chartTip')">Auswertung öffnen</button>
     </div>
     <div class="details-card">
       <div class="details-hdr">
@@ -788,15 +818,16 @@ html.md-vt::view-transition-old(root),html.md-vt::view-transition-new(root){anim
           <button class="dtoggle" id="dtoggle-all" data-i18n="dtAll" onclick="setDetailsPeriod('all')">Gesamt</button>
         </div>
       </div>
+      <div class="details-hint" data-i18n="detailsHint">Tippe auf eine Kachel für Verlauf und Tag</div>
       <div class="details-grid">
-        <div class="detail-item"><div class="detail-item-label" data-i18n="dTotalRev">Gesamtumsatz</div><div class="detail-item-val col-green" id="d-umsatz">€0</div></div>
-        <div class="detail-item"><div class="detail-item-label" data-i18n="dTipTotal">Tip gesamt</div><div class="detail-item-val col-purple" id="d-tip">€0</div></div>
-        <div class="detail-item"><div class="detail-item-label" data-i18n="dTipPct">Ø Tip %</div><div class="detail-item-val col-purple" id="d-tip-pct">0.0%</div></div>
-        <div class="detail-item"><div class="detail-item-label" data-i18n="dBestDay">Bester Tip-Tag</div><div class="detail-item-val col-yellow" id="d-best-tip">—</div></div>
-        <div class="detail-item"><div class="detail-item-label" data-i18n="dTipMax">Größter Tip</div><div class="detail-item-val col-purple" id="d-tip-max">—</div></div>
-        <div class="detail-item"><div class="detail-item-label"><span data-i18n="dTipMin">Kleinster Tip</span></div><div class="detail-item-val col-purple" id="d-tip-min">—</div></div>
-        <div class="detail-item"><div class="detail-item-label" data-i18n="dRevMax">Größter Umsatz</div><div class="detail-item-val col-green" id="d-umsatz-max">—</div></div>
-        <div class="detail-item"><div class="detail-item-label" data-i18n="dRevMin">Kleinster Umsatz</div><div class="detail-item-val col-green" id="d-umsatz-min">—</div></div>
+        <div class="detail-item st-tap" role="button" tabindex="0" onclick="openStat('rev')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openStat('rev');}"><div class="detail-item-label" data-i18n="dTotalRev">Gesamtumsatz</div><div class="detail-item-val col-green" id="d-umsatz">€0</div></div>
+        <div class="detail-item st-tap" role="button" tabindex="0" onclick="openStat('tip')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openStat('tip');}"><div class="detail-item-label" data-i18n="dTipTotal">Tip gesamt</div><div class="detail-item-val col-purple" id="d-tip">€0</div></div>
+        <div class="detail-item st-tap" role="button" tabindex="0" onclick="openStat('pct')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openStat('pct');}"><div class="detail-item-label" data-i18n="dTipPct">Ø Tip %</div><div class="detail-item-val col-purple" id="d-tip-pct">0.0%</div></div>
+        <div class="detail-item st-tap" role="button" tabindex="0" onclick="openStat('bestDay')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openStat('bestDay');}"><div class="detail-item-label" data-i18n="dBestDay">Bester Tip-Tag</div><div class="detail-item-val col-yellow" id="d-best-tip">—</div></div>
+        <div class="detail-item st-tap" role="button" tabindex="0" onclick="openStat('tipMax')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openStat('tipMax');}"><div class="detail-item-label" data-i18n="dTipMax">Größter Tip</div><div class="detail-item-val col-purple" id="d-tip-max">—</div></div>
+        <div class="detail-item st-tap" role="button" tabindex="0" onclick="openStat('tipMin')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openStat('tipMin');}"><div class="detail-item-label"><span data-i18n="dTipMin">Kleinster Tip</span></div><div class="detail-item-val col-purple" id="d-tip-min">—</div></div>
+        <div class="detail-item st-tap" role="button" tabindex="0" onclick="openStat('revMax')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openStat('revMax');}"><div class="detail-item-label" data-i18n="dRevMax">Größter Umsatz</div><div class="detail-item-val col-green" id="d-umsatz-max">—</div></div>
+        <div class="detail-item st-tap" role="button" tabindex="0" onclick="openStat('revMin')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openStat('revMin');}"><div class="detail-item-label" data-i18n="dRevMin">Kleinster Umsatz</div><div class="detail-item-val col-green" id="d-umsatz-min">—</div></div>
       </div>
     </div>
   </div>
@@ -842,6 +873,10 @@ html.md-vt::view-transition-old(root),html.md-vt::view-transition-new(root){anim
       <div class="settings-row tarif-row" onclick="openPremiumSheet('plan')">
         <div class="settings-row-left"><div class="settings-row-title" data-i18n="rowPlan">Tarif</div><div class="settings-row-sub" id="plan-sub">—</div></div>
         <div id="plan-chev" style="color:var(--text3);font-size:calc(18px*var(--dt,1));">›</div><span id="plan-upg" class="pm-upg-slot" style="display:none;"></span>
+      </div>
+      <div class="settings-row" id="sub-row" onclick="manageSubscription()" style="cursor:pointer;display:none;">
+        <div class="settings-row-left"><div class="settings-row-title" data-i18n="rowSub">Abo verwalten oder kündigen</div><div class="settings-row-sub" data-i18n="rowSubSub">Kündigen, Zahlungsart, Rechnungen</div></div>
+        <div style="color:var(--text3);font-size:calc(18px*var(--dt,1));">›</div>
       </div>
     </div>
     <div id="guest-banner" class="guest-banner" style="display:none;">
@@ -898,6 +933,13 @@ html.md-vt::view-transition-old(root),html.md-vt::view-transition-new(root){anim
           <div class="settings-row-left"><div class="settings-row-title" data-i18n="remRowTitle">Erinnerungen</div><div class="settings-row-sub" id="remind-sub">Aus</div></div>
           <div id="remind-chev" style="color:var(--text3);font-size:calc(18px*var(--dt,1));">›</div><span id="remind-upg" class="pm-upg-slot" style="display:none;"></span>
         </div>
+      </div>
+    </div>
+    <div class="settings-section-title" data-i18n="secData">Daten</div>
+    <div class="settings-card">
+      <div class="settings-row" onclick="exportCsv()" style="cursor:pointer;">
+        <div class="settings-row-left"><div class="settings-row-title" data-i18n="rowExport">Schichten exportieren</div><div class="settings-row-sub" data-i18n="rowExportSub">Alle Einträge als CSV-Datei</div></div>
+        <div id="export-chev" style="color:var(--text3);font-size:calc(18px*var(--dt,1));">›</div><span id="export-upg" class="pm-upg-slot" style="display:none;"></span>
       </div>
     </div>
     <div class="settings-section-title" data-i18n="secFeedback">Feedback</div>
@@ -1003,6 +1045,7 @@ html.md-vt::view-transition-old(root),html.md-vt::view-transition-new(root){anim
     Dein Konto und <strong style="color:var(--text);">alle deine Schichten, Trinkgeld-Daten und Statistiken</strong> werden
     <strong style="color:var(--red);">unwiderruflich gelöscht.</strong> Das kann nicht rückgängig gemacht werden. Bist du sicher?
   </div>
+  <div id="delete-apple-note" data-i18n="delAppleNote" style="display:none;font-size:calc(13px*var(--dt,1));color:var(--text);line-height:1.55;margin-bottom:16px;padding:12px 14px;border:1px solid var(--border2);border-radius:12px;">Dein Premium-Abo läuft über Apple. Das Löschen des Kontos beendet es nicht. Kündige es vorher in den iPhone-Einstellungen unter deinem Namen → Abos, sonst bucht Apple weiter ab.</div>
   <div id="delete-error" class="auth-error" style="margin-bottom:12px;"></div>
   <button id="delete-confirm-btn" onclick="confirmDeleteAccount()"
     style="width:100%;padding:16px;background:rgba(var(--red-rgb),0.15);border:1px solid rgba(var(--red-rgb),0.3);border-radius:14px;color:var(--red);font-family:'Figtree',sans-serif;font-size:calc(16px*var(--dt,1));font-weight:800;cursor:pointer;transition:opacity var(--dur-base) var(--ease),var(--press);">
@@ -1037,6 +1080,35 @@ html.md-vt::view-transition-old(root),html.md-vt::view-transition-new(root){anim
   <div class="md-sub" id="md-sub"></div>
   <div class="md-chart-wrap"><canvas id="mdChart"></canvas></div>
   <div class="md-grid" id="md-grid"></div>
+  <div style="height:16px;"></div>
+</div>
+
+<!-- KENNZAHLEN-SHEET (v1.1.24.15): öffnet sich per Tap auf jede Zahl der Startseite (Hero, die drei Karten, alle Kacheln der Details-Karte).
+     Oben die Zahl mit Veränderung zum Zeitraum davor, dann Zeitraum-Auswahl, Verlauf als Linie oder Balken, darunter Kennwerte.
+     Extrem-Kacheln (größter/kleinster Tip usw.) zeigen den konkreten Tag und markieren ihn im Verlauf. -->
+<div class="bottom-sheet" id="sheet-stat" role="dialog" aria-modal="true" aria-labelledby="st-title">
+  <div class="sheet-handle"></div>
+  <div class="md-head">
+    <div class="sheet-title" id="st-title"></div>
+    <button class="md-close hit" onclick="closeSheet()" data-i18n-aria="ariaCloseMd" aria-label="Schließen">✕</button>
+  </div>
+  <div class="md-sub" id="st-sub"></div>
+  <div class="st-hero">
+    <div class="st-hero-row"><div class="st-hero-val" id="st-hero-val"></div><span class="stat-delta" id="st-delta"></span></div>
+    <div class="st-hero-note" id="st-hero-note"></div>
+  </div>
+  <div class="st-ranges" id="st-ranges" role="group"></div>
+  <div class="st-bar">
+    <div class="st-unit" id="st-unit"></div>
+    <div class="details-toggle" role="group">
+      <button type="button" class="dtoggle" id="st-m-line" data-i18n="stLine" onclick="setStatMode('line')">Linie</button>
+      <button type="button" class="dtoggle" id="st-m-bars" data-i18n="stBars" onclick="setStatMode('bars')">Balken</button>
+    </div>
+  </div>
+  <div class="st-chart-wrap" id="st-chart-wrap"><canvas id="stChart" style="cursor:pointer;"></canvas></div>
+  <div class="st-empty" id="st-empty" data-i18n="stEmpty">Keine Einträge in diesem Zeitraum</div>
+  <div class="md-grid" id="st-grid"></div>
+  <div id="st-actions"></div>
   <div style="height:16px;"></div>
 </div>
 
@@ -1106,7 +1178,10 @@ html.md-vt::view-transition-old(root),html.md-vt::view-transition-new(root){anim
   </div>
   <!-- v1.1.24.14: Pflichtangaben für Abos (App-Review): Wiederherstellen + Verlängerungs-Hinweis nur nativ (.pw-native), Rechtstexte immer -->
   <button type="button" class="pw-restore pw-buy pw-native" data-i18n="pwRestore" onclick="restorePurchases()">Käufe wiederherstellen</button>
+  <!-- v1.1.24.17: nur im Web und nur mit laufendem Stripe-Abo sichtbar (steuert _renderPremiumSheet) -->
+  <button type="button" class="pw-restore" id="pw-manage" data-i18n="pwManage" onclick="manageSubscription()" style="display:none;">Abo verwalten</button>
   <p class="pw-legal"><span class="pw-buy pw-native" data-i18n="pwRenew">Das Abo verlängert sich automatisch, bis du es kündigst. Die Zahlung läuft über deinen Apple-Account.</span>
+    <span class="pw-web" data-i18n="pwRenewWeb">Jahres- und Monats-Abo verlängern sich automatisch, bis du kündigst. Die Zahlung läuft über Stripe.</span>
     <a class="hit-link" onclick="pwLegal('agb')" data-i18n="terms">Nutzungsbedingungen</a><a class="hit-link" onclick="pwLegal('datenschutz')" data-i18n="privacy">Datenschutz</a></p>
   <div class="pw-end"></div>
   <!-- v1.1.24.14: EIN Kauf-Knopf, fest am unteren Rand des Sheets. Die Zeile darunter sagt, was genau abgebucht wird (je nach gewähltem Tarif). -->
@@ -1154,9 +1229,9 @@ html.md-vt::view-transition-old(root),html.md-vt::view-transition-new(root){anim
 if(self!==top){try{top.location=self.location.href;}catch(e){document.documentElement.style.display='none';}}
 const SUPABASE_URL = 'https://qqninfkcgtbxbvjanage.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_cZ8QsDMvRW4sFCUCWVOUvA_EbPvr4qC';
-const APP_VERSION = '1.1.24.14';
+const APP_VERSION = '1.1.24.18';
 const APP_STORE_URL = ''; // v1.1.24.9: nach dem Launch eintragen (z. B. https://apps.apple.com/app/id…?action=write-review); leer = kein Link
-const BETA_PLAN_TOGGLE = true; // v1.1.24.12: temporärer Vorschau-Schalter Premium/Gratis im Start-Header. false = Schalter komplett weg, die App verhält sich wie vorher
+const BETA_PLAN_TOGGLE = false; // 17.12.26: Vorschau-Schalter abgeschaltet (war v1.1.24.12: temporärer Vorschau-Schalter Premium/Gratis im Start-Header. false = Schalter komplett weg, die App verhält sich wie vorher
 
 let currentSession = JSON.parse(localStorage.getItem('st_session')||'null');
 let currentUser    = JSON.parse(localStorage.getItem('st_user')||'null');
@@ -1182,6 +1257,7 @@ tipThisMonth:'Tip diesen Monat',zeroShifts:'0 Schichten',
 avgLastMonth:'⌀ letzter Monat',avgLastWeek:'⌀ letzte Woche',heroSinceSuffix:' seit ',heroTotalSuffix:' gesamt',
 chartTitle:'Trinkgeld',chartLegend:'Trinkgeld · Finger über die Balken ziehen',
 details:'Details',dtMonth:'Monat',dtAll:'Gesamt',dTotalRev:'Gesamtumsatz',dTipTotal:'Tip gesamt',dTipPct:'Ø Tip %',
+chartMore:'Auswertung öffnen',detailsHint:'Tippe auf eine Kachel für Verlauf und Tag',stLine:'Linie',stBars:'Balken',stPerDay:'pro Arbeitstag',stPerMonth:'pro Monat',stShift:'Schicht',stShifts:'Schichten',stN:'Schichten',stAvgShift:'Ø pro Schicht',stBestDay:'Bester Tag',stWorstDay:'Schwächster Tag',stBestMonth:'Bester Monat',stWorstMonth:'Schwächster Monat',stBestPct:'Beste Quote',stWorstPct:'Schwächste Quote',stAvgTip:'Ø Tip pro Schicht',stAvgRev:'Ø Umsatz pro Schicht',stRev:'Umsatz',stTip:'Trinkgeld',stQuote:'Tip-Quote',stAvg:'Ø je Schicht',stT_tip:'Trinkgeld',stT_revenue:'Umsatz',stT_pct:'Tip-Quote',stT_avg:'Ø Trinkgeld pro Schicht',stJob:'Arbeitgeber',stNote:'Notiz',stVsAvg:'Dein Schnitt',stAbove:'{x} % über deinem Schnitt',stBelow:'{x} % unter deinem Schnitt',stEqual:'genau dein Schnitt',stDayShifts:'Schichten an dem Tag',stEmpty:'Keine Einträge in diesem Zeitraum',stVsPrev:'zum Zeitraum davor',stPts:'Pkt.',stEdit:'Schicht bearbeiten',stR_w:'7 Tage',stR_m:'Monat',stR_lm:'Vormonat',stR_3m:'3 Monate',stR_y:'Jahr',stR_all:'Gesamt',stL_w:'Letzte 7 Tage',stL_3m:'Letzte 90 Tage',stL_y:'Letzte 12 Monate',stL_all:'Gesamt',
 dBestDay:'Bester Tip-Tag',dTipMax:'Größter Tip',dTipMin:'Kleinster Tip',dRevMax:'Größter Umsatz',dRevMin:'Kleinster Umsatz',
 fAll:'Alle',fMonth:'Monat',f30:'30 Tage',f7:'7 Tage',histTip:'Trinkgeld',histAvg:'Ø / Schicht',histCount:'Schichten',
 guestTitle:'Daten nur lokal gespeichert',guestSub:'Im Gast-Modus werden Schichten nur auf diesem Gerät gespeichert. Erstelle ein Konto für sicheren Cloud-Sync.',guestBtn:'Jetzt Konto erstellen →',
@@ -1260,6 +1336,7 @@ spBest:'Dein bester Tip diesen Monat!',spSumPre:'Damit im ',spSumMid:' aus ',
 obX5w:'TipLog erinnert dich abends per E-Mail ans Eintragen – an deine Konto-Adresse. Zeiten änderst du im Profil.',
 obRemOnW:'E-Mail-Erinnerungen aktivieren',
 erTitle:'E-Mail-Erinnerung',erSubPre:'Abends per E-Mail an ',erOnToast:'E-Mail-Erinnerung aktiv',erOffToast:'E-Mail-Erinnerung ausgeschaltet',erSaveFail:'Speichern nur mit Internetverbindung möglich',
+delAppleNote:'Dein Premium-Abo läuft über Apple. Das Löschen des Kontos beendet es nicht. Kündige es vorher in den iPhone-Einstellungen unter deinem Namen → Abos, sonst bucht Apple weiter ab.',secData:'Daten',rowExport:'Schichten exportieren',rowExportSub:'Alle Einträge als CSV-Datei',expEmpty:'Noch keine Schichten zum Exportieren',expDone:'CSV-Datei gespeichert',expCopied:'CSV in die Zwischenablage kopiert',expErr:'Export nicht möglich',expDate:'Datum',expRevenue:'Umsatz',expTip:'Trinkgeld',expPct:'Trinkgeld %',expJob:'Arbeitgeber',expNote:'Notiz',rowSub:'Abo verwalten oder kündigen',rowSubSub:'Kündigen, Zahlungsart, Rechnungen',
 secFeedback:'Feedback',rowFeedback:'Idee oder Fehler melden',rowFeedbackSub:'Wir lesen jede Nachricht',btnFeedback:'Feedback senden',
 rvTitle:'Gefällt dir TipLog?',rvSub:'Deine Meinung hilft uns, die App besser zu machen.',rvYes:'Ja, gefällt mir',rvMeh:'Geht so',rvLater:'Später',rowRate:'App bewerten',rowRateSub:'Im App Store',
 fbTitle:'Feedback senden',fbLblCat:'Kategorie',fbCatIdea:'Idee',fbCatBug:'Fehler',fbCatOther:'Sonstiges',
@@ -1280,6 +1357,9 @@ pwQ3:'Kann ich jederzeit kündigen?',pwA3:'Ja, in den iPhone-Einstellungen unter
 pwQ4:'Bekomme ich mein Geld zurück?',pwA4:'Erstattungen laufen über Apple, den Antrag stellst du direkt dort.',
 pwQ5:'Für wen lohnt sich Premium?',pwA5:'Für alle, die regelmäßig im Service arbeiten und ihr Trinkgeld über Monate und Arbeitgeber hinweg vergleichen wollen.',
 pwStubToast:'Kauf kommt mit dem App-Store-Start',pwStubWeb:'Der Kauf im Web kommt in Kürze',
+pwManage:'Abo verwalten',pwRenewWeb:'Jahres- und Monats-Abo verlängern sich automatisch, bis du kündigst. Die Zahlung läuft über Stripe.',
+pwA3Web:'Ja, hier im Tarif unter „Abo verwalten“. Premium läuft dann bis zum Ende des bezahlten Zeitraums.',pwA4Web:'Im Web läuft die Zahlung über Stripe. Für eine Erstattung schreib an info@tiplog.at.',
+pwAlready:'Du hast bereits Premium.',pwSoldOut:'Lifetime ist ausverkauft.',pwWait:'Zahlung wird bestätigt …',pwLate:'Premium ist noch nicht freigeschaltet. Das kann ein paar Minuten dauern.',
 pwLife:'Lifetime',pwLifeAmt:'50 €',pwLifePer:'einmalig',pwLifeSub:'Einmal zahlen, für immer Premium. Alle künftigen Funktionen inklusive.',
 pwBillYear:'29,99 € pro Jahr. Wird sofort abgebucht, jederzeit kündbar.',pwBillMonth:'4,99 € pro Monat. Wird sofort abgebucht, jederzeit kündbar.',pwBillLife:'50 € einmalig. Kein Abo, keine Verlängerung.',
 pwRestore:'Käufe wiederherstellen',pwRenew:'Das Abo verlängert sich automatisch, bis du es kündigst. Die Zahlung läuft über deinen Apple-Account.',
@@ -1306,6 +1386,7 @@ tipThisMonth:'Tips this month',zeroShifts:'0 shifts',
 avgLastMonth:'⌀ last month',avgLastWeek:'⌀ last week',heroSinceSuffix:' since ',heroTotalSuffix:' total',
 chartTitle:'Tips',chartLegend:'Tips · drag across the bars',
 details:'Details',dtMonth:'Month',dtAll:'All time',dTotalRev:'Total revenue',dTipTotal:'Total tips',dTipPct:'Ø tip %',
+chartMore:'Open analysis',detailsHint:'Tap a tile for trend and day',stLine:'Line',stBars:'Bars',stPerDay:'per working day',stPerMonth:'per month',stShift:'shift',stShifts:'shifts',stN:'Shifts',stAvgShift:'Ø per shift',stBestDay:'Best day',stWorstDay:'Weakest day',stBestMonth:'Best month',stWorstMonth:'Weakest month',stBestPct:'Best rate',stWorstPct:'Lowest rate',stAvgTip:'Ø tip per shift',stAvgRev:'Ø revenue per shift',stRev:'Revenue',stTip:'Tips',stQuote:'Tip rate',stAvg:'Ø per shift',stT_tip:'Tips',stT_revenue:'Revenue',stT_pct:'Tip rate',stT_avg:'Ø tips per shift',stJob:'Employer',stNote:'Note',stVsAvg:'Your average',stAbove:'{x}% above your average',stBelow:'{x}% below your average',stEqual:'exactly your average',stDayShifts:'Shifts that day',stEmpty:'No entries in this period',stVsPrev:'vs. the period before',stPts:'pts',stEdit:'Edit shift',stR_w:'7 days',stR_m:'Month',stR_lm:'Last month',stR_3m:'3 months',stR_y:'Year',stR_all:'All time',stL_w:'Last 7 days',stL_3m:'Last 90 days',stL_y:'Last 12 months',stL_all:'All time',
 dBestDay:'Best tip day',dTipMax:'Biggest tip',dTipMin:'Smallest tip',dRevMax:'Biggest revenue',dRevMin:'Smallest revenue',
 fAll:'All',fMonth:'Month',f30:'30 days',f7:'7 days',histTip:'Tips',histAvg:'Ø / shift',histCount:'Shifts',
 guestTitle:'Data stored locally only',guestSub:'In guest mode, shifts are only stored on this device. Create an account for secure cloud sync.',guestBtn:'Create an account →',
@@ -1384,6 +1465,7 @@ spBest:'Your best tip this month!',spSumPre:'So far in ',spSumMid:' from ',
 obX5w:'TipLog reminds you by email in the evening – sent to your account address. Adjust times in your profile.',
 obRemOnW:'Enable email reminders',
 erTitle:'Email reminder',erSubPre:'Evening email to ',erOnToast:'Email reminder active',erOffToast:'Email reminder turned off',erSaveFail:'Saving requires an internet connection',
+delAppleNote:'Your Premium subscription is billed by Apple. Deleting your account does not end it. Cancel it first in iPhone Settings under your name → Subscriptions, otherwise Apple keeps charging you.',secData:'Data',rowExport:'Export shifts',rowExportSub:'All entries as a CSV file',expEmpty:'No shifts to export yet',expDone:'CSV file saved',expCopied:'CSV copied to clipboard',expErr:'Export failed',expDate:'Date',expRevenue:'Revenue',expTip:'Tip',expPct:'Tip %',expJob:'Employer',expNote:'Note',rowSub:'Manage or cancel subscription',rowSubSub:'Cancel, payment method, invoices',
 secFeedback:'Feedback',rowFeedback:'Report an idea or bug',rowFeedbackSub:'We read every message',btnFeedback:'Send feedback',
 rvTitle:'Enjoying TipLog?',rvSub:'Your opinion helps us make the app better.',rvYes:'Yes, I like it',rvMeh:'It\'s okay',rvLater:'Later',rowRate:'Rate the app',rowRateSub:'On the App Store',
 fbTitle:'Send feedback',fbLblCat:'Category',fbCatIdea:'Idea',fbCatBug:'Bug',fbCatOther:'Other',
@@ -1404,6 +1486,9 @@ pwQ3:'Can I cancel anytime?',pwA3:'Yes, in iPhone Settings under Subscriptions. 
 pwQ4:'Can I get my money back?',pwA4:'Refunds are handled by Apple, you submit the request directly there.',
 pwQ5:'Who is Premium worth it for?',pwA5:'For everyone who works in service regularly and wants to compare their tips across months and employers.',
 pwStubToast:'Purchases arrive with the App Store launch',pwStubWeb:'Purchases on the web are coming soon',
+pwManage:'Manage subscription',pwRenewWeb:'Yearly and monthly plans renew automatically until you cancel. Payment is handled by Stripe.',
+pwA3Web:'Yes, right here in your plan under “Manage subscription”. Premium then runs until the end of the paid period.',pwA4Web:'On the web, payment is handled by Stripe. For a refund, write to info@tiplog.at.',
+pwAlready:'You already have Premium.',pwSoldOut:'Lifetime is sold out.',pwWait:'Confirming payment …',pwLate:'Premium is not active yet. This can take a few minutes.',
 pwLife:'Lifetime',pwLifeAmt:'€50',pwLifePer:'one-time',pwLifeSub:'Pay once, Premium forever. All future features included.',
 pwBillYear:'€29.99 per year. Charged right away, cancel anytime.',pwBillMonth:'€4.99 per month. Charged right away, cancel anytime.',pwBillLife:'€50 one-time. No subscription, no renewal.',
 pwRestore:'Restore purchases',pwRenew:'The subscription renews automatically until you cancel. Payment is charged to your Apple account.',
@@ -1565,6 +1650,7 @@ async function initApp(){
   _shiftsShown=false;try{const cj=localStorage.getItem('st_jobs');if(cj&&!isGuest()){jobs=JSON.parse(cj)||[];_jobsReady=true;}}catch{} // Jobs aus Cache, damit der Cache-Render schon korrekt filtert
   showCachedShifts(); const _pmP=loadPremium(); await loadJobs(); await loadShifts(); await _pmP;
   updateSyncUI(); flushQueue(); await loadEmailRem(); initRemind(); maybeShowOnboarding();
+  _stripeReturn(); // v1.1.24.17: Rückkehr vom Stripe-Kauf (?kauf=ok)
 }
 
 async function trackOpen(){
@@ -1696,6 +1782,7 @@ function closeLegal(){const el=document.getElementById('screen-legal');el.style.
 function openDeleteAccount(){
   if(isGuest()){showToast(t('guestNoAccount'));return;}
   document.getElementById('delete-error').classList.remove('show');
+  const an=document.getElementById('delete-apple-note');if(an)an.style.display=(app.premium&&app.source==='apple')?'':'none';
   const btn=document.getElementById('delete-confirm-btn');btn.innerHTML=t('btnDelConfirm');btn.disabled=false;
   document.getElementById('sheet-overlay').classList.add('show');
   document.getElementById('sheet-delete').classList.add('show');
@@ -1705,6 +1792,9 @@ async function confirmDeleteAccount(){
   const err=document.getElementById('delete-error');err.classList.remove('show');
   btn.disabled=true;btn.innerHTML='<span class="spinner"></span>'+t('tDeleting');
   try{
+    // v1.1.24.18: laufendes Stripe-Abo immer zuerst beenden, sonst würde nach dem Löschen weiter abgebucht. Die Function findet das Abo selbst –
+    // unabhängig davon, was der Status auf diesem Gerät sagt. Scheitert der Aufruf bei einem Stripe-Konto, wird NICHT gelöscht.
+    try{await _stripeCall({action:'cancel'});}catch(e){if(app.source==='stripe')throw e;}
     await sbFetch('/rest/v1/rpc/delete_account',{method:'POST',body:'{}'});
     clearSession();shifts=[];
     cancelTrialNotifications(); // v1.1.24.11: gelöschtes Konto bekommt keine Trial-Mitteilung mehr
@@ -1993,11 +2083,13 @@ function renderUpgradeUI(){
       ov.onclick=()=>openPremiumSheet(from);
       ov.innerHTML='<div class="pm-blur-in"><div class="pm-blur-lock">'+LOCK_SVG+'</div>'+upgradeBtn(from)+'</div>';
     }else if(ov)ov.remove();
-    card.querySelectorAll(sel==='.chart-card'?'.chart-wrap,.legend-item,.chart-nav,.chart-total':'.details-toggle,.details-grid').forEach(el=>{if(free)el.setAttribute('aria-hidden','true');else el.removeAttribute('aria-hidden');});
+    card.querySelectorAll(sel==='.chart-card'?'.chart-wrap,.legend-item,.chart-nav,.chart-total,.chart-more':'.details-toggle,.details-grid,.details-hint').forEach(el=>{if(free)el.setAttribute('aria-hidden','true');else el.removeAttribute('aria-hidden');});
   });
   if(free&&_chartSelected!==null){_chartSelected=null;if(activeTab==='home')drawChart(null);}
   const pc=document.getElementById('plan-chev'),pu=document.getElementById('plan-upg');
   if(pc&&pu){pc.style.display=free?'none':'';pu.style.display=free?'':'none';pu.innerHTML=free?upgradeBtn('plan'):'';}
+  const ec=document.getElementById('export-chev'),eu=document.getElementById('export-upg');
+  if(ec&&eu){ec.style.display=free?'none':'';eu.style.display=free?'':'none';eu.innerHTML=free?upgradeBtn('export'):'';}
 }
 /* ---- v1.1.24.11: Paywall-Sheet (#sheet-premium). Einstieg bleibt openPremiumSheet(from) – Header-Pill,
    Tarif-Zeile, alle gesperrten Stellen und der Tap auf eine Trial-Mitteilung landen hier.
@@ -2028,6 +2120,7 @@ function _renderPremiumSheet(){
   document.querySelectorAll('#sheet-premium .pw-web').forEach(el=>{el.style.display=(paid||IS_NATIVE)?'none':'';}); // Lifetime: nur Web
   const inTrial=app.premium&&app.source==='trial';document.querySelectorAll('#sheet-premium .pw-trialq').forEach(el=>{el.style.display=inTrial?'':'none';}); // Fragen zur Testphase nur währenddessen // bezahltes Premium: keine Preise, kein CTA; .pw-native nur in der iOS-App
   document.getElementById('pw-social').style.display=SHOW_SOCIAL_PROOF?'':'none';
+  const mg=document.getElementById('pw-manage');if(mg)mg.style.display=(!IS_NATIVE&&app.premium&&app.source==='stripe')?'':'none'; // v1.1.24.17: echter Status, nicht die Gratis-Ansicht
   selectPlan(_pwPlan);
 }
 function openPremiumSheet(from){
@@ -2064,23 +2157,33 @@ function _rcApply(info){
   applyPremium();return true;
 }
 function _rcCancelled(e){return !!(e&&(e.userCancelled||e.code==='1'||e.code===1||(e.data&&e.data.userCancelled)||/cancel/i.test(e.message||'')));}
+function _rcDiag(step,e){ // v1.1.24.16: Grund kurz mit anzeigen (Schritt, RevenueCat-Code, Meldung), damit ein fehlgeschlagener Kauf nicht geraten werden muss
+  let d=step;
+  if(e){const c=e.code!=null?String(e.code):'',r=e.readableErrorCode||(e.data&&e.data.readableErrorCode)||'',m=String(e.message||e.errorMessage||'').replace(/\s+/g,' ').slice(0,110);d+=(c?' '+c:'')+(r?' '+r:'')+(m?': '+m:'');}
+  app.lastPurchaseError=d;try{console.error('purchase',d,e);}catch(x){}
+  return t('pwErr')+' ['+d+']';
+}
 function _pwSetBusy(on){_pwBusy=on;document.querySelectorAll('#sheet-premium .pw-cta,#sheet-premium .pw-restore').forEach(b=>{b.disabled=on;});}
 async function startPurchase(plan){
   plan=plan==='month'?'month':(plan==='life'&&!IS_NATIVE?'life':'year');
   app.lastPurchasePlan=plan; // später für Analytics
   if(_pwBusy)return;
-  if(!IS_NATIVE){showToast(t('pwStubWeb'),2600);return;} // Web: Stripe-Kauf (Jahr, Monat, Lifetime) folgt
+  if(!IS_NATIVE){_stripeGo({action:'checkout',plan:plan});return;} // v1.1.24.17: Web = Stripe Checkout (Jahr, Monat, Lifetime)
   if(!_RC()){showToast(t('pwStubToast'),2600);return;}
   _pwSetBusy(true);
+  let step='Start';
   try{
     const P=await _rcInit();
+    step='Angebot laden';
     const o=await P.getOfferings(),cur=(o&&o.current)||(o&&o.offerings&&o.offerings.current)||null;
-    const pkg=cur&&(plan==='month'?cur.monthly:cur.annual);
-    if(!pkg){showToast(t('pwErr'),3200);return;}
+    if(!cur){showToast(_rcDiag('kein Standard-Angebot in RevenueCat'),8000);return;}
+    const pkg=plan==='month'?cur.monthly:cur.annual;
+    if(!pkg){showToast(_rcDiag('Paket '+(plan==='month'?'Monat':'Jahr')+' fehlt im Angebot, vorhanden: '+((cur.availablePackages||[]).map(x=>x.identifier).join(', ')||'keins')),8000);return;}
+    step='Kauf';
     const r=await P.purchasePackage({aPackage:pkg});
     if(_rcApply(r&&r.customerInfo)){closeSheet();showToast(t('pwOk'),3200);}
-    else showToast(t('pwErr'),3200);
-  }catch(e){if(!_rcCancelled(e))showToast(t('pwErr'),3200);}
+    else{const act=Object.keys((r&&r.customerInfo&&r.customerInfo.entitlements&&r.customerInfo.entitlements.active)||{});showToast(_rcDiag('gekauft, aber Entitlement „'+RC_ENTITLEMENT+'“ nicht aktiv, aktiv: '+(act.join(', ')||'keins')),8000);}
+  }catch(e){if(!_rcCancelled(e))showToast(_rcDiag(step,e),8000);}
   finally{_pwSetBusy(false);}
 }
 async function restorePurchases(){
@@ -2091,9 +2194,48 @@ async function restorePurchases(){
     const P=await _rcInit(),r=await P.restorePurchases();
     if(_rcApply(r&&r.customerInfo)){closeSheet();showToast(t('pwRestoreOk'),3200);}
     else showToast(t('pwRestoreNone'),3600);
-  }catch(e){if(!_rcCancelled(e))showToast(t('pwErr'),3200);}
+  }catch(e){if(!_rcCancelled(e))showToast(_rcDiag('Wiederherstellen',e),8000);}
   finally{_pwSetBusy(false);}
 }
+/* v1.1.24.17: Kauf im Web über Stripe Checkout (Jahr, Monat, Lifetime). Nur im Web – in der iOS-App bleibt es beim Apple-Kauf,
+   dort gibt es weder den Kauf noch einen Link dorthin.
+   Ablauf: Edge Function stripe-checkout legt die Bezahlseite an → Weiterleitung zu Stripe → zurück mit ?kauf=ok.
+   Premium vergibt allein der Webhook (Edge Function stripe-webhook) in public.profiles; nach der Rückkehr wartet die App darauf. */
+function _stripeCall(body){return sbFetch('/functions/v1/stripe-checkout',{method:'POST',body:JSON.stringify(Object.assign({origin:location.origin,lang:LANG},body)),_timeoutMs:20000});}
+async function _stripeGo(body){ // holt eine Stripe-Adresse (Bezahlseite oder Kundenportal) und leitet dorthin weiter
+  if(_pwBusy)return;
+  _pwSetBusy(true);
+  try{
+    const r=await _stripeCall(body);
+    if(r&&r.url){location.href=r.url;return;} // Knöpfe bleiben gesperrt, bis die Seite wechselt
+    showToast(t('pwErr'),3200);
+  }catch(e){showToast(t(e.code==='already'?'pwAlready':e.code==='sold_out'?'pwSoldOut':'pwErr'),3600);}
+  _pwSetBusy(false);
+}
+function manageSubscription(){if(!IS_NATIVE)_stripeGo({action:'portal'});} // Kündigen, Zahlungsart, Rechnungen: Stripe-Kundenportal
+let _stripeWaiting=false;
+async function _stripeReturn(){ // Rückkehr von Stripe: ?kauf=ok oder ?kauf=abbruch
+  let k=null;try{k=new URLSearchParams(location.search).get('kauf');}catch(e){}
+  if(!k)return;
+  try{history.replaceState(null,'',location.pathname+location.hash);}catch(e){}
+  if(k!=='ok'||IS_NATIVE||!currentUser||_stripeWaiting)return;
+  const paid=()=>app.premium&&(app.source==='stripe'||app.source==='lifetime');
+  _stripeWaiting=true;
+  try{
+    if(!paid()){ // der Webhook braucht meist ein paar Sekunden
+      showToast(t('pwWait'),4000);
+      for(let i=0;i<10&&!paid();i++){await new Promise(r=>setTimeout(r,i<3?1500:3000));await loadPremium();}
+    }
+    if(paid()){
+      _planViewFree=false;try{localStorage.setItem(PLAN_VIEW_KEY,'premium');}catch(e){}
+      applyPremium();showToast(t('pwOk'),3200);
+    }else showToast(t('pwLate'),5000);
+  }finally{_stripeWaiting=false;}
+}
+window.addEventListener('pageshow',e=>{if(e.persisted)_pwSetBusy(false);}); // „Zurück“ von der Stripe-Seite: Knöpfe wieder freigeben
+if(!IS_NATIVE)[['pwA3','pwA3Web'],['pwA4','pwA4Web']].forEach(p=>{ // FAQ im Web: Kündigung und Erstattung laufen über Stripe, nicht über Apple
+  const el=document.querySelector('#sheet-premium [data-i18n="'+p[0]+'"]');if(el){el.setAttribute('data-i18n',p[1]);el.textContent=t(p[1]);}
+});
 /* Rechtstexte aus dem Paywall-Sheet: der Rechtstext-Screen liegt sonst unter dem Sheet, deshalb kurz darüber heben */
 function pwLegal(which){showLegal(which);document.getElementById('screen-legal').style.zIndex='210';}
 (function(){ // Trennlinie unter dem Sheet-Kopf, sobald Inhalt darunter durchscrollt
@@ -2109,7 +2251,44 @@ function planLabel(){
   }
   return t('planUntil').replace('{d}',new Date(app.premiumUntil).toLocaleDateString('de-AT',{day:'2-digit',month:'2-digit',year:'numeric'}));
 }
-function renderPlanRow(){const el=document.getElementById('plan-sub');if(el)el.textContent=planLabel();}
+function renderPlanRow(){
+  const el=document.getElementById('plan-sub');if(el)el.textContent=planLabel();
+  const sr=document.getElementById('sub-row');if(sr)sr.style.display=(!IS_NATIVE&&app.premium&&app.source==='stripe')?'':'none'; // Kündigen im Web: Stripe-Kundenportal (in der iOS-App verwaltet Apple das Abo)
+}
+/* ---- CSV-Export der eigenen Schichten (Premium). Web: Datei-Download; iPhone/iPad und native App: Teilen-Dialog. ---- */
+async function exportCsv(){
+  if(!requirePremium('export'))return;
+  if(!shifts.length){showToast(t('expEmpty'));return;}
+  const en=LANG==='en',sep=en?',':';'; // Deutsch: Semikolon + Dezimalkomma, damit Excel im DACH-Raum die Datei direkt richtig öffnet
+  const num=n=>{const v=(Number(n)||0).toFixed(2);return en?v:v.replace('.',',');};
+  const dt=d=>{const p=String(d||'').split('-');return (en||p.length!==3)?String(d||''):p[2]+'.'+p[1]+'.'+p[0];};
+  const txt=v=>{v=v==null?'':String(v);if(/^[=+\-@\t\r]/.test(v))v="'"+v;return /[";,\n\r]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;}; // führendes = + - @ entschärfen (Formel-Injektion in Excel)
+  const rows=[[t('expDate'),t('expRevenue'),t('expTip'),t('expPct'),t('expJob'),t('expNote')].join(sep)];
+  shifts.slice().sort((a,b)=>String(a.date).localeCompare(String(b.date))).forEach(x=>{
+    const rev=Number(x.revenue)||0,tip=Number(x.tip)||0;
+    rows.push([dt(x.date),num(rev),num(tip),rev>0?num(tip/rev*100):'',txt(_jobName(x.job_id)||''),txt(x.note||'')].join(sep));
+  });
+  const csv='\uFEFF'+rows.join('\r\n')+'\r\n'; // BOM: Excel erkennt UTF-8 (Umlaute)
+  const d=new Date(),name='tiplog-export-'+d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')+'.csv';
+  const blob=new Blob([csv],{type:'text/csv;charset=utf-8'});
+  const ios=IS_NATIVE||/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  if(ios){
+    try{
+      const f=new File([blob],name,{type:'text/csv'});
+      if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f]});return;}
+    }catch(e){if(e&&e.name==='AbortError')return;}
+  }
+  if(IS_NATIVE){ // Teilen nicht verfügbar: Inhalt in die Zwischenablage
+    try{await navigator.clipboard.writeText(csv);showToast(t('expCopied'),3200);}catch(e){showToast(t('expErr'),3200);}
+    return;
+  }
+  try{
+    const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.style.display='none';
+    document.body.appendChild(a);a.click();
+    setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},1500);
+    showToast(t('expDone'));
+  }catch(e){showToast(t('expErr'),3200);}
+}
 
 /* ---- v1.1.19.5: Arbeitgeber / Jobs (aus v1.1.19.4 gemergt, i18n-Fassung) ---- */
 let jobs=[],_jobsReady=false,_jobEndMode=false,_cmpJob='all',_jobAnim=null; // _jobAnim (v1.1.24.14): was beim nächsten renderJobsUI einmalig eingeblendet wird ('form' | Job-ID)
@@ -3315,8 +3494,8 @@ function renderDetails(){
   document.getElementById('d-umsatz').textContent=fmtS(uAll);
   document.getElementById('d-tip').textContent=fmtS(tAll);
   document.getElementById('d-tip-pct').textContent=uAll>0?(tAll/uAll*100).toFixed(1)+'%':'0.0%';
-  document.getElementById('d-best-tip').textContent=bestDay
-    ?fmtS(bestDay[1])+' ('+new Date(bestDay[0]+'T12:00:00').toLocaleDateString(DLOC(),{day:'2-digit',month:'short'})+')'
+  document.getElementById('d-best-tip').innerHTML=bestDay
+    ?esc(fmtS(bestDay[1]))+'<span class="detail-item-note">'+esc(new Date(bestDay[0]+'T12:00:00').toLocaleDateString(DLOC(),{weekday:'short',day:'numeric',month:'short'}))+'</span>'
     :'—';
   if(data.length){
     const tips=data.map(e=>+e.tip||0), revs=data.map(e=>+e.revenue||0);
@@ -3328,6 +3507,242 @@ function renderDetails(){
     ['d-tip-max','d-tip-min','d-umsatz-max','d-umsatz-min'].forEach(id=>document.getElementById(id).textContent='—');
   }
 }
+
+/* ===== v1.1.24.15: Kennzahlen-Sheet =====
+   Einstiege: die acht Kacheln der Details-Karte und die Zeile „Auswertung öffnen“ im Chart. Die vier Karten darüber öffnen nichts.
+   kind 'trend' = Verlauf der Kennzahl, kind 'day' = der Tag/die Schicht hinter einem Extremwert.
+   Gerechnet wird mit allen Schichten (wie Details-Karte und Chart).
+   Punkte: einer pro Arbeitstag, ab mehr als 100 Arbeitstagen einer pro Monat. */
+const ST_MODE_KEY='tl_stat_mode',ST_RANGES=['w','m','lm','3m','y','all'];
+const ST_DEF={
+  chartTip:{metric:'tip',kind:'trend',chart:true}, // Zeile „Auswertung öffnen“ im Chart: der Monat, der dort gerade gezeigt wird
+  rev:{metric:'revenue',kind:'trend'},
+  tip:{metric:'tip',kind:'trend'},
+  pct:{metric:'pct',kind:'trend'},
+  bestDay:{metric:'tip',kind:'day',label:'dBestDay'},
+  tipMax:{metric:'tip',kind:'day',label:'dTipMax',pick:'max'},
+  tipMin:{metric:'tip',kind:'day',label:'dTipMin',pick:'min'},
+  revMax:{metric:'revenue',kind:'day',label:'dRevMax',pick:'max'},
+  revMin:{metric:'revenue',kind:'day',label:'dRevMin',pick:'min'}
+};
+let _stKey=null,_stYM=null,_stRange='m',_stMode='line',_stPts=[],_stByMonth=false,_stBars=[],_stSel=null,_stFix=null,_stRef=null,_stRaf=0;
+try{const m=localStorage.getItem(ST_MODE_KEY);if(m==='bars'||m==='line')_stMode=m;}catch(e){}
+function _stPct(v){return v.toLocaleString(DLOC(),{minimumFractionDigits:1,maximumFractionDigits:1})+' %';}
+function _stFmt(metric,v){return metric==='pct'?_stPct(v):fmtS(v);}
+function _stLabel(key){
+  return key.length===7
+    ?new Date(key+'-15T12:00:00').toLocaleDateString(DLOC(),{month:'short',year:'2-digit'})
+    :new Date(key+'T12:00:00').toLocaleDateString(DLOC(),{weekday:'short',day:'numeric',month:'short'}).replace(/,/g,'');
+}
+function _stDI(d){return d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate();}
+/* Zeitraum → {from,to} als Datums-Zahl, dazu der Vergleichszeitraum davor (pf/pt, null bei 'all') und die Überschrift */
+function _stBounds(r){
+  const n=new Date(),tI=_stDI(n),y=n.getFullYear(),m=n.getMonth(),d=n.getDate();
+  const ymL=dt=>dt.toLocaleDateString(DLOC(),{month:'long',year:'numeric'});
+  if(r==='w')return{from:daysAgoInt(6),to:tI,pf:daysAgoInt(13),pt:daysAgoInt(7),label:t('stL_w')};
+  if(r==='m'){const dimP=new Date(y,m,0).getDate();return{from:_stDI(new Date(y,m,1)),to:tI,pf:_stDI(new Date(y,m-1,1)),pt:_stDI(new Date(y,m-1,Math.min(d,dimP))),label:ymL(n)};}
+  if(r==='lm')return{from:_stDI(new Date(y,m-1,1)),to:_stDI(new Date(y,m,0)),pf:_stDI(new Date(y,m-2,1)),pt:_stDI(new Date(y,m-1,0)),label:ymL(new Date(y,m-1,1))};
+  if(r==='ym'&&_stYM){const yy=+_stYM.slice(0,4),mm=+_stYM.slice(5,7)-1;return{from:_stDI(new Date(yy,mm,1)),to:_stDI(new Date(yy,mm+1,0)),pf:_stDI(new Date(yy,mm-1,1)),pt:_stDI(new Date(yy,mm,0)),label:ymL(new Date(yy,mm,1))};}
+  if(r==='3m')return{from:daysAgoInt(89),to:tI,pf:daysAgoInt(179),pt:daysAgoInt(90),label:t('stL_3m')};
+  if(r==='y')return{from:daysAgoInt(364),to:tI,pf:daysAgoInt(729),pt:daysAgoInt(365),label:t('stL_y')};
+  return{from:0,to:99999999,pf:null,pt:null,label:t('stL_all')};
+}
+function _stBase(){return shifts;}
+function _stIn(list,a,b){return list.filter(s=>{const x=dateInt(s.date);return x>=a&&x<=b;});}
+function _stAgg(list,metric){
+  const n=list.length,tip=sumK(list,'tip'),rev=sumK(list,'revenue');
+  return{n,tip,rev,v:metric==='pct'?(rev>0?tip/rev*100:0):metric==='avg'?(n?tip/n:0):metric==='revenue'?rev:tip};
+}
+function _stPoints(data,metric){
+  const days={};
+  data.forEach(s=>{if(!s.date)return;const d=days[s.date]||(days[s.date]={rev:0,tip:0,n:0});d.rev+=(+s.revenue||0);d.tip+=(+s.tip||0);d.n++;});
+  let keys=Object.keys(days).sort(),groups=days,byMonth=false;
+  if(keys.length>100){
+    byMonth=true;groups={};
+    keys.forEach(k=>{const m=k.slice(0,7),g=groups[m]||(groups[m]={rev:0,tip:0,n:0});g.rev+=days[k].rev;g.tip+=days[k].tip;g.n+=days[k].n;});
+    keys=Object.keys(groups).sort();
+  }
+  const val=g=>metric==='pct'?(g.rev>0?g.tip/g.rev*100:0):metric==='avg'?(g.n?g.tip/g.n:0):metric==='revenue'?g.rev:g.tip;
+  return{byMonth,days,pts:keys.map(k=>({key:k,rev:groups[k].rev,tip:groups[k].tip,n:groups[k].n,v:val(groups[k])}))};
+}
+/* Weiche Kurve ohne Überschwingen (monotone Interpolation): die Linie geht nie über/unter die echten Werte hinaus */
+function _stCurve(ctx,P){
+  const n=P.length;if(n<3){for(let i=1;i<n;i++)ctx.lineTo(P[i].cx,P[i].y);return;}
+  const dx=[],m=[],tg=[];
+  for(let i=0;i<n-1;i++){dx[i]=P[i+1].cx-P[i].cx;m[i]=(P[i+1].y-P[i].y)/dx[i];}
+  tg[0]=m[0];tg[n-1]=m[n-2];
+  for(let i=1;i<n-1;i++)tg[i]=(m[i-1]*m[i]<=0)?0:(2*m[i-1]*m[i])/(m[i-1]+m[i]);
+  for(let i=0;i<n-1;i++){const h=dx[i]/3;ctx.bezierCurveTo(P[i].cx+h,P[i].y+tg[i]*h,P[i+1].cx-h,P[i+1].y-tg[i+1]*h,P[i+1].cx,P[i+1].y);}
+}
+/* Zeichnet Linie (mit Fläche) oder Balken, dazu eine gestrichelte Ø-Linie (ref). Gibt pro Punkt {cx,y} zurück – für die Finger-Auswahl. */
+function _paintTrend(canvas,pts,mode,sel,fmt,ref){
+  const rect=canvas.parentElement.getBoundingClientRect();if(!rect.width)return[];
+  const dpr=window.devicePixelRatio||1,W=rect.width,H=rect.height||190;
+  canvas.width=W*dpr;canvas.height=H*dpr;canvas.style.width=W+'px';canvas.style.height=H+'px';
+  const ctx=canvas.getContext('2d');ctx.scale(dpr,dpr);ctx.clearRect(0,0,W,H);
+  const _cs=getComputedStyle(document.documentElement),_cv=k=>_cs.getPropertyValue(k).trim();
+  const cGrid=_cv('--chart-grid'),cAxis=_cv('--chart-axis'),cBar0=_cv('--chart-bar0'),cDay=_cv('--chart-day'),cBar=_cv('--chart-bar-rgb'),cSel=_cv('--chart-sel-rgb'),cTipBg=_cv('--chart-tip-bg'),cTipFg=_cv('--chart-tip-fg');
+  const n=pts.length;if(!n)return[];
+  const bars=(mode==='bars'||n===1),vals=pts.map(p=>p.v),max=Math.max(...vals),min=Math.min(...vals);
+  let lo=0,hi=max>0?max*1.08:1;
+  if(!bars){const span=(max-min)||Math.max(max,1)*0.2;lo=Math.max(0,min-span*0.2);hi=max+span*0.2;} // Linie zoomt auf den Wertebereich
+  ctx.font='9px Figtree';
+  const pad={l:Math.max(30,Math.ceil(Math.max(_tabW(ctx,fmt(hi)),_tabW(ctx,fmt(lo))))+8),r:12,t:38,b:22},cW=W-pad.l-pad.r,cH=H-pad.t-pad.b,base=pad.t+cH;
+  const yOf=v=>pad.t+cH-((v-lo)/((hi-lo)||1))*cH;
+  ctx.strokeStyle=cGrid;ctx.lineWidth=1;
+  for(let i=0;i<=3;i++){
+    const v=lo+(hi-lo)*i/3,y=yOf(v);
+    ctx.beginPath();ctx.moveTo(pad.l,y);ctx.lineTo(W-pad.r,y);ctx.stroke();
+    if(i>0||lo>0){ctx.fillStyle=cAxis;ctx.font='9px Figtree';ctx.textAlign='right';ctx.fillText(fmt(v),pad.l-4,y+3);}
+  }
+  const gap=cW/n,bw=Math.max(3,Math.min(24,gap*0.6)),out=pts.map((p,i)=>({cx:pad.l+i*gap+gap/2,y:yOf(p.v)}));
+  const hasSel=sel!==null&&sel!==undefined&&!!out[sel];
+  if(bars){
+    out.forEach((o,i)=>{
+      const isSel=hasSel&&sel===i,dimmed=hasSel&&!isSel,bh=Math.max(2,base-o.y);
+      if(pts[i].v<=0){ctx.fillStyle=isSel?`rgba(${cSel},1)`:cBar0;ctx.beginPath();ctx.roundRect(o.cx-bw/2,base-2,bw,2,[1,1,0,0]);ctx.fill();return;}
+      const rgb=isSel?cSel:cBar,a=dimmed?0.18:1,g=ctx.createLinearGradient(0,base-bh,0,base),r=Math.min(5,bw/2);
+      g.addColorStop(0,`rgba(${rgb},${isSel?1:a*0.9})`);g.addColorStop(1,`rgba(${rgb},${isSel?0.45:a*0.2})`);
+      ctx.fillStyle=g;ctx.beginPath();ctx.roundRect(o.cx-bw/2,base-bh,bw,bh,[r,r,0,0]);ctx.fill();
+    });
+  }else{
+    ctx.beginPath();ctx.moveTo(out[0].cx,out[0].y);_stCurve(ctx,out);
+    ctx.lineTo(out[n-1].cx,base);ctx.lineTo(out[0].cx,base);ctx.closePath();
+    const g=ctx.createLinearGradient(0,pad.t,0,base);g.addColorStop(0,`rgba(${cBar},0.30)`);g.addColorStop(1,`rgba(${cBar},0)`);
+    ctx.fillStyle=g;ctx.fill();
+    ctx.beginPath();ctx.moveTo(out[0].cx,out[0].y);_stCurve(ctx,out);
+    ctx.strokeStyle=`rgb(${cBar})`;ctx.lineWidth=2.2;ctx.lineJoin='round';ctx.lineCap='round';ctx.stroke();
+  }
+  if(ref!==null&&ref!==undefined&&n>1&&ref>lo&&ref<hi){ // Ø-Linie
+    const y=yOf(ref);ctx.save();ctx.setLineDash([4,4]);ctx.strokeStyle=cAxis;ctx.lineWidth=1;
+    ctx.beginPath();ctx.moveTo(pad.l,y);ctx.lineTo(W-pad.r,y);ctx.stroke();ctx.restore();
+    ctx.fillStyle=cAxis;ctx.font='bold 9px Figtree';ctx.textAlign='right';ctx.fillText('Ø',W-pad.r,y-4);
+  }
+  if(!bars){
+    const dot=hasSel?out[sel]:out[n-1];
+    if(hasSel){ctx.strokeStyle=cAxis;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(dot.cx,pad.t);ctx.lineTo(dot.cx,base);ctx.stroke();}
+    ctx.fillStyle=`rgb(${hasSel?cSel:cBar})`;ctx.beginPath();ctx.arc(dot.cx,dot.y,4.5,0,Math.PI*2);ctx.fill();
+    ctx.strokeStyle=_cv('--surface')||'#fff';ctx.lineWidth=2;ctx.stroke();
+  }
+  const want=Math.min(n,4),idx=[];for(let k=0;k<want;k++){const i=want===1?0:Math.round(k*(n-1)/(want-1));if(!idx.includes(i))idx.push(i);}
+  ctx.fillStyle=cDay;ctx.font='9px Figtree';ctx.textAlign='center';
+  idx.forEach(i=>{const k=pts[i].key,lab=k.length===7?_stLabel(k):(+k.slice(8))+'.'+(+k.slice(5,7))+'.',w=ctx.measureText(lab).width;ctx.fillText(lab,Math.max(pad.l+w/2,Math.min(W-pad.r-w/2,out[i].cx)),H-6);});
+  if(hasSel){
+    const o=out[sel],line=_stLabel(pts[sel].key)+'   '+fmt(pts[sel].v);
+    ctx.font='bold 11.5px Figtree';const lw=_tabW(ctx,line),boxW=lw+22,boxH=26;
+    const bx=Math.max(2,Math.min(W-2-boxW,o.cx-boxW/2)),boxY=Math.max(2,Math.min(o.y,base-2)-boxH-12);
+    ctx.fillStyle=cTipBg;ctx.beginPath();ctx.roundRect(bx,boxY,boxW,boxH,9);ctx.fill();
+    const tx=Math.min(Math.max(o.cx,bx+10),bx+boxW-10);ctx.beginPath();ctx.moveTo(tx-5,boxY+boxH);ctx.lineTo(tx+5,boxY+boxH);ctx.lineTo(tx,boxY+boxH+6);ctx.closePath();ctx.fill();
+    ctx.fillStyle=cTipFg;_tabText(ctx,line,bx+boxW/2-lw/2,boxY+17);
+  }
+  return out;
+}
+function _stDraw(){
+  const sh=document.getElementById('sheet-stat');if(!_stKey||!sh.classList.contains('show')||!_stPts.length)return;
+  _stBars=_paintTrend(document.getElementById('stChart'),_stPts,_stMode,_stSel,v=>_stFmt(ST_DEF[_stKey].metric,v),_stRef);
+}
+function _stRedraw(){if(_stRaf)return;_stRaf=requestAnimationFrame(()=>{_stRaf=0;_stDraw();});}
+function setStatMode(m){
+  _stMode=m==='bars'?'bars':'line';try{localStorage.setItem(ST_MODE_KEY,_stMode);}catch(e){}
+  document.getElementById('st-m-line').classList.toggle('active',_stMode==='line');
+  document.getElementById('st-m-bars').classList.toggle('active',_stMode==='bars');
+  _stRedraw();
+}
+function setStatRange(r){if(!(ST_RANGES.includes(r)||(r==='ym'&&_stYM)))return;_stRange=r;renderStat();_stRedraw();}
+function statEdit(id){closeSheet();setTimeout(()=>openEditSheet(id),_ms('--dur-fast')+80);}
+function renderStat(){
+  const def=ST_DEF[_stKey];if(!def)return;
+  const B=_stBounds(_stRange),base=_stBase(),data=_stIn(base,B.from,B.to),A=_stAgg(data,def.metric),P=_stPoints(data,def.metric);
+  _stPts=P.pts;_stByMonth=P.byMonth;_stFix=null;_stRef=null;
+  const n=A.n,rev=A.rev,tip=A.tip;
+  const cell=(lbl,val,note,wide)=>'<div class="md-cell'+(wide?' st-wide':'')+'"><div class="md-label">'+esc(lbl)+'</div><div class="md-val">'+val+'</div>'+(note?'<div class="md-note">'+note+'</div>':'')+'</div>';
+  document.getElementById('st-title').textContent=def.kind==='day'?t(def.label):t('stT_'+def.metric);
+  document.getElementById('st-sub').textContent=B.label+', '+n+' '+t(n===1?'stShift':'stShifts');
+  document.getElementById('st-unit').textContent=t(def.metric==='pct'?'stQuote':def.metric==='avg'?'stAvg':def.metric==='revenue'?'stRev':'stTip')+' '+t(P.byMonth?'stPerMonth':'stPerDay');
+  document.getElementById('st-ranges').innerHTML=(_stYM?['ym']:[]).concat(ST_RANGES).map(r=>'<button type="button" class="filter-btn'+(r===_stRange?' active':'')+'" data-r="'+r+'" onclick="setStatRange(\''+r+'\')">'+esc(r==='ym'?_stLabel(_stYM):t('stR_'+r))+'</button>').join('');
+  const act=document.querySelector('#st-ranges .filter-btn.active');if(act&&act.scrollIntoView)try{act.scrollIntoView({block:'nearest',inline:'center'});}catch(e){}
+  let heroVal='—',heroNote='',h='',actions='',dTxt='',dCls='';
+  const hiP=P.pts.reduce((a,p)=>(!a||p.v>a.v)?p:a,null),loP=P.pts.reduce((a,p)=>(!a||p.v<a.v)?p:a,null);
+  const bestL=t(P.byMonth?'stBestMonth':'stBestDay'),worstL=t(P.byMonth?'stWorstMonth':'stWorstDay');
+  if(n&&def.kind==='trend'){
+    heroVal=_stFmt(def.metric,A.v);
+    if(B.pf!==null){ // Veränderung zum Zeitraum davor
+      const prev=_stAgg(_stIn(base,B.pf,B.pt),def.metric);
+      if(prev.n){
+        if(def.metric==='pct'){const d=A.v-prev.v;dTxt=(d>0?'+':d<0?'−':'')+Math.abs(d).toLocaleString(DLOC(),{minimumFractionDigits:1,maximumFractionDigits:1})+' '+t('stPts');dCls=_dCls(Math.abs(d)<0.05?null:d);}
+        else{const d=_pctD(A.v,prev.v);dTxt=_fmtD(d)||'';dCls=_dCls(d);}
+        if(dTxt)heroNote=t('stVsPrev');
+      }
+    }
+    _stRef=(def.metric==='pct'||def.metric==='avg')?A.v:(P.pts.length?P.pts.reduce((a,p)=>a+p.v,0)/P.pts.length:null);
+    if(def.metric==='pct'){
+      h+=cell(t('stBestPct'),hiP?_stPct(hiP.v):'—',hiP?esc(_stLabel(hiP.key)):'');
+      h+=cell(t('stWorstPct'),loP?_stPct(loP.v):'—',loP?esc(_stLabel(loP.key)):'');
+      h+=cell(t('stAvgTip'),fmtS(tip/n));
+      h+=cell(t('stAvgRev'),fmtS(rev/n));
+    }else if(def.metric==='avg'){
+      h+=cell(bestL,hiP?fmtS(hiP.v):'—',hiP?esc(_stLabel(hiP.key)):'');
+      h+=cell(worstL,loP?fmtS(loP.v):'—',loP?esc(_stLabel(loP.key)):'');
+      h+=cell(t('stQuote'),_stPct(rev>0?tip/rev*100:0));
+      h+=cell(t('stTip'),fmtS(tip),n+' '+esc(t(n===1?'stShift':'stShifts')));
+    }else{
+      h+=cell(bestL,hiP?fmtS(hiP.v):'—',hiP?esc(_stLabel(hiP.key)):'');
+      h+=cell(worstL,loP?fmtS(loP.v):'—',loP?esc(_stLabel(loP.key)):'');
+      h+=cell(t('stAvgShift'),fmtS((def.metric==='revenue'?rev:tip)/n));
+      h+=cell(t('stQuote'),_stPct(rev>0?tip/rev*100:0));
+    }
+  }else if(n){
+    let ds=null,dRev=0,dTip=0,dN=0,shift=null,val=0,avg=0;
+    if(_stKey==='bestDay'){
+      Object.keys(P.days).forEach(k=>{if(ds===null||P.days[k].tip>P.days[ds].tip)ds=k;});
+      if(ds){dRev=P.days[ds].rev;dTip=P.days[ds].tip;dN=P.days[ds].n;val=dTip;avg=tip/Object.keys(P.days).length;if(dN===1)shift=data.find(s=>s.date===ds)||null;}
+    }else{
+      const f=def.metric;
+      data.forEach(s=>{const v=+s[f]||0;if(!shift||(def.pick==='max'?v>(+shift[f]||0):v<(+shift[f]||0)))shift=s;});
+      if(shift){ds=shift.date;dRev=+shift.revenue||0;dTip=+shift.tip||0;dN=1;val=+shift[f]||0;avg=(f==='revenue'?rev:tip)/n;}
+    }
+    if(ds){
+      heroVal=fmtS(val);heroNote=fmtDate(ds);_stRef=P.byMonth?null:avg;
+      h+=cell(t('stTip'),fmtS(dTip));
+      h+=cell(t('stRev'),fmtS(dRev));
+      h+=cell(t('stQuote'),_stPct(dRev>0?dTip/dRev*100:0));
+      const diff=avg>0?Math.round((val-avg)/avg*100):0;
+      h+=cell(t('stVsAvg'),fmtS(avg),esc(diff>0?t('stAbove').replace('{x}',diff):diff<0?t('stBelow').replace('{x}',Math.abs(diff)):t('stEqual')));
+      if(dN>1)h+=cell(t('stDayShifts'),dN);
+      const jn=shift&&shift.job_id?_jobName(shift.job_id):null;if(jn)h+=cell(t('stJob'),esc(jn),'',true);
+      if(shift&&shift.note)h+=cell(t('stNote'),esc(shift.note),'',true);
+      if(shift&&shift.id)actions='<button type="button" class="st-edit" onclick="statEdit(\''+esc(String(shift.id))+'\')">'+esc(t('stEdit'))+'</button>';
+      const key=P.byMonth?ds.slice(0,7):ds,ix=P.pts.findIndex(p=>p.key===key);_stFix=ix>=0?ix:null;
+    }
+  }
+  _stSel=_stFix;
+  document.getElementById('st-hero-val').textContent=heroVal;
+  const dEl=document.getElementById('st-delta');dEl.textContent=dTxt;dEl.className='stat-delta '+dCls;
+  document.getElementById('st-hero-note').textContent=heroNote;
+  document.getElementById('st-grid').innerHTML=h;
+  document.getElementById('st-actions').innerHTML=actions;
+  document.getElementById('st-chart-wrap').style.display=n?'':'none';
+  document.querySelector('#sheet-stat .st-bar').style.display=n?'':'none';
+  document.getElementById('st-empty').style.display=n?'none':'block';
+  document.getElementById('st-m-line').classList.toggle('active',_stMode==='line');
+  document.getElementById('st-m-bars').classList.toggle('active',_stMode==='bars');
+}
+function openStat(key){
+  const def=ST_DEF[key];if(!def)return;
+  if(!requirePremium('details'))return;
+  _stKey=key;_stYM=null;_stRange=detailsPeriod==='month'?'m':'all';
+  if(def.chart){ // Monat aus dem Chart übernehmen (aktueller Monat, Vormonat oder ein älterer)
+    const off=(typeof _chartMonthOffset==='number')?_chartMonthOffset:0;
+    if(off>=0)_stRange='m';else if(off===-1)_stRange='lm';
+    else{const n0=new Date(),d0=new Date(n0.getFullYear(),n0.getMonth()+off,1);_stYM=d0.getFullYear()+'-'+String(d0.getMonth()+1).padStart(2,'0');_stRange='ym';}
+  }
+  renderStat();
+  document.getElementById('sheet-overlay').classList.add('show');
+  const sh=document.getElementById('sheet-stat');sh.scrollTop=0;sh.classList.add('show');
+  requestAnimationFrame(_stDraw);setTimeout(_stDraw,_ms('--dur-base')+60); // zweimal: sofort und sobald das Sheet steht
+}
+_bindBarDrag(document.getElementById('stChart'),()=>_stBars,()=>_stSel,i=>{_stSel=(i===null?_stFix:i);_stRedraw();});
+window.addEventListener('resize',_stRedraw);
 
 window.addEventListener('resize',()=>{if(activeTab==='home')drawChart(_chartSelected);});
 
